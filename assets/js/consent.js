@@ -1,8 +1,8 @@
 /* ============================================================
    DecideCalc — cookie notice banner
    Lightweight informational notice. Stores dismissal in
-   localStorage under 'dc_consent'. No third-party CMP required
-   while advertising is not yet live.
+   localStorage under 'dc_consent'. This notice is informational;
+   it does not replace Google's certified consent message where required.
    Respects navigator.doNotTrack / window.doNotTrack: if the user
    has opted out globally the banner is not shown and we set the
    official Google Analytics opt-out hook so GA stops sending.
@@ -40,7 +40,7 @@
     banner.setAttribute('aria-label', 'Cookie notice');
     banner.innerHTML =
       '<div class="cookie-banner-inner">' +
-        '<p class="cookie-text">DecideCalc uses cookies for site preferences and analytics. See our ' +
+        '<p class="cookie-text">DecideCalc uses cookies for site preferences, analytics and advertising. See our ' +
         '<a href="/cookie-policy">Cookie Policy</a> and <a href="/privacy">Privacy Policy</a>.</p>' +
         '<button type="button" class="btn btn-primary cookie-ok" aria-label="Accept cookies">OK</button>' +
       '</div>';
