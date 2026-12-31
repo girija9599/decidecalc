@@ -173,7 +173,7 @@
           });
         }).then(function () {
           form.reset();
-          show('ok', '<b>Thank you, ' + esc(name.split(' ')[0]) + '! Your message has been sent to our team.</b><br>We aim to reply within 24–48 business hours. A confirmation copy has also been sent to your email address.');
+          show('ok', '<b>Thank you, ' + esc(name.split(' ')[0]) + '! Your message has been sent to our team.</b><br>We aim to reply within 24–48 business hours.');
         }).catch(function (err) {
           show('err', 'Sorry — your message could not be delivered right now. Please email us directly at <a href="mailto:contact@decidecalc.com" style="color:inherit;font-weight:700">contact@decidecalc.com</a> and we will get back to you within 24–48 business hours.');
         }).then(function () {

@@ -34,8 +34,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/emi-vs-sip-comparison">
   <!-- SEO Structured Data -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EMI vs SIP Comparison Calculator — DecideCalc","applicationCategory":"FinanceApplication","operatingSystem":"Web","url":"https://www.decidecalc.com/calculators/emi-vs-sip-comparison","description":"Compare EMIs with SIP investments using our India-first calculator. Analyze which gives better returns based on your loan details and investment goals.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"browserRequirements":"Requires JavaScript","inLanguage":"en-IN","creator":{"@type":"Organization","name":"DecideCalc","url":"https://www.decidecalc.com"}}</script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Should I prepay my home loan or invest in SIP?","acceptedAnswer":{"@type":"Answer","text":"Compare your post-tax loan rate with the realistic, risk-adjusted return you can earn over your investment horizon. Keep emergency money aside first."}},{"@type":"Question","name":"Which gives better returns - prepayment or SIP?","acceptedAnswer":{"@type":"Answer","text":"If your loan rate is higher than safe investment returns, prepayment wins. If SIP returns exceed loan rate after tax, invest instead."}},{"@type":"Question","name":"Can I do both - prepay and SIP?","acceptedAnswer":{"@type":"Answer","text":"Yes, many financial planners recommend a balanced approach: maintain SIP for long-term wealth creation while making partial prepayments each year."}}]}</script>
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.decidecalc.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://www.decidecalc.com/categories/finance"},{"@type":"ListItem","position":3,"name":"EMI vs SIP Comparison"}]}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.decidecalc.com/"},{"@type":"ListItem","position":2,"name":"Finance","item":"https://www.decidecalc.com/categories/finance"},{"@type":"ListItem","position":3,"name":"EMI vs SIP Comparison"}]}</script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
   <script>
@@ -73,11 +72,15 @@
               <div class="range-out"><span class="range-val" id="out-rate">8.5%</span></div>
               <input type="range" id="rate" min="1" max="20" step="0.1" value="8.5" data-suffix="%" data-dec="1">
             </div>
+            <div class="field"><label>Loan Tenure (years)</label>
+              <div class="range-out"><span class="range-val" id="out-loanYears">20 years</span></div>
+              <input type="range" id="loanYears" min="5" max="30" step="1" value="20" data-suffix=" years" data-dec="0">
+            </div>
             <div class="field"><label>Prepayment Amount (₹)</label>
               <div class="range-out"><span class="range-val" id="out-extra">₹2,00,000</span></div>
               <input type="range" id="extra" min="0" max="5000000" step="50000" value="200000" data-prefix="₹" data-dec="0">
             </div>
-            <div class="result-stat"><div class="v" id="prepaymentSavings">₹1,74,880</div><div class="k">Interest Saved</div></div>
+            <div class="result-stat"><div class="v" id="prepaymentSavings">₹5,81,527</div><div class="k">Interest Saved</div></div>
           </div>
           <div class="calc-column">
             <h3>SIP Investment</h3>
@@ -93,7 +96,7 @@
               <div class="range-out"><span class="range-val" id="out-years">15 years</span></div>
               <input type="range" id="years" min="5" max="30" step="1" value="15" data-dec="0">
             </div>
-            <div class="result-stat"><div class="v" id="sipCorpus">₹47,45,000</div><div class="k">Projected Corpus</div></div>
+            <div class="result-stat"><div class="v" id="sipCorpus">₹39,84,440</div><div class="k">Projected Corpus</div></div>
             <div class="result-stat"><div class="v" id="sipTotal">₹18,00,000</div><div class="k">Total Invested</div></div>
           </div>
         </div>
@@ -138,7 +141,7 @@
           <tr>
             <td><strong>Tax Treatment</strong></td>
             <td>Tax-free savings</td>
-            <td>LTCG tax on gains above ₹1L, dividend distribution tax</td>
+            <td>LTCG on equity gains above ₹1.25L a year; dividends taxed at slab</td>
           </tr>
           <tr>
             <td><strong>Liquidity</strong></td>
@@ -148,7 +151,7 @@
           <tr>
             <td><strong>Lock-in Period</strong></td>
             <td>None — reduces tenure</td>
-            <td>Equity funds: 3-year exit load; Debt funds: 3–5 years</td>
+            <td>Most equity funds: 1-year exit load; ELSS: 3-year lock-in</td>
           </tr>
           <tr>
             <td><strong>Best For</strong></td>
@@ -164,10 +167,10 @@
       <h2>Detailed Guide: When to Prepay vs Invest</h2>
 
       <h3>What is EMI Prepayment?</h3>
-      <p>Pre-paying your home loan means paying extra amount towards the principal before the loan tenure ends. This reduces either your monthly EMI or the loan tenure, resulting in interest savings. For example, a ₹10 lakh loan at 8.5% interest for 15 years gives you an EMI of ₹9,847. Making a ₹2 lakh prepayment at the beginning can save you ₹1.75 lakh in interest.</p>
+      <p>Pre-paying your home loan means paying extra amount towards the principal before the loan tenure ends. This reduces either your monthly EMI or the loan tenure, resulting in interest savings. For example, a ₹10 lakh loan at 8.5% interest for 15 years gives you an EMI of ₹9,847. Making a ₹2 lakh prepayment at the beginning — keeping the EMI the same — saves roughly ₹3.8 lakh in interest and closes the loan about five years early.</p>
 
       <h3>What is SIP Investment?</h3>
-      <p>Systematic Investment Plan (SIP) is a mutual fund investment method where you invest a fixed amount regularly (usually monthly). SIP follows rupee cost averaging — when NAV is high, you get fewer units, and when it is low, you get more units. Over time, this averages out market volatility. A ₹10,000 monthly SIP at 10% annual return grows to ₹47.45 lakh in 15 years.</p>
+      <p>Systematic Investment Plan (SIP) is a mutual fund investment method where you invest a fixed amount regularly (usually monthly). SIP follows rupee cost averaging — when NAV is high, you get fewer units, and when it is low, you get more units. Over time, this averages out market volatility. A ₹10,000 monthly SIP at 10% annual return grows to about ₹39.8 lakh in 15 years.</p>
 
       <h3>When EMI Prepayment Usually Wins</h3>
       <ul>
@@ -199,11 +202,11 @@
       <p>This approach gives you both guaranteed interest savings and wealth creation potential.</p>
 
       <h3>Real-World Example</h3>
-      <p>Consider Rajesh, 32, with a 20-year home loan of ₹50 lakhs at 8.5% interest. His EMI is ₹44,320/month.</p>
+      <p>Consider Rajesh, 32, with a 20-year home loan of ₹50 lakhs at 8.5% interest. His EMI is ₹43,391/month.</p>
       <ul>
-        <li><strong>Option 1 — Full Prepayment:</strong> paying ₹5 lakhs extra reduces tenure to 16.5 years and saves ₹8.1 lakhs in interest. But this locks ₹5 lakhs that could have grown via SIP.</li>
-        <li><strong>Option 2 — SIP Investment:</strong> investing ₹5 lakhs in lump-sum SIP at 10% return over 28 years yields ₹52.8 lakhs.</li>
-        <li><strong>Combined Approach:</strong> prepaying ₹2 lakhs saves ₹3.5 lakhs in interest, while SIP of ₹12,000/month for 15 years at 10% yields ₹40 lakhs. This balances both immediate savings and long-term wealth.</li>
+        <li><strong>Option 1 — Full Prepayment:</strong> paying ₹5 lakhs extra (EMI unchanged) closes the loan in about 15.7 years and saves roughly ₹17.6 lakh in interest. But this locks ₹5 lakhs that could have grown via SIP.</li>
+        <li><strong>Option 2 — SIP Investment:</strong> investing ₹5 lakhs as a lump sum at 10% return grows to about ₹72 lakhs in 28 years — but only if it stays untouched that long.</li>
+        <li><strong>Combined Approach:</strong> prepaying ₹2 lakhs saves roughly ₹8 lakh in interest, while a SIP of ₹12,000/month for 15 years at 10% yields about ₹48 lakh. This balances both immediate savings and long-term wealth.</li>
       </ul>
     </section>
 
@@ -211,9 +214,9 @@
     <section class="mt-4 reveal">
       <h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Should I prepay my home loan or invest in SIP?</summary><div class="faq-a"><p>Compare your post-tax loan rate with the realistic, risk-adjusted return you can earn over your investment horizon. At 8.5–9% home-loan rates, equity SIPs at an expected 11–12% can win long term — but only if you stay invested through full market cycles. Keep emergency money aside first, and remember prepayment returns are guaranteed while SIP returns are not.</p></div></details>
-      <details class="faq-static"><summary>Which gives better returns — prepayment or SIP?</summary><div class="faq-a"><p>If your loan rate is higher than safe investment returns, prepayment wins outright: a loan at 12% (personal loan territory) beats any prudent SIP assumption. If SIP returns exceed the loan rate after tax, investing edges ahead mathematically. On a ₹20 lakh outstanding at 9%, one extra EMI a year saves roughly ₹5–6 lakh of interest over a 20-year tenure.</p></div></details>
+      <details class="faq-static"><summary>Which gives better returns — prepayment or SIP?</summary><div class="faq-a"><p>If your loan rate is higher than safe investment returns, prepayment wins outright: a loan at 12% (personal loan territory) beats any prudent SIP assumption. If SIP returns exceed the loan rate after tax, investing edges ahead mathematically. On a ₹20 lakh outstanding at 9%, one extra EMI a year saves roughly ₹4.6 lakh of interest over a 20-year tenure.</p></div></details>
       <details class="faq-static"><summary>Can I do both — prepay and SIP?</summary><div class="faq-a"><p>Yes, and many financial planners recommend it: maintain a SIP for long-term wealth creation while making one or two partial prepayments a year from bonuses. The split depends on loan rate — above 10%, weight prepayment; at 8.5–9%, a 50/50 approach balances guaranteed savings with compounding growth.</p></div></details>
-      <details class="faq-static"><summary>Should I reduce EMI or tenure when prepaying a home loan?</summary><div class="faq-a"><p>Reduce tenure. Keeping the EMI unchanged and shortening the term saves far more total interest than lowering the EMI, which mainly reduces monthly outflow. On a ₹40 lakh loan at 8.5%, a ₹5 lakh prepayment cuts roughly 3–4 years off the tenure versus shaving ₹3,800 off the EMI.</p></div></details>
+      <details class="faq-static"><summary>Should I reduce EMI or tenure when prepaying a home loan?</summary><div class="faq-a"><p>Reduce tenure. Keeping the EMI unchanged and shortening the term saves far more total interest than lowering the EMI, which mainly reduces monthly outflow. On a ₹40 lakh loan at 8.5%, a ₹5 lakh prepayment cuts roughly 4–5 years off the tenure versus shaving about ₹4,400 off the EMI.</p></div></details>
       <details class="faq-static"><summary>Does prepaying a home loan attract penalties in India?</summary><div class="faq-a"><p>No for floating-rate loans to individuals — RBI bars prepayment charges on them, and most home loans since 2016 are repo-linked floating. Fixed-rate loans can carry charges of 2–4%, though many banks have dropped them. Always confirm your loan type and the clause before planning a prepayment strategy.</p></div></details>
       <details class="faq-static"><summary>What about the tax angle — does Section 24 change the math?</summary><div class="faq-a"><p>Partly. Home-loan interest is deductible up to ₹2 lakh a year under Section 24(b) for a self-occupied property, which effectively subsidises keeping the loan: for a 30% slab borrower, a 9% loan costs about 6.3% after tax. That narrows — but doesn't eliminate — the case for prepayment, and only applies if you actually claim the old regime's deductions.</p></div></details>
     </section>
@@ -235,12 +238,24 @@
       const P = DC.fnum(document.getElementById('amount').value);
       const annualRate = DC.fnum(document.getElementById('rate').value);
       const extra = DC.fnum(document.getElementById('extra').value) || 0;
+      const loanYears = DC.fnum(document.getElementById('loanYears').value);
       const r = annualRate / 12 / 100;
-      const n = P * annualRate / 100 / 12 / (r === 0 ? 0.0001 : r);
-      const emi = P * r * Math.pow(1+r, n) / (Math.pow(1+r, n) - 1);
-      const newP = Math.max(10000, P - extra);
-      const newEemi = newP * r * Math.pow(1+r, n) / (Math.pow(1+r, n) - 1);
-      const savings = (emi - newEemi) * n;
+      const n = Math.round(loanYears * 12);
+      let savings = 0;
+      if (r > 0 && n > 0 && P > 0) {
+        const f = Math.pow(1 + r, n);
+        const emi = P * r * f / (f - 1);
+        const interestFull = emi * n - P;
+        // Prepayment made up front, EMI unchanged — the loan closes early.
+        let bal = P - extra, interestNew = 0, guard = 0;
+        while (bal > 0.5 && guard < 1200) {
+          const i = bal * r;
+          interestNew += i;
+          bal += i - emi;
+          guard++;
+        }
+        savings = Math.max(0, interestFull - interestNew);
+      }
       document.getElementById('prepaymentSavings').textContent = DC.inr(savings);
       const sip = DC.fnum(document.getElementById('sip').value);
       const ret = DC.fnum(document.getElementById('return').value) / 100;
@@ -254,7 +269,7 @@
     }
 
     document.getElementById('calcBtn').addEventListener('click', compute);
-    ['amount', 'rate', 'extra', 'sip', 'return', 'years'].forEach(function(id) {
+    ['amount', 'rate', 'extra', 'loanYears', 'sip', 'return', 'years'].forEach(function(id) {
       document.getElementById(id).addEventListener('input', compute);
     });
     compute();
