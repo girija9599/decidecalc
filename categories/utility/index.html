@@ -41,13 +41,59 @@
     <div class="search-box reveal d3" style="max-width:460px">
       <input id="toolSearch" class="input" type="search" placeholder="Search utility tools tools…" autocomplete="off" aria-label="Search Utility Tools tools">
     </div>
-    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px"></div>
+    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px">
+      <!-- list:start -->
+      <a class="tool-card" href="/calculators/password-generator"><h3>Password Generator</h3><p>Cryptographically-strong random passwords — 100% offline.</p></a>
+      <a class="tool-card" href="/calculators/random-number-generator"><h3>Random Number Generator</h3><p>Secure random numbers — range, dice, coin flips &amp; lottery picks.</p></a>
+      <a class="tool-card" href="/calculators/password-strength-meter"><h3>Password Strength Meter</h3><p>Entropy + crack-time + pattern detection — fully offline.</p></a>
+      <a class="tool-card" href="/calculators/uuid-generator"><h3>UUID Generator</h3><p>Cryptographically-strong v4 UUIDs — one or bulk generate.</p></a>
+      <!-- list:end -->
+    </div>
     <p id="noResults" hidden style="color:var(--muted);margin-top:18px">No tools match your search. Try a different term or <a href="/">browse all categories</a>.</p>
+    <!-- guide:start -->
+    <section class="mt-4 card" style="max-width:none">
+      <h2>Four quick tools</h2>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b><a href="/calculators/password-generator">Password Generator</a></b> makes a long random password.</li>
+        <li><b><a href="/calculators/password-strength-meter">Password Strength Meter</a></b> shows why a password is easy to guess.</li>
+        <li><b><a href="/calculators/random-number-generator">Random Number Generator</a></b> picks winners, rolls dice and flips coins.</li>
+        <li><b><a href="/calculators/uuid-generator">UUID Generator</a></b> makes unique IDs for apps and databases.</li>
+      </ul>
+      <p style="margin-top:8px">All four use your browser's secure random source where chance is needed. Nothing is sent to a server.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Protect your money accounts first</h3>
+      <p style="margin-top:8px">Bank fraud often begins with an email account that has a weak or reused password. Someone who can open your email can ask other sites for a reset link. Follow this order:</p>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Give your email a new password that you use nowhere else.</li>
+        <li>Do the same for net banking, UPI and shares.</li>
+        <li>Turn on two-step sign-in for each of them.</li>
+        <li>Save the passwords in a trusted manager.</li>
+        <li>Check that your phone has a screen lock.</li>
+      </ul>
+      <p style="margin-top:8px">Never tell anyone an OTP or a UPI PIN. You need a PIN to send money, never to receive it.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: a fair draw in your housing society</h3>
+      <p style="margin-top:8px">Forty flats want ten parking places. Write the flat numbers in a list from 1 to 40. Set the range to 1 and 40, ask for ten picks without repeats and run it once in front of everyone. Save a screenshot. Nobody can say that the choice was unfair, and you do not need paper slips.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Which random tool for which job?</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Need</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Use</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">A secret that nobody can guess</td><td style="padding:8px 12px 8px 0">Password generator</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">A number in a range</td><td style="padding:8px 12px 8px 0">Random number generator</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">An ID that never repeats</td><td style="padding:8px 12px 8px 0">UUID generator</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">A random number between 1 and 9,999 is not a safe password. A UUID is unique, but it is not made for people to type.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Common questions</h3>
+      <p style="margin-top:8px"><b>Do you store the passwords?</b> No. They are made on your device and disappear when you close the page.</p>
+      <p style="margin-top:8px"><b>Why should I test a pattern and not my real password?</b> It is a good habit to type a real password only on the site it belongs to.</p>
+      <p style="margin-top:8px"><b>Are the draws really random?</b> They come from the same source that your browser uses for secure connections, so results cannot be planned or predicted.</p>
+      <p style="margin-top:8px"><b>How long should a password be?</b> At least 12 characters for a normal account and 16 or more for email and money. Length helps more than a strange symbol.</p>
+      <p style="margin-top:8px"><b>Can I repeat a draw?</b> You can, but you should not. Announce the rules first, run it once and accept the result. Repeating a draw until you like it is not fair.</p>
+      <p style="margin-top:8px"><b>What is a UUID used for?</b> Developers use it to name a record, such as an order or a file, so that two records never share the same ID.</p>
+    </section>
+    <!-- guide:end -->
   </main>
   <noscript><p style="max-width:720px;margin:40px auto;padding:0 20px">The Utility Tools tool list needs JavaScript. All calculators also run 100% in your browser.</p></noscript>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
   <script src="/assets/js/ads.js?v=20260911-1"></script>
   <script>
     (function () {

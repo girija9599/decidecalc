@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Week Number Calculator — ISO 8601 Week of Year | DecideCalc","url":"https://www.decidecalc.com/calculators/week-number-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free ISO week-number calculator. Enter any date to get its ISO-8601 week number (W01-W53), US week number, and day-of-year. Quick reference table for the whole year.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Week Number Calculator — ISO 8601 Week of Year | DecideCalc","url":"https://www.decidecalc.com/calculators/week-number-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free ISO week-number calculator. Enter any date to get its ISO-8601 week number (W01-W53), US week number, and day-of-year. Quick reference table for the whole year.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/week-number-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/week-number-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/datetime">Date & Time</a><span class="sep">/</span><span>Week Number</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -84,11 +85,52 @@
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
         <li>ISO Year 2026 starts on <b>Mon Dec 29, 2025</b> (because Jan 1 2026 is a Thursday, week 1 starts the preceding Monday)</li>
         <li>Dec 29-31 2025 are officially \"Week 1 of 2026\" in ISO — it's normal</li>
-        <li>The first 53-week years recur on specific patterns; 2026 is a 52-week year, while 2020 was 53 weeks</li>
+        <li>The first 53-week years recur on specific patterns; 2020 and 2026 both have 53 weeks, and the next one is 2032</li>
         <li>Microsoft Excel's WEEKNUM with mode 21 returns ISO week; default mode uses the US convention</li>
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Payroll gotcha:</b> if you're paid weekly, your December payslip might show \"Week 53\" in some tax years — a different withholding calculation applies in those years.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Week 1 in recent years</h2>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">ISO year</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Week 1 starts on</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Weeks in the year</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">2024</td><td style="padding:8px 12px 8px 0">1 January 2024</td><td style="padding:8px 12px 8px 0">52</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">2025</td><td style="padding:8px 12px 8px 0">30 December 2024</td><td style="padding:8px 12px 8px 0">52</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">2026</td><td style="padding:8px 12px 8px 0">29 December 2025</td><td style="padding:8px 12px 8px 0">53</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">2027</td><td style="padding:8px 12px 8px 0">4 January 2027</td><td style="padding:8px 12px 8px 0">52</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">2028</td><td style="padding:8px 12px 8px 0">3 January 2028</td><td style="padding:8px 12px 8px 0">52</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">2029</td><td style="padding:8px 12px 8px 0">1 January 2029</td><td style="padding:8px 12px 8px 0">52</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">2030</td><td style="padding:8px 12px 8px 0">31 December 2029</td><td style="padding:8px 12px 8px 0">52</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Week 1 is always the week that contains 4 January. If you remember only this, you can find any week by counting from there.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: a delivery in "week 14"</h3>
+      <p style="margin-top:8px">A supplier writes "dispatch in W14 2027". Week 1 of 2027 starts on 4 January. Add 13 weeks and you get 5 April. So week 14 runs from Monday 5 April to Sunday 11 April 2027. Always ask for the Friday date as well. If the other side uses the US system, their week 14 can begin on another day.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">ISO or US week: which one do I have?</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left"></th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">ISO 8601</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">US style</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Week starts on</td><td style="padding:8px 12px 8px 0">Monday</td><td style="padding:8px 12px 8px 0">Sunday</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Week 1</td><td style="padding:8px 12px 8px 0">Has the first Thursday</td><td style="padding:8px 12px 8px 0">Has 1 January</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Used by</td><td style="padding:8px 12px 8px 0">Europe, factories, many IT teams</td><td style="padding:8px 12px 8px 0">North America, some calendars</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">In some years the two numbers are the same for most days, and in others they differ by one. Write "ISO week 14" in a contract to avoid a dispute.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Formulas for spreadsheets</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Excel: <code>=ISOWEEKNUM(A1)</code> gives the ISO week.</li>
+        <li>Google Sheets: the same formula works.</li>
+        <li><code>=WEEKNUM(A1)</code> gives the US week, so check which one your team used.</li>
+      </ul>
+      <p style="margin-top:8px">To get the ISO year, find the year of the Thursday in that week. Do not join the normal year and the ISO week. 1 January 2027 is a Friday and belongs to week 53 of ISO year 2026, so "2027-W53" would be wrong.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Where it helps</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Weekly sales reports that can be compared with the same week last year.</li>
+        <li>Sprint plans and factory schedules.</li>
+        <li>Rotas for staff who work alternate weeks.</li>
+        <li>School plans with a fixed number of teaching weeks.</li>
+      </ul>
+      <p style="margin-top:8px">When you compare two years, check if one has 53 weeks. The extra week makes the yearly total look larger, although nothing has really changed.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Which one do Indian offices typically use?</summary><div class="faq-a"><p>ISO-8601 is the de-facto standard in Indian IT and multinational payrolls. Domestic small businesses often colloquially say "week N" meaning calendar-week-from-Monday but don't strictly track ISO.</p></div></details>
       <details class="faq-static"><summary>Why does my calendar app show a different week number?</summary><div class="faq-a"><p>iPhone, Android and Windows let you pick the week-number convention. Default iOS uses US; default Google Calendar uses ISO. This tool tells you both so you always know which one you're looking at.</p></div></details>
@@ -97,9 +139,9 @@
 </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'week-number-calculator', faqs: [

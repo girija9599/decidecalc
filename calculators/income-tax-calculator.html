@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="google-adsense-account" content="ca-pub-3027138458482943">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Income Tax Calculator — Old vs New Regime FY 2025-26 | DecideCalc</title>
-  <meta name="description" content="Free India income tax calculator. Compare old vs new tax regime FY 2025-26, standard deduction, cess, surcharge — see which regime saves you more tax.">
+  <title>Income Tax Calculator — Old vs New Regime FY 2026-27 | DecideCalc</title>
+  <meta name="description" content="Free India income tax calculator. Compare old vs new tax regime for FY 2026-27 (Tax Year 2026-27): slabs, standard deduction, 87A rebate, surcharge and cess, with marginal relief.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DecideCalc">
-  <meta property="og:title" content="Income Tax Calculator — Old vs New Regime FY 2025-26 | DecideCalc">
-  <meta property="og:description" content="Free India income tax calculator. Compare old vs new tax regime FY 2025-26, standard deduction, cess, surcharge — see which regime saves you more tax.">
+  <meta property="og:title" content="Income Tax Calculator — Old vs New Regime FY 2026-27 | DecideCalc">
+  <meta property="og:description" content="Free India income tax calculator. Compare old vs new tax regime for FY 2026-27 (Tax Year 2026-27): slabs, standard deduction, 87A rebate, surcharge and cess, with marginal relief.">
   <meta property="og:url" content="https://www.decidecalc.com/calculators/income-tax-calculator">
   <meta property="og:image" content="https://www.decidecalc.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="Income Tax Calculator — Old vs New Regime FY 2025-26 | DecideCalc">
-  <meta name="twitter:description" content="Free India income tax calculator. Compare old vs new tax regime FY 2025-26, standard deduction, cess, surcharge — see which regime saves you more tax.">
+  <meta name="twitter:title" content="Income Tax Calculator — Old vs New Regime FY 2026-27 | DecideCalc">
+  <meta name="twitter:description" content="Free India income tax calculator. Compare old vs new tax regime for FY 2026-27 (Tax Year 2026-27): slabs, standard deduction, 87A rebate, surcharge and cess, with marginal relief.">
   <meta name="twitter:image" content="https://www.decidecalc.com/assets/img/og.png">
 
   <link rel="canonical" href="https://www.decidecalc.com/calculators/income-tax-calculator">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Income Tax Calculator — Old vs New Regime FY 2025-26 | DecideCalc","url":"https://www.decidecalc.com/calculators/income-tax-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free India income tax calculator. Compare old vs new tax regime FY 2025-26, standard deduction, cess, surcharge — see which regime saves you more tax.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Income Tax Calculator — Old vs New Regime FY 2026-27 | DecideCalc","url":"https://www.decidecalc.com/calculators/income-tax-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free India income tax calculator. Compare old vs new tax regime for FY 2026-27 (Tax Year 2026-27): slabs, standard deduction, 87A rebate, surcharge and cess, with marginal relief.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/income-tax-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/income-tax-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,15 +46,18 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Income Tax Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
-        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Income Tax Calculator</h1><div class="sub">Old vs New regime · FY 2025-26</div></div></div>
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Income Tax Calculator</h1><div class="sub">Old vs New regime · FY 2026-27 (Tax Year 2026-27)</div></div></div>
         <div class="calc-body">
           <div class="field"><label>Gross Annual Income (₹)</label>
             <div class="range-out"><span class="range-val" id="out-income">₹12,00,000</span></div>
             <input type="range" id="income" min="300000" max="100000000" step="50000" value="1200000" data-prefix="₹" data-dec="0">
           </div>
+          <div class="field"><label for="age">Your age (changes old-regime slabs only)</label>
+            <select class="input" id="age"><option value="u60" selected>Below 60 years</option><option value="s60">60 to 79 years (senior citizen)</option><option value="s80">80 years or above (super senior)</option></select></div>
           <h3 style="margin:22px 0 10px;font-size:1.1rem">Deductions (old regime only)</h3>
           <div class="field"><label>80C (PF, ELSS, LIC) — max ₹1.5 L</label>
             <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="d80c" type="number" value="150000" min="0" max="150000"></div></div>
@@ -88,19 +91,21 @@
       <div style="flex:1;min-width:0;">
         <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related calculators</h3><div class="related-mini" id="relatedTools"></div></section>
         <section class="mt-4 card reveal" style="max-width:none">
-          <h2>Old vs New regime — full comparison (FY 2025-26 / AY 2026-27)</h2>
+          <h2>Old vs New regime — full comparison (FY 2026-27 / Tax Year 2026-27)</h2>
           <p class="mt-2"><b>New regime (default):</b> ₹4 lakh nil, then 5/10/15/20/25/30% slabs plus standard deduction ₹75,000. No need to claim exemptions.</p>
-          <p class="mt-2"><b>Old regime:</b> ₹3 lakh nil (60 yrs) then slabs, <i>plus</i> standard deduction ₹75,000 and all your 80C/80D/HRA/exemptions stacked on top.</p>
-          <div class="note mt-2"><span id="fIcon"></span><div><b>Rule of thumb:</b> if total deductions exceed ~15% of income, old regime often wins. For most salaried folks with home loans + 80C → ₹2-3L deductions means old regime saves more. For those with no investments/HRA — new regime.</div></div>
+          <p class="mt-2"><b>Old regime:</b> ₹2.5 lakh nil (₹3 lakh for age 60-79, ₹5 lakh for 80+), then 5/20/30% slabs, <i>plus</i> standard deduction ₹50,000 and all your 80C/80D/HRA/exemptions stacked on top.</p>
+          <div class="note mt-2"><span id="fIcon"></span><div><b>Rule of thumb:</b> up to ₹12.75 lakh salary the new regime tax is zero, so the old regime cannot beat it. Above that you need large deductions for the old regime to win: roughly ₹5.4 lakh at ₹15 lakh salary and ₹7.9 lakh at ₹24 lakh salary, over and above the standard deduction.</div></div>
           <h3 class="mt-3" style="font-size:1.2rem">Tax slab comparison at a glance</h3>
           <div style="overflow-x:auto;margin-top:10px">
             <table class="breakdown">
               <thead><tr><th>Income slab</th><th class="num">New regime</th><th class="num">Old regime (&lt;60 yrs)</th></tr></thead>
               <tbody>
-                <tr><td>₹0 – ₹3,00,000</td><td class="num">Nil</td><td class="num">Nil</td></tr>
-                <tr><td>₹3,00,001 – ₹4,00,000</td><td class="num">Nil</td><td class="num">5%</td></tr>
-                <tr><td>₹4,00,001 – ₹8,00,000</td><td class="num">5%</td><td class="num">5% (up to ₹6L), then 20%</td></tr>
-                <tr><td>₹8,00,001 – ₹12,00,000</td><td class="num">10%</td><td class="num">20% (up to ₹9L), then 30%</td></tr>
+                <tr><td>₹0 – ₹2,50,000</td><td class="num">Nil</td><td class="num">Nil</td></tr>
+                <tr><td>₹2,50,001 – ₹4,00,000</td><td class="num">Nil</td><td class="num">5%</td></tr>
+                <tr><td>₹4,00,001 – ₹5,00,000</td><td class="num">5%</td><td class="num">5%</td></tr>
+                <tr><td>₹5,00,001 – ₹8,00,000</td><td class="num">5%</td><td class="num">20%</td></tr>
+                <tr><td>₹8,00,001 – ₹10,00,000</td><td class="num">10%</td><td class="num">20%</td></tr>
+                <tr><td>₹10,00,001 – ₹12,00,000</td><td class="num">10%</td><td class="num">30%</td></tr>
                 <tr><td>₹12,00,001 – ₹16,00,000</td><td class="num">15%</td><td class="num">30%</td></tr>
                 <tr><td>₹16,00,001 – ₹20,00,000</td><td class="num">20%</td><td class="num">30%</td></tr>
                 <tr><td>₹20,00,001 – ₹24,00,000</td><td class="num">25%</td><td class="num">30%</td></tr>
@@ -108,40 +113,49 @@
               </tbody>
             </table>
           </div>
-          <p style="margin-top:6px;font-size:.85rem;color:var(--muted)">Both regimes add 4% health &amp; education cess; surcharge applies above ₹50 lakh. Standard deduction: ₹75,000 (salaried, both regimes). Section 87A rebate can make new-regime tax zero up to ₹12L income.</p>
-          <h3 class="mt-3" style="font-size:1.2rem">Worked example: which regime is better for a ₹10 lakh salary?</h3>
-          <p style="margin-top:8px">Take a ₹10,00,000 gross salary. Under the <strong>new regime</strong>, after the ₹75,000 standard deduction, tax is about ₹33,800 including cess. Under the <strong>old regime</strong> with typical deductions — ₹1.5L under Section 80C, ₹25,000 under 80D and about ₹2.4L of HRA exemption — taxable income falls to roughly ₹5.1L and tax drops to about ₹11,000. With those deductions, the old regime saves roughly ₹23,000. With <em>no</em> deductions beyond the standard one, the old regime tax balloons to about ₹86,000 and the new regime wins by over ₹50,000. For most salaried taxpayers the break-even sits around ₹3–3.5 lakh of total deductions — enter your own figures above to see your exact saving in both regimes.</p>
+          <p style="margin-top:6px;font-size:.85rem;color:var(--muted)">Both regimes add 4% health &amp; education cess; surcharge applies above ₹50 lakh. Standard deduction for salaried people: ₹75,000 (new regime), ₹50,000 (old regime). For residents, the rebate makes tax zero up to ₹12 lakh taxable income in the new regime and ₹5 lakh in the old regime.</p>
+          <h3 class="mt-3" style="font-size:1.2rem">Worked example: new regime tax on a ₹15 lakh salary</h3>
+          <p style="margin-top:8px">Take a ₹15,00,000 gross salary. Under the <strong>new regime</strong>, taxable income after the ₹75,000 standard deduction is ₹14,25,000. Tax is ₹20,000 (5% of ₹4 lakh) + ₹40,000 (10% of ₹4 lakh) + ₹33,750 (15% of ₹2.25 lakh) = ₹93,750, and with 4% cess the total is <strong>₹97,500</strong>. Under the <strong>old regime</strong> with no deductions except the ₹50,000 standard one, tax is ₹2,57,400. With ₹1.5L under 80C, ₹25,000 under 80D and ₹2.4L of HRA exemption, taxable income falls to ₹10,35,000 and the old regime tax is ₹1,27,920, which is still ₹30,420 more than the new regime. The old regime becomes cheaper here only when those deductions cross about ₹5.44 lakh.</p>
+          <p style="margin-top:8px">On a ₹10,00,000 salary the new regime tax is <strong>zero</strong> because taxable income (₹9,25,000) is under the ₹12 lakh rebate limit.</p>
           <h3 class="mt-3" style="font-size:1.2rem">How this calculator works</h3>
-          <p style="margin-top:8px;color:var(--text-soft)">Slabs, standard deduction, Section 87A rebate, cess and surcharge follow the Finance Act rules in force for FY 2025-26 (assessment year 2026-27) — the year you file in 2026. The tool computes both regimes side by side from your inputs and highlights the cheaper one. Nothing is uploaded; all maths runs in your browser. For a deeper walkthrough see <a href="/blog/income-tax-calculator-india-2025-26">Income Tax Calculator India: New vs Old Regime Guide</a>.</p>
+          <p style="margin-top:8px;color:var(--text-soft)">Slabs, standard deduction, Section 87A rebate, cess and surcharge follow the rules for FY 2026-27, which the Income-tax Act 2025 calls Tax Year 2026-27. The slabs are the same as FY 2025-26, so the result also works for that year. The tool computes both regimes side by side from your inputs and highlights the cheaper one. Nothing is uploaded; all maths runs in your browser. The tool assumes a resident salaried person. For a deeper walkthrough see <a href="/blog/income-tax-calculator-india-2025-26">Income Tax Calculator India: New vs Old Regime Guide</a>.</p>
         </section>
       </div>
       <div class="ad-slot" data-slot="sidebar"></div>
     </div>
     <div class="ad-slot" data-slot="content" style="margin-top:26px"></div>
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
-      <details class="faq-static"><summary>Which tax regime is the default for FY 2025-26?</summary><div class="faq-a"><p>The new regime is now the default. If you don't actively choose the old regime in your ITR, the new regime applies. Employees can switch back every year.</p></div></details>
-      <details class="faq-static"><summary>Which is better — old or new tax regime for a ₹10 lakh salary?</summary><div class="faq-a"><p>It depends on your deductions. With ₹3–3.5 lakh or more of total deductions (80C + 80D + HRA + others), the old regime usually saves more; below that, the new regime's lower slabs win. Enter both scenarios in the calculator above for your exact break-even.</p></div></details>
-      <details class="faq-static"><summary>How do I calculate income tax in the old regime?</summary><div class="faq-a"><p>Subtract the standard deduction and all eligible deductions/exemptions (80C, 80D, HRA, LTA) from your gross income, then apply the old-regime slabs (nil to ₹3L, 5% to ₹6L, 20% to ₹9L, 30% above) plus 4% cess. The calculator above does this automatically next to the new-regime figure.</p></div></details>
+      <details class="faq-static"><summary>Which tax regime is the default for FY 2026-27?</summary><div class="faq-a"><p>The new regime is the default. If you don't actively choose the old regime in your ITR, the new regime applies. Salaried people without business income can choose again every year.</p></div></details>
+      <details class="faq-static"><summary>Which is better — old or new tax regime for a ₹10 lakh salary?</summary><div class="faq-a"><p>The new regime. On a ₹10 lakh salary the new-regime tax is zero, because taxable income after the ₹75,000 standard deduction stays under the ₹12 lakh rebate limit. The old regime can only match that if your deductions bring taxable income down to ₹5 lakh.</p></div></details>
+      <details class="faq-static"><summary>How do I calculate income tax in the old regime?</summary><div class="faq-a"><p>Subtract the ₹50,000 standard deduction and all eligible deductions/exemptions (80C, 80D, HRA, LTA) from your gross income. If you are below 60, tax is nil up to ₹2.5L, 5% from ₹2.5L to ₹5L, 20% from ₹5L to ₹10L and 30% above ₹10L, plus 4% cess. If taxable income is ₹5L or less, the rebate makes tax zero. The nil limit is ₹3L for ages 60-79 and ₹5L for 80+.</p></div></details>
       <details class="faq-static"><summary>Can I claim 80C, 80D and HRA in the new regime?</summary><div class="faq-a"><p>No. The new regime allows the standard deduction (₹75,000) as the only major deduction. Chapter VI-A deductions (80C, 80D), HRA, LTA and most exemptions are not available under it.</p></div></details>
-      <details class="faq-static"><summary>How much tax on a ₹12 lakh salary in the new regime?</summary><div class="faq-a"><p>Thanks to the Section 87A rebate, new-regime tax on ₹12 lakh income (after the ₹75,000 standard deduction) works out to zero — the rebate phases out between ₹12L and ₹12.75L. In the old regime the same income without deductions would pay substantially more.</p></div></details>
-      <details class="faq-static"><summary>How is 4% cess and surcharge applied?</summary><div class="faq-a"><p>Health &amp; Education Cess of 4% is added to your income tax in both regimes. Surcharge kicks in for high incomes (10% above ₹50L, 15% above ₹1Cr, etc.) and is capped at 25%/29% under new/old regimes respectively.</p></div></details>
-      <details class="faq-static"><summary>Is the ₹12,500 rebate under Sec 87A still available?</summary><div class="faq-a"><p>Yes — in the new regime FY25-26, income up to ₹12,00,000 (after standard deduction) attracts no tax due to the Sec 87A rebate. The rebate phases out between ₹12L and ₹12,75,000.</p></div></details>
+      <details class="faq-static"><summary>How much tax on a ₹12 lakh salary in the new regime?</summary><div class="faq-a"><p>Zero. After the ₹75,000 standard deduction, taxable income is ₹11.25 lakh, and the rebate covers all tax up to ₹12 lakh of taxable income. A salaried person pays no new-regime tax up to ₹12.75 lakh gross salary. In the old regime the same salary without other deductions would be taxed at about ₹1.64 lakh.</p></div></details>
+      <details class="faq-static"><summary>How is 4% cess and surcharge applied?</summary><div class="faq-a"><p>Surcharge is added to income tax when taxable income is high: 10% above ₹50 lakh, 15% above ₹1 crore and 25% above ₹2 crore. The old regime has one more step, 37% above ₹5 crore, while the new regime stops at 25%. Marginal relief makes sure the extra tax is never more than the income above the limit. Then 4% Health &amp; Education Cess is added on tax plus surcharge.</p></div></details>
+      <details class="faq-static"><summary>Is the ₹12,500 rebate under Sec 87A still available?</summary><div class="faq-a"><p>Yes, in the old regime: up to ₹12,500 when taxable income is ₹5 lakh or less. In the new regime the rebate is up to ₹60,000, so tax is zero up to ₹12 lakh of taxable income. Just above ₹12 lakh, marginal relief keeps the tax (before cess) no higher than the income above ₹12 lakh. This relief ends at about ₹12.71 lakh of taxable income.</p></div></details>
       <details class="faq-static"><summary>Does this calculator handle capital gains, crypto, business income?</summary><div class="faq-a"><p>No. This tool covers salaried/freelance income at a basic level. Capital gains (stocks, property, crypto @30%) and business income have their own rules — consult a CA for those.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.incometax.gov.in/iec/foportal/help/individual/return-applicable-1" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Income Tax Department: salaried individuals, AY 2026-27</a>: tax slabs in both regimes, Section 87A rebate, surcharge, cess and Section 80C.</li>
+        <li><a href="https://www.incometaxindia.gov.in/documents/d/guest/faqs-on-computation-of-tax" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Income Tax Department: FAQs on computation of tax</a>: slab rates and worked steps for tax year 2026-27.</li>
+        <li><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%201_Validation%20Rules_AY%202026-27.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Income Tax Department: ITR-1 validation rules, AY 2026-27 (PDF)</a>: the standard deduction limit in each regime.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script src="/assets/js/ads.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'income-tax-calculator', faqs: [
-      { q: 'Which tax regime is the default for FY 2025-26?', a: 'The new regime is now the default. If you don\'t actively choose the old regime in your ITR, the new regime applies. Employees can switch back every year.' },
+      { q: 'Which tax regime is the default for FY 2026-27?', a: 'The new regime is the default. If you don\'t actively choose the old regime in your ITR, the new regime applies. Salaried people without business income can choose again every year.' },
       { q: 'Can I claim 80C, 80D and HRA in the new regime?', a: 'No. The new regime allows the standard deduction (₹75,000) as the only major deduction. Chapter VI-A deductions (80C, 80D), HRA, LTA and most exemptions are not available under it.' },
-      { q: 'How is 4% cess and surcharge applied?', a: 'Health & Education Cess of 4% is added to your income tax in both regimes. Surcharge kicks in for high incomes (10% above ₹50L, 15% above ₹1Cr, etc.) and is capped at 25%/29% under new/old regimes respectively.' },
-      { q: 'Is the ₹12,500 rebate under Sec 87A still available?', a: 'Yes — in the new regime FY25-26, income up to ₹12,00,000 (after standard deduction) attracts no tax due to the Sec 87A rebate. The rebate phases out between ₹12L and ₹12,75,000.' },
+      { q: 'How is 4% cess and surcharge applied?', a: 'Surcharge is added to income tax when taxable income is high: 10% above ₹50 lakh, 15% above ₹1 crore and 25% above ₹2 crore. The old regime has one more step, 37% above ₹5 crore, while the new regime stops at 25%. Marginal relief makes sure the extra tax is never more than the income above the limit. Then 4% Health & Education Cess is added on tax plus surcharge.' },
+      { q: 'Is the ₹12,500 rebate under Sec 87A still available?', a: 'Yes, in the old regime: up to ₹12,500 when taxable income is ₹5 lakh or less. In the new regime the rebate is up to ₹60,000, so tax is zero up to ₹12 lakh of taxable income. Just above ₹12 lakh, marginal relief keeps the tax (before cess) no higher than the income above ₹12 lakh. This relief ends at about ₹12.71 lakh of taxable income.' },
       { q: 'Does this calculator handle capital gains, crypto, business income?', a: 'No. This tool covers salaried/freelance income at a basic level. Capital gains (stocks, property, crypto @30%) and business income have their own rules — consult a CA for those.' }
     ]};
     DC.initCalcPage();
@@ -149,50 +163,64 @@
     document.getElementById('recoIc').innerHTML = DC.icon('scale');
     document.getElementById('fIcon').innerHTML = DC.icon('shield');
 
-    // FY2025-26 slabs
-    const OLD_SLABS = [[300000,0],[300000,0.05],[300000,0.20],[Infinity,0.30]]; // 60 yrs
+    // FY 2026-27 / Tax Year 2026-27 (slabs unchanged from FY 2025-26)
+    const OLD_SLABS = {
+      u60: [[250000,0],[250000,0.05],[500000,0.20],[Infinity,0.30]],
+      s60: [[300000,0],[200000,0.05],[500000,0.20],[Infinity,0.30]],
+      s80: [[500000,0],[500000,0.20],[Infinity,0.30]]
+    };
     const NEW_SLABS = [[400000,0],[400000,0.05],[400000,0.10],[400000,0.15],[400000,0.20],[400000,0.25],[Infinity,0.30]];
+    const OLD_SURCHARGE = [[5000000,0.10],[10000000,0.15],[20000000,0.25],[50000000,0.37]];
+    const NEW_SURCHARGE = [[5000000,0.10],[10000000,0.15],[20000000,0.25]];
     function slabTax(slabs, income) {
       let tax = 0, rem = income, idx = 0;
       for (const s of slabs) { const seg = Math.min(rem, s[0]); tax += seg * s[1]; rem -= seg; if (rem <= 0) break; }
       return tax;
     }
 
+    // Tax + surcharge, with marginal relief at every surcharge limit
+    function withSurcharge(slabs, bands, taxable) {
+      let total = slabTax(slabs, taxable), prevRate = 0;
+      const base = total;
+      for (const b of bands) {
+        if (taxable <= b[0]) break;
+        const atLimit = slabTax(slabs, b[0]) * (1 + prevRate);
+        total = Math.min(base * (1 + b[1]), atLimit + (taxable - b[0]));
+        prevRate = b[1];
+      }
+      return total;
+    }
+    const CESS = 1.04;
+    function newRegimeTax(taxable) {
+      if (taxable <= 1200000) return 0; // 87A rebate, up to 60,000
+      const tax = withSurcharge(NEW_SLABS, NEW_SURCHARGE, taxable);
+      return Math.min(tax, taxable - 1200000) * CESS; // marginal relief just above 12 lakh
+    }
+    function oldRegimeTax(taxable, age) {
+      const slabs = OLD_SLABS[age] || OLD_SLABS.u60;
+      if (taxable <= 500000) return 0; // 87A rebate, up to 12,500
+      return withSurcharge(slabs, OLD_SURCHARGE, taxable) * CESS;
+    }
+
     function compute() {
       const gross = DC.fnum(document.getElementById('income').value);
-      const sd = 75000; // standard deduction (salaried) FY25-26 both regimes
+      const age = document.getElementById('age').value;
+      const SD_OLD = 50000, SD_NEW = 75000; // standard deduction for salaried people
       const d80c = Math.max(0, Math.min(150000, DC.fnum(document.getElementById('d80c').value)));
       const d80d = Math.max(0, DC.fnum(document.getElementById('d80d').value));
       const dhra = Math.max(0, DC.fnum(document.getElementById('dhra').value));
       const doth = Math.max(0, DC.fnum(document.getElementById('doth').value));
-      const totalDed = d80c + d80d + dhra + doth + sd;
+      const totalDed = d80c + d80d + dhra + doth + SD_OLD;
 
-      // Old regime: taxable = gross - deductions (max not exceeding gross)
-      const oldTaxable = Math.max(0, gross - Math.min(gross, totalDed));
-      let oldTax = slabTax(OLD_SLABS, oldTaxable);
-      // New regime: only std deduction
-      const newTaxable = Math.max(0, gross - sd);
-      let newTax = slabTax(NEW_SLABS, newTaxable);
-      // Sec 87A rebate up to ₹60,000 (FY25-26 new) / ₹25,000 (old) for low incomes
-      if (newTaxable <= 1200000) newTax = Math.max(0, newTax - 60000);
-      else {
-        // Marginal relief: tax should not exceed (newTaxable - ₹12L).
-        const marginalCap = newTaxable - 1200000;
-        if (marginalCap > 0 && newTax - 60000 > marginalCap) newTax = marginalCap;
-        else newTax = Math.max(0, newTax - 60000);
-      }
-      if (oldTaxable <= 500000) oldTax = Math.max(0, oldTax - 12500);
-      const cessRate = 0.04;
-      oldTax = oldTax * (1 + cessRate);
-      newTax = newTax * (1 + cessRate);
+      const oldTax = oldRegimeTax(Math.max(0, gross - totalDed), age);
+      const newTax = newRegimeTax(Math.max(0, gross - SD_NEW));
 
       document.getElementById('rOld').textContent = DC.inr(Math.round(oldTax));
       document.getElementById('rNew').textContent = DC.inr(Math.round(newTax));
       const saving = oldTax - newTax;
       const best = saving >= 0 ? 'NEW' : 'OLD';
-      document.getElementById('rBest').textContent = best + ' regime';
+      document.getElementById('rBest').textContent = Math.abs(saving) < 500 ? 'Either' : best + ' regime';
       document.getElementById('rSave').textContent = DC.inr(Math.abs(Math.round(saving)));
-      document.getElementById('rSave').previousElementSibling !== null;
 
       const sig = document.getElementById('signal');
       if (Math.abs(saving) < 500) { sig.className = 'signal yellow'; sig.textContent = '◐ EITHER IS FINE'; }
@@ -202,10 +230,10 @@
       const title = document.getElementById('recoTitle'), txt = document.getElementById('recoText');
       if (Math.abs(saving) < 500) {
         title.textContent = 'Both regimes cost about the same';
-        txt.textContent = 'Your deductions roughly match the new regime benefit. Pick the old regime if you have home-loan interest/HRA this year; otherwise the new regime is simpler.';
+        txt.textContent = 'The tax is nearly the same in both regimes. The new regime is simpler because you do not need investment or rent proofs.';
       } else if (saving > 0) {
         title.textContent = 'Choose the new regime';
-        txt.textContent = 'You save ' + DC.inr(Math.round(saving)) + ' in the new regime FY25-26, even without claiming deductions. Skip the paperwork — opt for new when filing.';
+        txt.textContent = 'You save ' + DC.inr(Math.round(saving)) + ' in the new regime for FY 2026-27, even without claiming deductions. It is the default, so you do not need to opt in.';
       } else {
         title.textContent = 'Choose the old regime';
         txt.textContent = 'Your ' + DC.compact(totalDed) + ' in deductions (80C+80D+HRA+std) make the old regime ' + DC.inr(Math.round(-saving)) + ' cheaper. Keep your investment proofs handy and file old.';
@@ -218,14 +246,14 @@
       });
     }
     document.getElementById('calcBtn').addEventListener('click', compute);
-    ['income','d80c','d80d','dhra','doth'].forEach(function (id) { document.getElementById(id).addEventListener('input', compute); });
+    ['income','age','d80c','d80d','dhra','doth'].forEach(function (id) { document.getElementById(id).addEventListener('input', compute); });
     compute();
 
     document.getElementById('shareBtn').addEventListener('click', function () {
-      DC.shareWhatsApp('Tax calc FY25-26: Old = ' + document.getElementById('rOld').textContent + ', New = ' + document.getElementById('rNew').textContent + ' → ' + document.getElementById('signal').textContent + ' — try DecideCalc!');
+      DC.shareWhatsApp('Tax calc FY 2026-27: Old = ' + document.getElementById('rOld').textContent + ', New = ' + document.getElementById('rNew').textContent + ' → ' + document.getElementById('signal').textContent + ' — try DecideCalc!');
     });
     document.getElementById('copyBtn').addEventListener('click', function () {
-      DC.copyResult('Income Tax FY 2025-26\nOld regime: ' + document.getElementById('rOld').textContent + '\nNew regime: ' + document.getElementById('rNew').textContent + '\n' + document.getElementById('signal').textContent + '\nSaving: ' + document.getElementById('rSave').textContent);
+      DC.copyResult('Income Tax FY 2026-27\nOld regime: ' + document.getElementById('rOld').textContent + '\nNew regime: ' + document.getElementById('rNew').textContent + '\n' + document.getElementById('signal').textContent + '\nSaving: ' + document.getElementById('rSave').textContent);
     });
   </script>
 </body>

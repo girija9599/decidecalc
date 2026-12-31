@@ -5,11 +5,11 @@
   <meta name="google-adsense-account" content="ca-pub-3027138458482943">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>NPS Calculator — National Pension Scheme Retirement Corpus | DecideCalc</title>
-  <meta name="description" content="Free NPS calculator with real rules: 60% lump-sum + mandatory 40% annuity purchase at age 60, tax benefits under 80CCD(1B), and post-retirement monthly pension estimate.">
+  <meta name="description" content="Free NPS calculator with the December 2025 exit rules: up to 80% lump sum and 20% annuity for private subscribers, 60/40 for government staff, plus corpus and monthly pension estimate.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DecideCalc">
   <meta property="og:title" content="NPS Calculator — National Pension Scheme Retirement Corpus | DecideCalc">
-  <meta property="og:description" content="Free NPS calculator with real rules: 60% lump-sum + mandatory 40% annuity purchase at age 60, tax benefits under 80CCD(1B), and post-retirement monthly pension estimate.">
+  <meta property="og:description" content="Free NPS calculator with the December 2025 exit rules: up to 80% lump sum and 20% annuity for private subscribers, 60/40 for government staff, plus corpus and monthly pension estimate.">
   <meta property="og:url" content="https://www.decidecalc.com/calculators/nps-calculator">
   <meta property="og:image" content="https://www.decidecalc.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="NPS Calculator — National Pension Scheme Retirement Corpus | DecideCalc">
-  <meta name="twitter:description" content="Free NPS calculator with real rules: 60% lump-sum + mandatory 40% annuity purchase at age 60, tax benefits under 80CCD(1B), and post-retirement monthly pension estimate.">
+  <meta name="twitter:description" content="Free NPS calculator with the December 2025 exit rules: up to 80% lump sum and 20% annuity for private subscribers, 60/40 for government staff, plus corpus and monthly pension estimate.">
   <meta name="twitter:image" content="https://www.decidecalc.com/assets/img/og.png">
 
   <link rel="canonical" href="https://www.decidecalc.com/calculators/nps-calculator">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"NPS Calculator — National Pension Scheme Retirement Corpus | DecideCalc","url":"https://www.decidecalc.com/calculators/nps-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free NPS calculator with real rules: 60% lump-sum + mandatory 40% annuity purchase at age 60, tax benefits under 80CCD(1B), and post-retirement monthly pension estimate.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"NPS Calculator — National Pension Scheme Retirement Corpus | DecideCalc","url":"https://www.decidecalc.com/calculators/nps-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free NPS calculator with the December 2025 exit rules: up to 80% lump sum and 20% annuity for private subscribers, 60/40 for government staff, plus corpus and monthly pension estimate.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/nps-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/nps-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>NPS Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -67,6 +68,12 @@
             <div class="range-out"><span class="range-val" id="out-ann">6%</span></div>
             <input type="range" id="ann" min="4" max="9" step="0.25" value="6" data-suffix="%">
           </div>
+          <div class="field"><label for="stype">Subscriber type</label>
+            <select class="input" id="stype"><option value="private" selected>Private / All Citizen / Corporate</option><option value="govt">Government employee</option></select>
+          </div>
+          <div class="field"><label for="annPct">Share of corpus used for annuity (%) — more gives a higher pension</label>
+            <input class="input" id="annPct" type="number" min="0" max="100" step="5" value="20">
+          </div>
           <div style="height:8px"></div>
           <button class="btn btn-primary btn-block" id="calcBtn">Calculate NPS Corpus</button>
         </div>
@@ -75,8 +82,8 @@
       <div class="result-panel reveal d2">
         <div class="result-hero"><div class="big" id="rMain">—</div><div class="lbl" id="rLbl">Corpus at age 60</div></div>
         <div class="result-grid">
-          <div class="result-stat"><div class="v" id="rLump">—</div><div class="k">Lump sum (60%, tax-free)</div></div>
-          <div class="result-stat"><div class="v" id="rAnnBuy">—</div><div class="k">Annuity purchase (40%, mandatory)</div></div>
+          <div class="result-stat"><div class="v" id="rLump">—</div><div class="k" id="kLump">Lump sum</div></div>
+          <div class="result-stat"><div class="v" id="rAnnBuy">—</div><div class="k" id="kAnn">Annuity purchase</div></div>
           <div class="result-stat"><div class="v" id="rPension">—</div><div class="k">Est. monthly pension</div></div>
           <div class="result-stat"><div class="v" id="rInvest">—</div><div class="k">Total invested</div></div>
         </div>
@@ -84,7 +91,7 @@
           <button class="btn btn-accent btn-sm" id="shareBtn">Share on WhatsApp</button>
           <button class="btn btn-ghost btn-sm" id="copyBtn">Copy result</button>
         </div>
-        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">The 40% annuity rule is the surprise</h4><p id="recoText">Most NPS calculators show you a huge corpus but forget that at retirement you're legally forced to buy an annuity with at least 40% of it. That annuity pays a monthly pension (6-8%/yr typical), taxed as income. The 60% lump sum is tax-free (Section 10(12A)).</p></div></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">How much can you take out?</h4><p id="recoText"></p></div></div>
       </div>
     </div>
 
@@ -92,32 +99,45 @@
     <section class="mt-4 card reveal" style="max-width:none">
       <h2>NPS in three quick rules</h2>
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
-        <li><b>Tax:</b> 80CCD(1) under 80C's ₹1.5L + additional ₹50K under 80CCD(1B) — saves up to ₹15,600/yr for 30% bracket</li>
-        <li><b>Lock-in:</b> can't exit before 60 (except special circumstances) — genuinely locked money</li>
-        <li><b>At 60:</b> min 40% must buy an annuity (pension fund), the 60% rest is yours tax-free, full withdrawal only allowed if total corpus &lt; ₹5L</li>
+        <li><b>Tax:</b> (old regime) 80CCD(1) under 80C's ₹1.5L + additional ₹50K under 80CCD(1B) — saves up to ₹15,600/yr for 30% bracket</li>
+        <li><b>Lock-in:</b> All Citizen subscribers can now take a normal exit after 15 years or at 60, whichever is earlier. This calculator projects to age 60.</li>
+        <li><b>At exit, private subscribers:</b> up to 80% lump sum and at least 20% annuity. Corpus up to ₹8 lakh can be taken fully in cash. Between ₹8 lakh and ₹12 lakh, up to ₹6 lakh can be taken at once and the rest as phased withdrawals or annuity.</li>
+        <li><b>At exit, government staff:</b> up to 60% lump sum and at least 40% annuity, with the same ₹8 lakh and ₹12 lakh limits.</li>
+        <li><b>Tax on the lump sum:</b> the tax law exempts 60% of the corpus. Whether the extra 20% is also tax-free is not settled, so plan as if it may be taxed.</li>
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Reality check:</b> if you're in the 30% bracket, the ₹50K 80CCD(1B) deduction saves ₹15,600/yr — over 30 years that's ₹4.7L of pure tax savings, separate from investment growth. This is what makes NPS a strong Tier-1 choice for salaried investors.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: a higher annuity share</h2>
+      <p style="margin-top:8px">On a corpus of ₹1 crore, 20% in an annuity at 6% pays ₹10,000 a month and leaves ₹80 lakh. With 40% you get ₹20,000 a month and ₹60 lakh.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
-      <details class="faq-static"><summary>What if my corpus is less than ₹5 lakh at retirement?</summary><div class="faq-a"><p>If total corpus at 60 is ≤ ₹5 lakh, you can withdraw 100% — no mandatory annuity purchase. Above ₹5L, the 40/60 split applies.</p></div></details>
-      <details class="faq-static"><summary>Can I withdraw NPS before 60?</summary><div class="faq-a"><p>Partial: up to 25% of your OWN contributions for specific needs (child education, marriage, medical, home purchase) after 3 years, max 3 times ever. Full exit before 60 requires corpus &gt;₹2.5L → 80% forced into annuity, 20% lump sum taxed as income.</p></div></details>
-      <details class="faq-static"><summary>Is NPS better than EPF + mutual funds?</summary><div class="faq-a"><p>They solve different problems. NPS has the ₹50K extra deduction beyond 80C, but 40% is forced into an annuity that pays taxable income. MF has more liquidity and no annuity lock. Most advisors suggest: max EPF + 80C first, then ₹50K NPS for the extra deduction, then MF for the remainder.</p></div></details>
-      <details class="faq-static"><summary>What if I choose aggressive (75% equity) vs conservative?</summary><div class="faq-a"><p>At 75% equity historically you see 10-11% vs 8.5-9.5% for conservative 25% equity. Over 30 years the difference between 9% and 11% on ₹5K/month is ₹68L vs ₹1.1Cr — 62% more corpus. But more volatility in middle years.</p></div></details>
-      <details class="faq-static"><summary>How much pension will ₹10,000/month in NPS give?</summary><div class="faq-a"><p>At a 10% assumed return over 30 years, ₹10,000/month builds roughly a ₹2.2-2.3 crore corpus. With the mandatory 40% annuity at 6%, that pays about ₹45,000/month pension plus a ₹1.3+ crore tax-free lump sum. Higher equity allocation (up to 75% under Active Choice) can push this meaningfully higher.</p></div></details>
-      <details class="faq-static"><summary>Can I withdraw from NPS before 60?</summary><div class="faq-a"><p>Partial withdrawal of up to 25% of your own contributions is allowed after 3 years, for specified needs (higher education, house purchase, critical illness) - maximum 3 times in the whole tenure. Full early exit converts 80% to annuity; the rest is taxed.</p></div></details>
+      <details class="faq-static"><summary>What if my corpus is less than ₹8 lakh at retirement?</summary><div class="faq-a"><p>The limit is now ₹8 lakh. If your total corpus at normal exit is ₹8 lakh or less, you can withdraw 100% with no annuity. Between ₹8 lakh and ₹12 lakh you can take up to ₹6 lakh at once and the rest as phased withdrawals or annuity.</p></div></details>
+      <details class="faq-static"><summary>Can I withdraw NPS before 60?</summary><div class="faq-a"><p>Partial withdrawal of up to 25% of your OWN contributions is allowed after 3 years for specific needs such as education, marriage, illness or a home. A full premature exit allows up to 20% as lump sum and needs at least 80% in annuity, unless the corpus is ₹5 lakh or less, when you can take it all.</p></div></details>
+      <details class="faq-static"><summary>Is NPS better than EPF + mutual funds?</summary><div class="faq-a"><p>They solve different problems. NPS gives an extra ₹50,000 deduction beyond 80C in the old regime, but at least 20% of the corpus (40% for government staff) goes into an annuity with taxable pension. Mutual funds have more liquidity and no annuity. Many people first use EPF and 80C, then NPS for the extra deduction, then mutual funds.</p></div></details>
+      <details class="faq-static"><summary>What if I choose aggressive (75% equity) vs conservative?</summary><div class="faq-a"><p>More equity has historically given higher but less steady returns. Over 30 years, ₹5,000 a month grows to about ₹92 lakh at 9% and about ₹1.42 crore at 11%, which is 53% more. Returns are not guaranteed.</p></div></details>
+      <details class="faq-static"><summary>How much pension will ₹10,000/month in NPS give?</summary><div class="faq-a"><p>At a 10% assumed return over 30 years, ₹10,000/month builds about ₹2.28 crore. A private subscriber who uses the minimum 20% for annuity at 6% gets about ₹22,800/month pension and a ₹1.82 crore lump sum. With 40% in annuity the pension is about ₹45,600/month and the lump sum ₹1.37 crore.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2206763" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Press Information Bureau: NPS exit and withdrawal rule changes</a>: lump sum and annuity shares at exit, by corpus size and subscriber type.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'nps-calculator', faqs: [
-      { q: 'What if my corpus is less than ₹5 lakh at retirement?', a: 'If total corpus at 60 is ≤ ₹5 lakh, you can withdraw 100% — no mandatory annuity purchase. Above ₹5L, the 40/60 split applies.' },
-      { q: 'Can I withdraw NPS before 60?', a: 'Partial: up to 25% of your OWN contributions for specific needs (child education, marriage, medical, home purchase) after 3 years, max 3 times ever. Full exit before 60 requires corpus >₹2.5L → 80% forced into annuity, 20% lump sum taxed as income.' },
-      { q: 'Is NPS better than EPF + mutual funds?', a: 'They solve different problems. NPS has the ₹50K extra deduction beyond 80C, but 40% is forced into an annuity that pays taxable income. MF has more liquidity and no annuity lock. Most advisors suggest: max EPF + 80C first, then ₹50K NPS for the extra deduction, then MF for the remainder.' },
-      { q: 'What if I choose aggressive (75% equity) vs conservative?', a: 'At 75% equity historically you see 10-11% vs 8.5-9.5% for conservative 25% equity. Over 30 years the difference between 9% and 11% on ₹5K/month is ₹68L vs ₹1.1Cr — 62% more corpus. But more volatility in middle years.' }
+      { q: 'What if my corpus is less than ₹8 lakh at retirement?', a: 'The limit is now ₹8 lakh. If your total corpus at normal exit is ₹8 lakh or less, you can withdraw 100% with no annuity. Between ₹8 lakh and ₹12 lakh you can take up to ₹6 lakh at once and the rest as phased withdrawals or annuity.' },
+      { q: 'Can I withdraw NPS before 60?', a: 'Partial withdrawal of up to 25% of your OWN contributions is allowed after 3 years for specific needs such as education, marriage, illness or a home. A full premature exit allows up to 20% as lump sum and needs at least 80% in annuity, unless the corpus is ₹5 lakh or less, when you can take it all.' },
+      { q: 'Is NPS better than EPF + mutual funds?', a: 'They solve different problems. NPS gives an extra ₹50,000 deduction beyond 80C in the old regime, but at least 20% of the corpus (40% for government staff) goes into an annuity with taxable pension. Mutual funds have more liquidity and no annuity. Many people first use EPF and 80C, then NPS for the extra deduction, then mutual funds.' },
+      { q: 'What if I choose aggressive (75% equity) vs conservative?', a: 'More equity has historically given higher but less steady returns. Over 30 years, ₹5,000 a month grows to about ₹92 lakh at 9% and about ₹1.42 crore at 11%, which is 53% more. Returns are not guaranteed.' }
     ]};
     DC.initCalcPage();
     document.getElementById('ic').innerHTML = DC.icon('shield');
@@ -144,9 +164,15 @@
       for (let m = 0; m < n; m++) corpus = (corpus + sip) * (1 + r);
       const invested = sip * n;
 
-      const lump = corpus * 0.60;
-      const annBuy = corpus * 0.40;
+      // PFRDA exit rules, December 2025. Government staff keep the 40% annuity minimum.
+      const govt = document.getElementById('stype').value === 'govt';
+      const minAnn = corpus <= 800000 ? 0 : govt ? 40 : 20;
+      const annShare = Math.min(100, Math.max(minAnn, DC.fnum(document.getElementById('annPct').value)));
+      const annBuy = corpus * annShare / 100;
+      const lump = corpus - annBuy;
       const pension = annBuy * ann / 12;
+      document.getElementById('kLump').textContent = 'Lump sum (' + (100 - annShare) + '%)';
+      document.getElementById('kAnn').textContent = 'Annuity purchase (' + annShare + '%, minimum ' + minAnn + '%)';
 
       document.getElementById('rMain').textContent = DC.compact(corpus);
       document.getElementById('rLbl').textContent = 'Corpus at age 60 (' + yrs + ' years)';
@@ -155,23 +181,26 @@
       document.getElementById('rPension').textContent = DC.inr(Math.round(pension)) + '/mo';
       document.getElementById('rInvest').textContent = DC.compact(invested);
 
-      const ratio = corpus / (invested || 1);
       let title, text;
-      if (ratio > 4) {
-        title = 'Long duration compounding is doing the heavy lifting';
-        text = 'Over ' + yrs + ' years even a modest ' + (rate*100).toFixed(1) + '% turns ' + DC.compact(invested) + ' into ' + DC.compact(corpus) + '. Don\'t over-tweak the equity mix — consistency wins.';
-      } else if (yrs < 10) {
-        title = 'Short runway — consider higher equity allocation';
-        text = 'With only ' + yrs + ' years to 60, the corpus won\'t compound much. If risk appetite allows, a Tier-I Active choice with 75% equity can materially close the gap.';
+      if (corpus <= 800000) {
+        title = 'You can take the full corpus in cash';
+        text = 'A corpus up to ₹8 lakh can be withdrawn 100% at normal exit. Buying an annuity is optional.';
+      } else if (corpus <= 1200000) {
+        title = 'Two ways to exit';
+        text = 'With a corpus between ₹8 lakh and ₹12 lakh, you can use the split shown here, or take up to ₹6 lakh at once and the rest as phased withdrawals or annuity.';
+      } else if (100 - annShare > 60) {
+        title = 'Check the tax on the part above 60%';
+        text = 'You can take ' + (100 - annShare) + '% as lump sum, but the tax law clearly exempts only 60% of the corpus (' + DC.compact(corpus * 0.6) + '). The rest may be taxed at your slab until the rule is clarified.';
       } else {
-        title = 'SWP from the 60% lump often beats the annuity';
-        text = 'Many retirees put the 60% lump in a balanced MF and use a Systematic Withdrawal Plan instead of relying only on the annuity pension — historically higher effective yield.';
+        title = 'Your ' + DC.compact(invested) + ' could grow to ' + DC.compact(corpus);
+        text = 'Pension from the annuity is taxed at your slab. A bigger annuity share gives more pension and a smaller lump sum.';
       }
       document.getElementById('recoTitle').textContent = title;
       document.getElementById('recoText').textContent = text;
     }
     document.getElementById('calcBtn').addEventListener('click', compute);
-    ['age','sip','rate','ann'].forEach(function (id){document.getElementById(id).addEventListener('input', compute);});
+    ['age','sip','rate','ann','stype','annPct'].forEach(function (id){document.getElementById(id).addEventListener('input', compute);});
+    document.getElementById('stype').addEventListener('change', function () { document.getElementById('annPct').value = this.value === 'govt' ? 40 : 20; compute(); });
     compute();
 
     document.getElementById('shareBtn').addEventListener('click', function () { DC.shareWhatsApp('My NPS corpus at 60: ' + document.getElementById('rMain').textContent + ' — via DecideCalc'); });

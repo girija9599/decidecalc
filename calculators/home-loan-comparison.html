@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Home Loan Comparison Calculator — Compare Two Loans Side-by-Side | DecideCalc","url":"https://www.decidecalc.com/calculators/home-loan-comparison","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free home loan comparison calculator. Compare two loan offers: different amounts, rates, tenures, and processing fees — see true lifetime cost including fees.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Home Loan Comparison Calculator — Compare Two Loans Side-by-Side | DecideCalc","url":"https://www.decidecalc.com/calculators/home-loan-comparison","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free home loan comparison calculator. Compare two loan offers: different amounts, rates, tenures, and processing fees — see true lifetime cost including fees.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/home-loan-comparison">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/home-loan-comparison">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Home Loan Comparison</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -103,24 +104,68 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Refinancing math:</b> if a competitor offers 0.5% less, calculate remaining-tenure savings; refinancing fee (typically 0.5-1% + ₹5-15K legal) should be &lt; 1/3rd of savings for the switch to make sense.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: lower rate or lower fee?</h2>
+      <p style="margin-top:8px">Two banks offer ₹50 lakh for 20 years.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left"></th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Loan A</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Loan B</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Rate</td><td style="padding:8px 12px 8px 0">8.50%</td><td style="padding:8px 12px 8px 0">8.35%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Processing fee</td><td style="padding:8px 12px 8px 0">₹5,000</td><td style="padding:8px 12px 8px 0">₹40,000</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">EMI</td><td style="padding:8px 12px 8px 0">₹43,391</td><td style="padding:8px 12px 8px 0">₹42,918</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Total interest</td><td style="padding:8px 12px 8px 0">₹54,13,879</td><td style="padding:8px 12px 8px 0">₹53,00,236</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Total cost with fee</td><td style="padding:8px 12px 8px 0">₹1,04,18,879</td><td style="padding:8px 12px 8px 0">₹1,03,40,236</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Loan B saves ₹474 every month. The extra fee of ₹35,000 comes back in about 74 months. If you plan to sell the house or repay the loan before that, Loan A is cheaper. If you stay longer, Loan B wins.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Same rate, different tenure</h3>
+      <p style="margin-top:8px">₹50 lakh at 8.5%:</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Tenure</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">EMI</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Total interest</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">15 years</td><td style="padding:8px 12px 8px 0">₹49,237</td><td style="padding:8px 12px 8px 0">₹38,62,656</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">20 years</td><td style="padding:8px 12px 8px 0">₹43,391</td><td style="padding:8px 12px 8px 0">₹54,13,879</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">25 years</td><td style="padding:8px 12px 8px 0">₹40,261</td><td style="padding:8px 12px 8px 0">₹70,78,406</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">30 years</td><td style="padding:8px 12px 8px 0">₹38,446</td><td style="padding:8px 12px 8px 0">₹88,40,443</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">A longer loan makes the EMI smaller but costs far more. Always compare two offers with the same amount and the same tenure first. Change the tenure only after that.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Costs that do not show in the rate</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Legal and technical valuation fees.</li>
+        <li>GST on the processing fee.</li>
+        <li>Home loan insurance added to the loan amount. You then pay interest on it for the whole term.</li>
+        <li>Stamp duty on the loan agreement in some states.</li>
+        <li>A teaser rate that goes up after the first year or two.</li>
+      </ul>
+      <p style="margin-top:8px">Ask each bank for one written list with all charges. Enter the total in the processing fee box so that the comparison is fair.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">What to ask about a floating rate</h3>
+      <p style="margin-top:8px">Most new floating home loans follow an outside benchmark such as the repo rate, which RBI raised to 6% on 4 December 2026. Your rate is the benchmark plus a spread. Ask how often it resets and whether the spread can change if your credit score falls. Two loans with the same rate today can move apart if one has a bigger spread.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Is SBI always cheaper than HDFC?</summary><div class="faq-a"><p>Usually 10-40bps cheaper on headline rate, but HDFC/ICICI offer better digital experience and faster processing. Negotiate: get HDFC/ICICI quote first, then take it to SBI — they almost always match for prime borrowers.</p></div></details>
       <details class="faq-static"><summary>Floating vs fixed rate for home loan?</summary><div class="faq-a"><p>Floating is almost always better in India. Fixed-rate retail home loans typically have 2-4% prepayment penalty, while floating is penalty-free by RBI mandate. Rates also tend to converge at refinance anyway.</p></div></details>
       <details class="faq-static"><summary>Should I extend tenure to lower EMI?</summary><div class="faq-a"><p>Only if cash-flow pinched. At 20 yrs vs 30 yrs on ₹50L at 8.5%: EMI drops ₹5.2K but total interest rises ₹13.6L. Most advisors say cap tenure at retirement age, then aggressively prepay.</p></div></details>
-      <details class="faq-static"><summary>What about PMAY subsidy?</summary><div class="faq-a"><p>Pradhan Mantri Awas Yojana CLSS adds ₹2.30-2.67L upfront subsidy for eligible buyers (income &amp; loan caps apply). Check eligibility BEFORE finalizing — non-CLSS agreements can't be converted.</p></div></details>
+      <details class="faq-static"><summary>What about PMAY subsidy?</summary><div class="faq-a"><p>The old CLSS subsidy (₹2.30-2.67 lakh upfront) is closed. PMAY-U 2.0 now has an Interest Subsidy Scheme: 4% on the first ₹8 lakh of the loan, up to ₹1.80 lakh paid in five yearly instalments, for families earning up to ₹9 lakh, with limits on loan and house value. Check eligibility with your lender before finalizing.</p></div></details>
 </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+        <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12939" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Housing Finance Companies Directions, 2025</a>: the 75% to 90% loan-to-value limits on home loans from housing finance companies.</li>
+        <li><a href="https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: policy statement, 4 December 2026</a>: the repo rate of 6%.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'home-loan-comparison', faqs: [
       { q: 'Is SBI always cheaper than HDFC?', a: 'Usually 10-40bps cheaper on headline rate, but HDFC/ICICI offer better digital experience and faster processing. Negotiate: get HDFC/ICICI quote first, then take it to SBI — they almost always match for prime borrowers.' },
       { q: 'Floating vs fixed rate for home loan?', a: 'Floating is almost always better in India. Fixed-rate retail home loans typically have 2-4% prepayment penalty, while floating is penalty-free by RBI mandate. Rates also tend to converge at refinance anyway.' },
       { q: 'Should I extend tenure to lower EMI?', a: 'Only if cash-flow pinched. At 20 yrs vs 30 yrs on ₹50L at 8.5%: EMI drops ₹5.2K but total interest rises ₹13.6L. Most advisors say cap tenure at retirement age, then aggressively prepay.' },
-      { q: 'What about PMAY subsidy?', a: 'Pradhan Mantri Awas Yojana CLSS adds ₹2.30-2.67L upfront subsidy for eligible buyers (income & loan caps apply). Check eligibility BEFORE finalizing — non-CLSS agreements can\'t be converted.' }
+      { q: 'What about PMAY subsidy?', a: 'The old CLSS subsidy (₹2.30-2.67 lakh upfront) is closed. PMAY-U 2.0 now has an Interest Subsidy Scheme: 4% on the first ₹8 lakh of the loan, up to ₹1.80 lakh paid in five yearly instalments, for families earning up to ₹9 lakh, with limits on loan and house value. Check eligibility with your lender before finalizing.' }
     ]};
     DC.initCalcPage();
     document.getElementById('ic').innerHTML = DC.icon('home');

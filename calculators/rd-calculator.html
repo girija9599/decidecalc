@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"RD Calculator — Recurring Deposit Maturity Value | DecideCalc","url":"https://www.decidecalc.com/calculators/rd-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free RD calculator for Indian banks. Compute monthly recurring deposit maturity with quarterly compounding. Compare to FD for the same money. Free, offline.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"RD Calculator — Recurring Deposit Maturity Value | DecideCalc","url":"https://www.decidecalc.com/calculators/rd-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free RD calculator for Indian banks. Compute monthly recurring deposit maturity with quarterly compounding. Compare to FD for the same money. Free, offline.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/rd-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/rd-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>RD Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -72,47 +73,73 @@
           <div class="result-stat"><div class="v" id="rDeposited">—</div><div class="k">Total deposited</div></div>
           <div class="result-stat"><div class="v" id="rInt">—</div><div class="k">Interest earned</div></div>
           <div class="result-stat"><div class="v" id="rVsFD">—</div><div class="k">vs same money in FD</div></div>
-          <div class="result-stat"><div class="v" id="rAvg">—</div><div class="k">Avg yield</div></div>
+          <div class="result-stat"><div class="v" id="rAvg">—</div><div class="k">Interest per year on total deposit</div></div>
         </div>
         <div class="chart-wrap"><canvas id="rdChart"></canvas></div>
         <div class="result-actions">
           <button class="btn btn-accent btn-sm" id="shareBtn">Share on WhatsApp</button>
           <button class="btn btn-ghost btn-sm" id="copyBtn">Copy result</button>
         </div>
-        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">RD builds discipline; FD beats bulk returns</h4><p id="recoText">For the same ₹5K × 36 months, an FD locks the entire ₹1.8L upfront at 7% and earns more than a RD that gradually deploys. But RD's monthly habit is the reason middle-class India saves.</p></div></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">RD builds discipline; FD beats bulk returns</h4><p id="recoText">An FD needs the full amount on day one, so it earns more at the same rate. An RD lets you build the same amount month by month.</p></div></div>
       </div>
     </div>
 
     <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini" id="relatedTools"></div></section>
     <section class="mt-4 card reveal" style="max-width:none">
       <h2>How RD maturity is calculated</h2>
-      <p class="mt-2">RBI and Indian banks compound RD quarterly. Each monthly instalment earns interest from its deposit date. Formula chains per-quarter blocks using FV of ordinary annuity:
-      <code>M = P × [(1+r/4)^(n/3) − 1] / (1 − (1+r/4)^(−1/3))</code>.</p>
+      <p class="mt-2">RBI and Indian banks compound RD quarterly. Each monthly instalment earns interest from its deposit date, so the maturity value is the sum over all instalments:
+      <code>M = P × [(1+r/4)^(n/3) − 1] / [1 − (1+r/4)^(−1/3)]</code>.</p>
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
-        <li><b>RD at 6.8% vs FD at 7% on ₹5K × 36mo:</b> RD maturity ≈ ₹2,00,031 · FD ₹2,21,640 (if you'd deposited ₹1.8L upfront)</li>
+        <li><b>RD at 6.8% vs FD at 7% on ₹5K × 36mo:</b> RD maturity ≈ ₹2,00,059 · FD ₹2,21,659 (if you'd deposited ₹1.8L upfront)</li>
         <li>Missed instalment typically costs 1.5–2% penalty per missed month</li>
         <li>Interest is taxable as income at your slab (unlike EPF/PPF)</li>
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Auto-sweep:</b> many banks (HDFC, ICICI) auto-sweep excess savings into RDs — check if yours does. Set the ₹5K auto-debit right after salary.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Maturity for common deposits at 6.8%</h2>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Monthly deposit</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">12 months</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">36 months</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">60 months</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">₹1,000</td><td style="padding:8px 12px 8px 0">₹12,449</td><td style="padding:8px 12px 8px 0">₹40,012</td><td style="padding:8px 12px 8px 0">₹71,554</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">₹2,000</td><td style="padding:8px 12px 8px 0">₹24,897</td><td style="padding:8px 12px 8px 0">₹80,024</td><td style="padding:8px 12px 8px 0">₹1,43,108</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">₹5,000</td><td style="padding:8px 12px 8px 0">₹62,244</td><td style="padding:8px 12px 8px 0">₹2,00,059</td><td style="padding:8px 12px 8px 0">₹3,57,771</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">₹10,000</td><td style="padding:8px 12px 8px 0">₹1,24,487</td><td style="padding:8px 12px 8px 0">₹4,00,118</td><td style="padding:8px 12px 8px 0">₹7,15,542</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">These figures use quarterly compounding and are before tax. Your bank may round slightly differently.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: saving for a ₹1.5 lakh course</h3>
+      <p style="margin-top:8px">You need ₹1,50,000 in 24 months. At 6.8%, each ₹1,000 a month grows to ₹25,766. So you need about ₹5,822 a month. Without any interest it would be ₹6,250. In a short RD, most of the final amount is your own money, so the habit matters more than the rate.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Can you afford the monthly amount?</h3>
+      <p style="margin-top:8px">Choose an amount that you can pay even in a costly month. If you are not sure about ₹10,000, open two RDs of ₹5,000. In a difficult month you can close one and keep the other running. Set the debit date two or three days after your salary comes.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Breaking an RD early</h3>
+      <p style="margin-top:8px">Banks usually allow it. They pay interest at the rate for the time you completed and may cut a penalty of around 0.5% to 1%. If you need the money only for a few weeks, ask for a loan against the RD. It may cost less than losing the interest.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
-      <details class="faq-static"><summary>Is RD interest taxable?</summary><div class="faq-a"><p>Yes — fully taxed as "Income from other sources" at your slab. Banks deduct 10% TDS once annual RD interest crosses ₹40,000 (₹50,000 for seniors).</p></div></details>
+      <details class="faq-static"><summary>Is RD interest taxable?</summary><div class="faq-a"><p>Yes — fully taxed as "Income from other sources" at your slab. Banks deduct 10% TDS once annual RD interest crosses ₹50,000 (₹1,00,000 for seniors).</p></div></details>
       <details class="faq-static"><summary>What if I miss a monthly instalment?</summary><div class="faq-a"><p>Most banks charge a small penalty (₹1.5–2 per ₹100 overdue) and may convert the RD to a simple deposit. 4+ missed payments usually auto-close the account.</p></div></details>
       <details class="faq-static"><summary>RD vs SIP in mutual funds?</summary><div class="faq-a"><p>RD gives certainty — rate locked at start. SIP gives higher average return over long horizons (11-13% historically) but with volatility. Use RD for short goals (&lt;3 yrs), SIP for long.</p></div></details>
       <details class="faq-static"><summary>Is Post Office RD different?</summary><div class="faq-a"><p>Same idea — 5-yr term at ~6.7% quarterly compounding (2026). Slightly lower than some banks but with sovereign backing. Min ₹100/mo, no upper limit.</p></div></details>
       <details class="faq-static"><summary>How is RD interest calculated?</summary><div class="faq-a"><p>Each monthly instalment compounds separately for the months it stays invested, with quarterly compounding at most banks. That is why the effective return is lower than an FD of the same rate: the average rupee is invested for only about half the tenure.</p></div></details>
-      <details class="faq-static"><summary>Is RD interest taxable?</summary><div class="faq-a"><p>Yes - fully at your income-tax slab, and banks deduct 10% TDS if annual interest crosses ₹40,000 (₹50,000 for senior citizens). Unlike PPF or SSY, RDs get no tax break on either investment or interest.</p></div></details>
+      <details class="faq-static"><summary>Is RD interest taxable?</summary><div class="faq-a"><p>Yes - fully at your income-tax slab, and banks deduct 10% TDS if annual interest crosses ₹50,000 (₹1,00,000 for senior citizens). Unlike PPF or SSY, RDs get no tax break on either investment or interest.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=132" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">National Savings Institute, Ministry of Finance</a>: current and past interest rates for PPF, NSC, KVP, Sukanya Samriddhi, SCSS, recurring and time deposits.</li>
+        <li><a href="https://www.dicgc.org.in/FAQs" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">DICGC: deposit insurance FAQs</a>: the ₹5 lakh insurance limit on savings, fixed and recurring deposits.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'rd-calculator', faqs: [
-      { q: 'Is RD interest taxable?', a: 'Yes — fully taxed as "Income from other sources" at your slab. Banks deduct 10% TDS once annual RD interest crosses ₹40,000 (₹50,000 for seniors).' },
+      { q: 'Is RD interest taxable?', a: 'Yes — fully taxed as "Income from other sources" at your slab. Banks deduct 10% TDS once annual RD interest crosses ₹50,000 (₹1,00,000 for seniors).' },
       { q: 'What if I miss a monthly instalment?', a: 'Most banks charge a small penalty (₹1.5–2 per ₹100 overdue) and may convert the RD to a simple deposit. 4+ missed payments usually auto-close the account.' },
       { q: 'RD vs SIP in mutual funds?', a: 'RD gives certainty — rate locked at start. SIP gives higher average return over long horizons (11-13% historically) but with volatility. Use RD for short goals (<3 yrs), SIP for long.' },
       { q: 'Is Post Office RD different?', a: 'Same idea — 5-yr term at ~6.7% quarterly compounding (2026). Slightly lower than some banks but with sovereign backing. Min ₹100/mo, no upper limit.' }
@@ -129,23 +156,22 @@
       const n = DC.fnum(document.getElementById('mo').value);
       document.getElementById('out-m').textContent = '₹' + P.toLocaleString('en-IN');
       document.getElementById('out-t').textContent = n + ' months (' + (n/12).toFixed(1) + ' yrs)';
-      if (P <= 0 || r <= 0 || r > 12 || n <= 0) {
+      if (P <= 0 || r < 0 || r > 12 || n <= 0) {
         ['rMain','rDeposited','rInt','rVsFD','rAvg'].forEach(function (id){document.getElementById(id).textContent='—';});
         return;
       }
-      // Quarterly compounding: balance grows as monthly deposits mature
-      const rq = r / 400;  // quarterly rate
+      // Every instalment earns quarterly-compounded interest from the month it is paid
+      const g = Math.pow(1 + r / 400, 1 / 3);
       let balance = 0;
       const points = [0];
       for (let mm = 1; mm <= n; mm++) {
-        balance += P;
-        if (mm % 3 === 0 || mm === n) balance *= (1 + rq);
+        balance = (balance + P) * g;
         points.push(balance);
       }
       const deposited = P * n;
       const interest = balance - deposited;
       // FD comparison: same total deposited upfront for n months
-      const fd = deposited * Math.pow(1 + r / 400, Math.floor(n / 3));
+      const fd = deposited * Math.pow(1 + r / 400, n / 3);
       // Avg annual yield
       const avgYield = (interest / deposited) * (12 / n) * 100;
 
@@ -158,7 +184,7 @@
       const labels = [], data = [];
       for (let q = 0; q <= n; q += 3) {
         labels.push('M ' + q);
-        const b = points[Math.min(q, n - 1)];
+        const b = points[q];
         data.push(Math.round(b));
       }
       if (chart) chart.destroy();

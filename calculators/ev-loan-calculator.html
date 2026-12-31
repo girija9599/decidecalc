@@ -37,6 +37,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Electric Vehicle (EV) Loan Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -111,13 +112,19 @@
       <details class="faq-static"><summary>Should I finance an electric scooter or car for a longer tenure?</summary><div class="faq-a"><p>Keep it at 5 years or less. EV resale values in India are still uncertain (battery-condition-dependent, thin used market), so a 7-year loan risks owing more than the car is worth. Battery warranties of 8 years / 1,60,000 km are now standard — staying inside the warranty window for the whole loan is a sensible guardrail.</p></div></details>
       <details class="faq-static"><summary>Does an EV loan cover the home charger and installation?</summary><div class="faq-a"><p>Often yes — many banks finance the charger and installation as part of the on-road package (typically ₹15,000–₹50,000 including wiring and a 7.2–7.4 kW wall box), and some manufacturers bundle a charger free with the car. If it's not included, adding roughly ₹25,000 to the loan raises the EMI by only about ₹520 over 5 years — usually worth it versus unsecured borrowing.</p></div></details>
     </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
   <script src="/assets/js/dc-currency.js?v=20260913-7"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'ev-loan-calculator'};
@@ -215,6 +222,7 @@
     });
 
     compute();
+    if (!window.Chart) window.addEventListener('load', compute); // chart library loads deferred
   </script>
 </body>
 </html>

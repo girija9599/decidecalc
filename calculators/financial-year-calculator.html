@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Financial Year Finder — Indian FY / Assessment Year / Quarter | DecideCalc","url":"https://www.decidecalc.com/calculators/financial-year-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free Indian financial year calculator. Enter any date to find its FY (Apr-Mar), Assessment Year (AY), fiscal quarter (Q1-Q4), and applicable tax-years.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Financial Year Finder — Indian FY / Assessment Year / Quarter | DecideCalc","url":"https://www.decidecalc.com/calculators/financial-year-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free Indian financial year calculator. Enter any date to find its FY (Apr-Mar), Assessment Year (AY), fiscal quarter (Q1-Q4), and applicable tax-years.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/financial-year-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/financial-year-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/datetime">Date & Time</a><span class="sep">/</span><span>Financial Year Finder</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -64,7 +65,7 @@
         <div class="result-hero"><div class="big" id="rMain">—</div><div class="lbl" id="rLbl">Financial Year</div></div>
         <div class="result-grid">
           <div class="result-stat"><div class="v" id="rFY">—</div><div class="k">Financial Year (FY)</div></div>
-          <div class="result-stat"><div class="v" id="rAY">—</div><div class="k">Assessment Year (AY)</div></div>
+          <div class="result-stat"><div class="v" id="rAY">—</div><div class="k" id="rAYLbl">Assessment Year (AY)</div></div>
           <div class="result-stat"><div class="v" id="rQ">—</div><div class="k">Fiscal Quarter</div></div>
           <div class="result-stat"><div class="v" id="rCalYr">—</div><div class="k">Calendar Year</div></div>
           <div class="result-stat"><div class="v" id="rFYStart">—</div><div class="k">FY start date</div></div>
@@ -74,7 +75,7 @@
           <button class="btn btn-accent btn-sm" id="shareBtn">Share on WhatsApp</button>
           <button class="btn btn-ghost btn-sm" id="copyBtn">Copy result</button>
         </div>
-        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">FY vs AY confuses everyone</h4><p id="recoText">A salary earned in FY 2025-26 is DECLARED in AY 2026-27. Income tax returns always reference the AY. Business turnover, GST returns and audits reference the FY. Don't mix them up.</p></div></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">FY, AY and the new Tax Year</h4><p id="recoText">Salary earned up to 31 March 2026 (FY 2025-26) is declared in AY 2026-27. From 1 April 2026 the Income-tax Act 2025 uses one term, Tax Year: income earned in FY 2026-27 belongs to Tax Year 2026-27, and there is no separate assessment year. GST returns and company accounts still use the FY.</p></div></div>
       </div>
     </div>
 
@@ -89,23 +90,57 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>US companies in India:</b> MNCs often follow US calendar quarters (Jan-Mar = Q1, etc.). Check your employer's convention — Q1 for them may be Q4 by Indian tax law.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Same date, different year names</h2>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Date</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Financial year</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Income tax name</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Quarter</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">31 March 2025</td><td style="padding:8px 12px 8px 0">FY 2024-25</td><td style="padding:8px 12px 8px 0">AY 2025-26</td><td style="padding:8px 12px 8px 0">Q4</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">1 April 2025</td><td style="padding:8px 12px 8px 0">FY 2025-26</td><td style="padding:8px 12px 8px 0">AY 2026-27</td><td style="padding:8px 12px 8px 0">Q1</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">15 August 2025</td><td style="padding:8px 12px 8px 0">FY 2025-26</td><td style="padding:8px 12px 8px 0">AY 2026-27</td><td style="padding:8px 12px 8px 0">Q2</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">31 March 2026</td><td style="padding:8px 12px 8px 0">FY 2025-26</td><td style="padding:8px 12px 8px 0">AY 2026-27</td><td style="padding:8px 12px 8px 0">Q4</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">1 April 2026</td><td style="padding:8px 12px 8px 0">FY 2026-27</td><td style="padding:8px 12px 8px 0">Tax Year 2026-27</td><td style="padding:8px 12px 8px 0">Q1</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">10 January 2027</td><td style="padding:8px 12px 8px 0">FY 2026-27</td><td style="padding:8px 12px 8px 0">Tax Year 2026-27</td><td style="padding:8px 12px 8px 0">Q4</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">One day can change everything. Income received on 31 March and income received on 1 April belong to different years and go into different returns.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">How to find it without a tool</h3>
+      <p style="margin-top:8px">Look at the month. From April to December, the financial year starts in the same calendar year. From January to March, it started in the previous one. So 20 February 2027 belongs to the year that began on 1 April 2026, which is FY 2026-27.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: a bonus and a rent payment</h3>
+      <p style="margin-top:8px">Priya's company announces a bonus on 28 March 2027 and pays it on 5 April 2027. Salary is normally taxed when it is due or when it is paid, whichever comes first. If the bonus became due in March, it belongs to FY 2026-27 even though the money came in April. Your Form 16 shows how the employer treated it, so match your return with that.</p>
+      <p style="margin-top:8px">For house rent, note both the month the rent is for and the date you paid. Rent for March that you pay in April is still March rent, and your receipt should say so.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Things to finish before 31 March</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Tax-saving investments, if you use the old regime.</li>
+        <li>Selling shares or funds to use a loss against a gain in the same year.</li>
+        <li>Checking your AIS and Form 26AS for wrong entries.</li>
+        <li>Submitting rent receipts and investment proofs to your employer. Most companies ask for these earlier, often in January.</li>
+        <li>For a business, matching invoices and closing the books.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Common mix-ups</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Choosing the wrong year on the tax portal. For income earned up to 31 March 2026, the portal asks for the assessment year, which is one year ahead.</li>
+        <li>Paying tax under the wrong year in a challan. Check the year twice before you pay, because a correction takes time.</li>
+        <li>Using the calendar year for interest certificates. Ask the bank for an April to March statement.</li>
+      </ul>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>My birth date is before 1950 — does FY apply?</summary><div class="faq-a"><p>India's Apr-Mar FY convention started in 1867 (British era) and remains unchanged. Any Gregorian date maps to an FY using this tool.</p></div></details>
-      <details class="faq-static"><summary>What if my company uses a different FY?</summary><div class="faq-a"><p>Private limited companies in India MUST use Apr-Mar FY by Companies Act. Multinational parents may use calendar year internally, but statutory Indian filings always use Apr-Mar.</p></div></details>
-      <details class="faq-static"><summary>When is the tax filing deadline?</summary><div class="faq-a"><p>Individual non-audit returns: 31 July of AY (so FY 24-25 income → file by 31 Jul 2025). Audited businesses: 31 Oct of AY. Extensions are sometimes announced — always verify with CBDT circular.</p></div></details>
+      <details class="faq-static"><summary>What if my company uses a different FY?</summary><div class="faq-a"><p>Companies in India must close their books on 31 March under the Companies Act. A company with a foreign parent can ask the government for permission to use a different year for consolidation, but Indian income tax still follows April to March.</p></div></details>
+      <details class="faq-static"><summary>When is the tax filing deadline?</summary><div class="faq-a"><p>For FY 2025-26 (AY 2026-27) the due dates were 31 July 2026 for ITR-1 and ITR-2, 31 August 2026 for ITR-3 and ITR-4 without audit, and 31 October 2026 for audited accounts. Extensions are sometimes announced, so check the income tax portal for the current year.</p></div></details>
       <details class="faq-static"><summary>What about the Union Budget — which FY does it cover?</summary><div class="faq-a"><p>The Budget announced on Feb 1, 2026 covers FY 2026-27 (Apr 2026 – Mar 2027). New tax rules apply from Apr 1 of the new FY unless explicitly effective later.</p></div></details>
 </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'financial-year-calculator', faqs: [
       { q: 'My birth date is before 1950 — does FY apply?', a: 'India\'s Apr-Mar FY convention started in 1867 (British era) and remains unchanged. Any Gregorian date maps to an FY using this tool.' },
-      { q: 'What if my company uses a different FY?', a: 'Private limited companies in India MUST use Apr-Mar FY by Companies Act. Multinational parents may use calendar year internally, but statutory Indian filings always use Apr-Mar.' },
-      { q: 'When is the tax filing deadline?', a: 'Individual non-audit returns: 31 July of AY (so FY 24-25 income → file by 31 Jul 2025). Audited businesses: 31 Oct of AY. Extensions are sometimes announced — always verify with CBDT circular.' },
+      { q: 'What if my company uses a different FY?', a: 'Companies in India must close their books on 31 March under the Companies Act. A company with a foreign parent can ask the government for permission to use a different year for consolidation, but Indian income tax still follows April to March.' },
+      { q: 'When is the tax filing deadline?', a: 'For FY 2025-26 (AY 2026-27) the due dates were 31 July 2026 for ITR-1 and ITR-2, 31 August 2026 for ITR-3 and ITR-4 without audit, and 31 October 2026 for audited accounts. Extensions are sometimes announced, so check the income tax portal for the current year.' },
       { q: 'What about the Union Budget — which FY does it cover?', a: 'The Budget announced on Feb 1, 2026 covers FY 2026-27 (Apr 2026 – Mar 2027). New tax rules apply from Apr 1 of the new FY unless explicitly effective later.' }
     ]};
     DC.initCalcPage();
@@ -132,7 +167,10 @@
       const fyEndYr = fyStartYr + 1;
       const fyShort = 'FY ' + String(fyStartYr).slice(2) + '-' + String(fyEndYr).slice(2);
       const fyLong  = 'FY ' + fyStartYr + '-' + fyEndYr;
-      const ay      = 'AY ' + fyEndYr + '-' + (fyEndYr + 1);
+      // Income-tax Act 2025: from 1 Apr 2026 income is reported by "Tax Year"; there is no separate AY.
+      const isTaxYear = fyStartYr >= 2026;
+      const ay = isTaxYear ? 'Tax Year ' + fyStartYr + '-' + String(fyEndYr).slice(2) : 'AY ' + fyEndYr + '-' + (fyEndYr + 1);
+      document.getElementById('rAYLbl').textContent = isTaxYear ? 'Tax Year (replaces AY from Apr 2026)' : 'Assessment Year (AY)';
       // Quarter
       let q;
       if (mo >= 4 && mo <= 6) q = 1;
@@ -155,7 +193,7 @@
     document.getElementById('date').addEventListener('input', compute);
     document.getElementById('todayBtn').addEventListener('click', function(){
       const t = new Date();
-      document.getElementById('date').value = t.toISOString().substring(0,10);
+      document.getElementById('date').value = t.getFullYear() + '-' + String(t.getMonth() + 1).padStart(2, '0') + '-' + String(t.getDate()).padStart(2, '0');
       compute();
     });
     document.getElementById('todayBtn').click();

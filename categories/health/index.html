@@ -41,13 +41,55 @@
     <div class="search-box reveal d3" style="max-width:460px">
       <input id="toolSearch" class="input" type="search" placeholder="Search health &amp; lifestyle tools…" autocomplete="off" aria-label="Search Health &amp; Lifestyle tools">
     </div>
-    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px"></div>
+    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px">
+      <!-- list:start -->
+      <a class="tool-card" href="/calculators/bmi-calculator"><h3>BMI Calculator</h3><p>Body Mass Index in kg/m² with India-specific guidance.</p></a>
+      <a class="tool-card" href="/calculators/real-age-calculator"><h3>Real Age Calculator</h3><p>Estimate biological age from lifestyle inputs.</p></a>
+      <a class="tool-card" href="/calculators/health-insurance-need"><h3>Health Insurance Need</h3><p>Estimate a suitable health-insurance cover range.</p></a>
+      <a class="tool-card" href="/calculators/calorie-calculator"><h3>BMR &amp; Calorie Calculator</h3><p>BMR, maintenance calories &amp; safe weight-loss targets.</p></a>
+      <a class="tool-card" href="/calculators/water-intake-calculator"><h3>Water Intake Calculator</h3><p>Personalised daily water target by weight, climate &amp; exercise.</p></a>
+      <a class="tool-card" href="/calculators/ideal-weight-calculator"><h3>Ideal Weight Calculator</h3><p>WHO healthy weight range + four established IBW formulas.</p></a>
+      <a class="tool-card" href="/calculators/sleep-calculator"><h3>Sleep Calculator</h3><p>Ideal bedtimes/wake times pegged to 90-minute REM cycles.</p></a>
+      <a class="tool-card" href="/calculators/body-fat-calculator"><h3>Body Fat Calculator (Navy)</h3><p>US Navy formula: true body-fat % without a Dexa scan.</p></a>
+      <a class="tool-card" href="/calculators/pace-calculator"><h3>Running Pace Calculator</h3><p>Pace ↔ speed converter + Riegel race-time predictor.</p></a>
+      <!-- list:end -->
+    </div>
     <p id="noResults" hidden style="color:var(--muted);margin-top:18px">No tools match your search. Try a different term or <a href="/">browse all categories</a>.</p>
+    <!-- guide:start -->
+    <section class="mt-4 card" style="max-width:none">
+      <h2>What each health tool tells you</h2>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Tool</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Good for</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Keep in mind</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><a href="/calculators/bmi-calculator">BMI</a></td><td style="padding:8px 12px 8px 0">A first look at weight for height</td><td style="padding:8px 12px 8px 0">Does not see muscle or belly fat</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><a href="/calculators/body-fat-calculator">Body fat</a></td><td style="padding:8px 12px 8px 0">Tracking change over months</td><td style="padding:8px 12px 8px 0">Needs careful measuring</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><a href="/calculators/ideal-weight-calculator">Ideal weight</a></td><td style="padding:8px 12px 8px 0">Setting a realistic range</td><td style="padding:8px 12px 8px 0">Use the range, not one number</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><a href="/calculators/calorie-calculator">Calories</a></td><td style="padding:8px 12px 8px 0">Planning meals</td><td style="padding:8px 12px 8px 0">Adjust after three weeks</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><a href="/calculators/water-intake-calculator">Water</a></td><td style="padding:8px 12px 8px 0">Hot days and exercise</td><td style="padding:8px 12px 8px 0">Not for kidney or heart patients</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><a href="/calculators/sleep-calculator">Sleep</a></td><td style="padding:8px 12px 8px 0">Choosing a bedtime</td><td style="padding:8px 12px 8px 0">Quality matters as well</td></tr>
+      </tbody></table></div>
+      <h3 class="mt-3" style="font-size:1.2rem">A simple way to begin</h3>
+      <p style="margin-top:8px">Do not try to change everything at once. Check your BMI and waist, pick one habit and follow it for four weeks. A 30-minute walk after dinner or a fixed bedtime is a good start. Then measure again and add the next habit.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Health and money are connected</h3>
+      <p style="margin-top:8px">One stay in a hospital can use up years of savings. The <a href="/calculators/health-insurance-need">health insurance need calculator</a> helps you choose a cover for your family size and city. Buy it while you are healthy, because waiting periods apply to existing illnesses. Keep a separate emergency fund for costs that the policy does not pay.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Please read this</h3>
+      <p style="margin-top:8px">These tools use published formulas for healthy adults. They do not diagnose any illness. Children, pregnant women, older people with an illness and athletes need different numbers. If you have symptoms or take regular medicine, speak to a doctor before you change your diet, water or exercise.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Common questions</h3>
+      <p style="margin-top:8px"><b>Why do BMI limits differ for Indians?</b> Indian adults often develop diabetes and heart disease at a lower BMI than people in Europe. That is why many Indian doctors use 23 as the start of overweight.</p>
+      <p style="margin-top:8px"><b>How often should I check?</b> Once a month is enough for weight and body fat. Daily changes are mostly water.</p>
+      <p style="margin-top:8px"><b>Is my health data stored?</b> No. The numbers that you type are worked out in your browser and are not sent to us.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Guides on this topic</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><a href="/blog/bmi-calculator-for-indian-adults">BMI Calculator for Indian Adults: What Is a Healthy Range?</a>: Why the Indian healthy range (18–22.9) is lower than WHO’s — plus healthy weight-by-height tables and the waist numbers that matter more.</li>
+        <li><a href="/blog/how-much-health-insurance-need-india">How much health insurance cover do you need in India?</a>: Build an adequate cover amount for your city, family, employer cover and rising hospital costs.</li>
+        <li><a href="/blog/first-year-baby-cost-india">First-Year Baby Costs in India: A Realistic Breakdown</a>: Delivery to first birthday, line by line — ₹60,000 to ₹6 lakh by city tier, plus the pre-baby money moves most parents skip.</li>
+      </ul>
+    </section>
+    <!-- guide:end -->
   </main>
   <noscript><p style="max-width:720px;margin:40px auto;padding:0 20px">The Health &amp; Lifestyle tool list needs JavaScript. All calculators also run 100% in your browser.</p></noscript>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
   <script src="/assets/js/ads.js?v=20260911-1"></script>
   <script>
     (function () {

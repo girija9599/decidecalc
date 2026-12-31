@@ -37,6 +37,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Phone / Smartphone EMI Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -106,13 +107,20 @@
       <details class="faq-static"><summary>Phone on EMI vs buying outright — which is smarter?</summary><div class="faq-a"><p>Buy outright if the money isn't your emergency fund. Take EMI only when it's genuinely no-cost (your cash keeps earning while you pay monthly) or when paying upfront would drain your buffer. Financing a ₹15,000 phone at 20% for 12 months adds about ₹1,680 — money better kept in your pocket. See <a href="/blog/should-you-finance-a-phone">our guide on whether to finance a phone</a>.</p></div></details>
       <details class="faq-static"><summary>Does a phone EMI build credit history?</summary><div class="faq-a"><p>Yes — consumer-durable loans are reported to CIBIL like any instalment loan. Paying 6–12 EMIs on time can help a thin credit file, but the amounts are small, so the score benefit is modest. The bigger risk is the opposite: one missed EMI on a ₹25,000 phone can dent the score you'll need for a ₹50 lakh home loan later.</p></div></details>
     </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Credit Card Directions, 2025</a>: rules on minimum amount due, interest, late charges and card EMIs.</li>
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
   <script src="/assets/js/dc-currency.js?v=20260913-7"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'phone-emi-calculator'};
@@ -210,6 +218,7 @@
     });
 
     compute();
+    if (!window.Chart) window.addEventListener('load', compute); // chart library loads deferred
   </script>
 </body>
 </html>

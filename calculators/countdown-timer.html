@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Event Countdown — Days & Hours Until Any Date | DecideCalc","url":"https://www.decidecalc.com/calculators/countdown-timer","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free live event countdown calculator. Days, hours, minutes, seconds until any date — birthday, wedding, exam, vacation — with automatic refresh every second.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Event Countdown — Days & Hours Until Any Date | DecideCalc","url":"https://www.decidecalc.com/calculators/countdown-timer","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free live event countdown calculator. Days, hours, minutes, seconds until any date — birthday, wedding, exam, vacation — with automatic refresh every second.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/countdown-timer">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/countdown-timer">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/datetime">Date & Time</a><span class="sep">/</span><span>Event Countdown</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -74,7 +75,7 @@
           <div class="result-stat"><div class="v" id="rMins">—</div><div class="k">Minutes</div></div>
           <div class="result-stat"><div class="v" id="rSecs">—</div><div class="k">Seconds</div></div>
           <div class="result-stat"><div class="v" id="rWeeks">—</div><div class="k">Weeks (rounded)</div></div>
-          <div class="result-stat"><div class="v" id="rProgress">—</div><div class="k">Of current year</div></div>
+          <div class="result-stat"><div class="v" id="rProgress">—</div><div class="k">Of the event's year passed</div></div>
         </div>
         <div class="result-actions">
           <button class="btn btn-accent btn-sm" id="shareBtn">Share on WhatsApp</button>
@@ -95,6 +96,37 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Past dates work too:</b> pick a date in the past (wedding anniversary, first job day) and the counter shows how long it has been — the \"days since\" form is useful for milestone celebrations.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: a study plan</h2>
+      <p style="margin-top:8px">Your exam is 75 days away and the syllabus has 30 chapters. Keep the last 15 days for revision and tests, which leaves 60 days. 60 ÷ 30 gives 2 days for each chapter. If you lose a week to a wedding or an illness, you have 53 days and the pace is about 1.8 days a chapter. Check the count every Sunday and change the plan early, not in the last week.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: saving for a trip</h3>
+      <p style="margin-top:8px">The trip costs ₹45,000 and is 20 weeks away. You already have ₹9,000. You need ₹36,000 ÷ 20 = ₹1,800 a week. If you first look at it when only 10 weeks are left, the amount doubles to ₹3,600. The <a href="/calculators/savings-goal-calculator">savings goal calculator</a> can add interest for longer goals.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Days, weeks and working days</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Days left</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Weeks</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Weekdays, about</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">30</td><td style="padding:8px 12px 8px 0">4 weeks 2 days</td><td style="padding:8px 12px 8px 0">21 or 22</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">60</td><td style="padding:8px 12px 8px 0">8 weeks 4 days</td><td style="padding:8px 12px 8px 0">42 to 44</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">90</td><td style="padding:8px 12px 8px 0">12 weeks 6 days</td><td style="padding:8px 12px 8px 0">64 or 65</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">100</td><td style="padding:8px 12px 8px 0">14 weeks 2 days</td><td style="padding:8px 12px 8px 0">71 or 72</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">180</td><td style="padding:8px 12px 8px 0">25 weeks 5 days</td><td style="padding:8px 12px 8px 0">128 or 129</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">A project with "90 days left" really has about 64 working days before holidays. For office work, use the <a href="/calculators/business-days-calculator">business days calculator</a>.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Dates that are worth a countdown</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Last day to file your income tax return or pay advance tax.</li>
+        <li>End of a warranty, so that you can report a fault in time.</li>
+        <li>Passport expiry. Many countries want six months left on the day you travel.</li>
+        <li>Insurance renewal, because a gap can cost you benefits.</li>
+        <li>Opening of train tickets for a festival journey.</li>
+      </ul>
+      <p style="margin-top:8px">Set your personal date a few days before the real one. Websites are often slow on the last day.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Use it with other people</h3>
+      <p style="margin-top:8px">Tell the group the date and the time, not only the number of days. "Ten days left" becomes wrong tomorrow. If people are in different countries, add the time zone. 6:00 pm in India is 12:30 pm in London in winter and 1:30 pm in summer.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Make long goals easier</h3>
+      <p style="margin-top:8px">Split a long wait into parts. A goal that is 200 days away feels far, but four parts of 50 days are easier to follow. Decide what must be finished at the end of each part and give yourself a small reward.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Do leap years affect the count?</summary><div class="faq-a"><p>Yes — the calculation uses the exact millisecond difference, so Feb 29 is correctly included. Birthday countdowns spanning a leap year will show 1 extra day.</p></div></details>
       <details class="faq-static"><summary>Why does my time zone matter?</summary><div class="faq-a"><p>The calculation uses your browser's local time zone. For an event in another time zone (e.g., a webinar in EST while you're in IST), choose the event time as if in YOUR local zone so the difference matches what you experience.</p></div></details>
@@ -103,9 +135,9 @@
 </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'countdown-timer', faqs: [

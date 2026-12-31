@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Mortgage Calculator — Monthly Payment, PITI & Total Cost | DecideCalc","url":"https://www.decidecalc.com/calculators/mortgage-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free mortgage calculator with PITI: principal, interest, property tax, insurance and PMI. Monthly payment, total cost and amortization for US and global mortgages.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Mortgage Calculator — Monthly Payment, PITI & Total Cost | DecideCalc","url":"https://www.decidecalc.com/calculators/mortgage-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free mortgage calculator with PITI: principal, interest, property tax, insurance and PMI. Monthly payment, total cost and amortization for US and global mortgages.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/mortgage-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/mortgage-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Mortgage Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -102,6 +103,30 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>India note:</b> Indian home loans are typically quoted as EMI (principal + interest) without escrow tax/insurance. This tool is global — switch the currency to ₹ for Indian use, and enter property tax/insurance only if they apply to you.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: a USD 400,000 home</h2>
+      <p style="margin-top:8px">You pay 10% down, so the loan is USD 360,000 for 30 years at 6.5%.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Part of the payment</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Per month</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Principal and interest</td><td style="padding:8px 12px 8px 0">USD 2,275</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Property tax at 1.1% a year</td><td style="padding:8px 12px 8px 0">USD 367</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Home insurance at USD 1,800 a year</td><td style="padding:8px 12px 8px 0">USD 150</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">PMI at 0.5% a year</td><td style="padding:8px 12px 8px 0">USD 150</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Total</td><td style="padding:8px 12px 8px 0">USD 2,942</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Principal and interest are only part of the bill. The other items add about USD 667 a month, so do not judge a house by the loan payment alone.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">15 years or 30 years?</h3>
+      <p style="margin-top:8px">For the same USD 360,000 at 6.5%:</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Term</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Monthly payment</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Total interest</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">15 years</td><td style="padding:8px 12px 8px 0">USD 3,136</td><td style="padding:8px 12px 8px 0">USD 204,478</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">20 years</td><td style="padding:8px 12px 8px 0">USD 2,684</td><td style="padding:8px 12px 8px 0">USD 284,175</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">30 years</td><td style="padding:8px 12px 8px 0">USD 2,275</td><td style="padding:8px 12px 8px 0">USD 459,160</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">A 15-year loan often has a lower rate as well, so the real gap can be larger. If the higher payment feels tight, take the 30-year loan and pay extra when you can. Check first that there is no prepayment penalty.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>What is PITI?</summary><div class="faq-a"><p>Principal, Interest, Taxes and Insurance — the four components most US mortgage servicers collect each month through an escrow account. Principal and interest repay the loan; taxes and insurance are held and paid on your behalf.</p></div></details>
       <details class="faq-static"><summary>When does PMI apply?</summary><div class="faq-a"><p>Private Mortgage Insurance is usually required when your down payment is less than 20% of the home price. It protects the lender, not you, and you can typically request removal once your loan-to-value reaches 80%.</p></div></details>
@@ -109,13 +134,20 @@
       <details class="faq-static"><summary>Does a shorter term save money?</summary><div class="faq-a"><p>Yes — a 15-year term usually has a lower rate and far less total interest than a 30-year term, but the monthly payment is much higher. Use this calculator to compare total cost across terms.</p></div></details>
       <details class="faq-static"><summary>Are property tax and insurance rates I enter accurate?</summary><div class="faq-a"><p>They are your inputs. US property taxes vary widely by county (0.3%–2.5%+); insurance depends on the home, location and coverage. Check local rates before relying on the total.</p></div></details>
     </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.consumerfinance.gov/ask-cfpb/on-a-mortgage-whats-the-difference-between-my-principal-and-interest-payment-and-my-total-monthly-payment-en-1941/" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">CFPB: principal, interest and total monthly payment</a>: what a mortgage payment includes.</li>
+        <li><a href="https://www.consumerfinance.gov/owning-a-home/explore/understand-the-different-kinds-of-loans-available/" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">CFPB: loan options</a>: how 15-year and 30-year loan terms compare.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
   <script src="/assets/js/dc-currency.js?v=20260913-7"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'mortgage-calculator', faqs: [

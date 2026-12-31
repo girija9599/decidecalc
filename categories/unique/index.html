@@ -41,13 +41,59 @@
     <div class="search-box reveal d3" style="max-width:460px">
       <input id="toolSearch" class="input" type="search" placeholder="Search decision tools tools…" autocomplete="off" aria-label="Search Decision Tools tools">
     </div>
-    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px"></div>
+    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px">
+      <!-- list:start -->
+      <a class="tool-card" href="/calculators/life-decision-scorer"><h3>Life Decision Scorer</h3><p>Score a big decision out of 100 with practical prompts.</p></a>
+      <!-- list:end -->
+    </div>
     <p id="noResults" hidden style="color:var(--muted);margin-top:18px">No tools match your search. Try a different term or <a href="/">browse all categories</a>.</p>
+    <!-- guide:start -->
+    <section class="mt-4 card" style="max-width:none">
+      <h2>What the decision tools do</h2>
+      <p style="margin-top:8px">Some choices cannot be settled by an EMI or an interest rate. Should you move to another city, start a business or go back to study? The <b><a href="/calculators/life-decision-scorer">Life Decision Scorer</a></b> asks eight short questions about your goal, the possible gain, the risk, the timing and your values. It gives a score out of 100 and shows which part is weak.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">How to use the score</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b>Below 40:</b> wait, or change the plan. Something important is missing.</li>
+        <li><b>40 to 69:</b> find the weakest factor and work on it, then score again.</li>
+        <li><b>70 and above:</b> the plan looks healthy. Check the cost and take the first small step.</li>
+      </ul>
+      <p style="margin-top:8px">The score is a way to think clearly. It does not know your family, your savings or your health, so do not treat it as an order.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: leaving a job to open a cafe</h3>
+      <p style="margin-top:8px">Imran has ₹8 lakh in savings and wants to open a cafe. His goal is clear and he loves the work, but he has no experience and the lease is for three years. The weak points are risk and the difficulty of going back. He changes the plan. He works in a cafe on weekends for three months and then rents a small counter for six months. The dream stays the same, but a mistake now costs far less.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Add the numbers</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Decision</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Tool to use next</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Buy a house or rent</td><td style="padding:8px 12px 8px 0"><a href="/calculators/rent-vs-buy">Rent vs Buy</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Change your job</td><td style="padding:8px 12px 8px 0"><a href="/calculators/job-switch-decision">Job Switch Decision</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Learn a new skill and change field</td><td style="padding:8px 12px 8px 0"><a href="/calculators/career-switch-roi">Career Switch ROI</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Take a loan or wait and save</td><td style="padding:8px 12px 8px 0"><a href="/calculators/emi-vs-sip-comparison">EMI vs SIP</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Repay a loan or invest</td><td style="padding:8px 12px 8px 0"><a href="/calculators/loan-vs-investment">Loan vs Investment</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">FD or mutual fund</td><td style="padding:8px 12px 8px 0"><a href="/calculators/fd-vs-mutual-fund">FD vs Mutual Fund</a></td></tr>
+      </tbody></table></div>
+      <h3 class="mt-3" style="font-size:1.2rem">Four rules for hard choices</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Ask if the choice can be undone. If yes, decide faster.</li>
+        <li>Decide on the most you can lose before you begin.</li>
+        <li>Talk to one person who made this choice and is happy, and to one who regrets it.</li>
+        <li>Sleep on it. If the answer is the same after three days, trust it more.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Common questions</h3>
+      <p style="margin-top:8px"><b>Is my decision saved?</b> No. The text and the answers stay in your browser.</p>
+      <p style="margin-top:8px"><b>Can two people use it for one decision?</b> Yes. Answer separately and then compare. The questions where you differ are the ones to discuss.</p>
+      <p style="margin-top:8px"><b>What if my score is exactly in the middle?</b> Do not rush. Collect one missing fact, for example the real cost or a talk with your family, and score it again next week.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Guides on this topic</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><a href="/blog/rent-or-buy-house-2026-india">Rent or buy a house in India? A 2026 decision framework</a>: Compare the real cost, flexibility and wealth impact before committing to a long home loan.</li>
+        <li><a href="/blog/emi-vs-sip-which-is-better-india">EMI vs SIP: Which should come first in India?</a>: A practical framework for choosing between prepaying debt and putting the same money into investments.</li>
+        <li><a href="/blog/should-i-switch-jobs-for-20-percent-hike">Should You Switch Jobs for a 20% Hike? A Framework</a>: Four questions — real in-hand maths, forfeited bonuses and gratuity, role risk, staying cost — that turn the hike decision obvious.</li>
+      </ul>
+    </section>
+    <!-- guide:end -->
   </main>
   <noscript><p style="max-width:720px;margin:40px auto;padding:0 20px">The Decision Tools tool list needs JavaScript. All calculators also run 100% in your browser.</p></noscript>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
   <script src="/assets/js/ads.js?v=20260911-1"></script>
   <script>
     (function () {

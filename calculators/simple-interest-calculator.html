@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Simple Interest Calculator — SI Formula, Monthly & Yearly | DecideCalc","url":"https://www.decidecalc.com/calculators/simple-interest-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free simple interest calculator: I = P×R×T/100. Compare with compound interest side-by-side. For loans, deposits & informal lending.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Simple Interest Calculator — SI Formula, Monthly & Yearly | DecideCalc","url":"https://www.decidecalc.com/calculators/simple-interest-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free simple interest calculator: I = P×R×T/100. Compare with compound interest side-by-side. For loans, deposits & informal lending.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/simple-interest-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/simple-interest-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Simple Interest Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -91,6 +92,34 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Formula check:</b> ₹1L at 10% SI for 5 yrs = ₹1,50,000. Same money at 10% compounded annually = ₹1,61,051. The 10-year gap is ₹59,374. 20 years: ₹3,72,750. Exponential isn't linear.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Simple interest table for ₹1,00,000</h2>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Rate</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">1 year</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">3 years</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">5 years</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">6%</td><td style="padding:8px 12px 8px 0">₹6,000</td><td style="padding:8px 12px 8px 0">₹18,000</td><td style="padding:8px 12px 8px 0">₹30,000</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">8%</td><td style="padding:8px 12px 8px 0">₹8,000</td><td style="padding:8px 12px 8px 0">₹24,000</td><td style="padding:8px 12px 8px 0">₹40,000</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">10%</td><td style="padding:8px 12px 8px 0">₹10,000</td><td style="padding:8px 12px 8px 0">₹30,000</td><td style="padding:8px 12px 8px 0">₹50,000</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">12%</td><td style="padding:8px 12px 8px 0">₹12,000</td><td style="padding:8px 12px 8px 0">₹36,000</td><td style="padding:8px 12px 8px 0">₹60,000</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">18%</td><td style="padding:8px 12px 8px 0">₹18,000</td><td style="padding:8px 12px 8px 0">₹54,000</td><td style="padding:8px 12px 8px 0">₹90,000</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Interest rises in a straight line. Three years cost exactly three times as much as one year, because nothing is added to the principal.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Interest for days, not years</h3>
+      <p style="margin-top:8px">Use T = days ÷ 365. If you lend ₹40,000 at 9% for 75 days, the interest is 40,000 × 9 × 75 ÷ (100 × 365) = ₹740. For one day it is ₹40,000 × 9% ÷ 365 = ₹9.86. A daily figure is useful when someone wants to repay early.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Find the rate, the time or the principal</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Rate = Interest × 100 ÷ (P × T). If ₹60,000 costs ₹9,000 over 18 months, the rate is 9,000 × 100 ÷ (60,000 × 1.5) = 10%.</li>
+        <li>Time = Interest × 100 ÷ (P × R). To earn ₹15,000 on ₹1,00,000 at 7.5%, you need 2 years.</li>
+        <li>Principal = Interest × 100 ÷ (R × T). To earn ₹24,000 in 2 years at 8%, you need ₹1,50,000.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">"2 rupees per hundred" is 24% a year</h3>
+      <p style="margin-top:8px">Private lenders often quote a monthly rate. Two rupees per ₹100 per month means 2% a month, or 24% a year. On ₹50,000 that is ₹1,000 every month and ₹12,000 a year. Three rupees per hundred is 36%, about the same as a credit card. Always change a monthly rate into a yearly one before you compare it with a bank loan.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Flat rate loans cost more than they look</h3>
+      <p style="margin-top:8px">A dealer offers ₹1,00,000 at a 7% flat rate for 3 years. Interest is ₹21,000, so the EMI is 1,21,000 ÷ 36 = ₹3,361. But you return part of the loan every month and still pay interest on the full ₹1,00,000. The equal reducing-balance rate is about 12.8%. As a quick check, a flat rate is a little more than half of the real rate for a loan of this length.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Lending to family or friends</h3>
+      <p style="margin-top:8px">Write down the amount, rate, start date and return date, and have both people sign it. Send the money by bank transfer. Interest you receive is taxable income, so keep a record of it.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Which loans use simple interest in India?</summary><div class="faq-a"><p>Most car loans are quoted at flat/simple rates (which look attractive but convert to much higher effective EMI rates). Always ask for the reducing-balance APR to compare fairly.</p></div></details>
       <details class="faq-static"><summary>How do I convert months to the T in formula?</summary><div class="faq-a"><p>Divide months by 12. 6 months = 0.5 yrs, 18 months = 1.5 yrs. Days / 365 works too.</p></div></details>
@@ -98,11 +127,17 @@
       <details class="faq-static"><summary>Why does CI always beat SI for investors?</summary><div class="faq-a"><p>Because CI "interest on interest" accelerates. The gap grows dramatically with time — 10-yr ₹1L at 10%: SI yields ₹1L interest, CI yields ₹1.59L.</p></div></details>
       <details class="faq-static"><summary>Where is simple interest actually used in India?</summary><div class="faq-a"><p>Short-term products: inter-corporate loans, some gold loans, vehicle finance quoted on flat rates, government savings instruments like (historically) certain post-office schemes, and most moneylender-style informal credit. Long-term investments almost always compound - which is exactly why comparing simple and compound matters before signing.</p></div></details>
     </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://investor.sebi.gov.in/pdf/downloadable-documents/Financial%20Education%20Booklet%20-%20English.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">SEBI: Financial Education Booklet (PDF)</a>: simple interest and compounding.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'simple-interest-calculator', faqs: [

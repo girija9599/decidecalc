@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Number to Words Converter — Indian & International System | DecideCalc","url":"https://www.decidecalc.com/calculators/number-to-words","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Convert any number to words — Indian system (lakh, crore) and International system (million, billion). Perfect for cheque writing, invoices and legal documents. Free & offline.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Number to Words Converter — Indian & International System | DecideCalc","url":"https://www.decidecalc.com/calculators/number-to-words","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Convert any number to words — Indian system (lakh, crore) and International system (million, billion). Perfect for cheque writing, invoices and legal documents. Free & offline.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/number-to-words">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/number-to-words">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/text">Text Tools</a><span class="sep">/</span><span>Number to Words</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -92,15 +93,46 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Currency:</b> when prefix selected, the converter appends "Rupees"/"Dollars" before the integer words and "Paise/Cents" after the decimal portion. Otherwise just the bare number words.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>How to write an amount on a cheque</h2>
+      <p style="margin-top:8px">Banks compare the amount in figures with the amount in words. If the two do not match, the cheque can be returned, so it helps to copy the words from a converter and then check them once by eye.</p>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Start at the far left of the line, so that nobody can add a word before yours.</li>
+        <li>End with the word "Only" and draw a line through the empty space that is left.</li>
+        <li>Put the figures close to the ₹ sign and finish with /- or the paise.</li>
+        <li>Do not overwrite. If you make a mistake, use a fresh cheque leaf.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Ready examples in both systems</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Figure</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Indian system</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">International system</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">₹15,500</td><td style="padding:8px 12px 8px 0">Fifteen thousand five hundred</td><td style="padding:8px 12px 8px 0">Fifteen thousand five hundred</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">₹1,05,000</td><td style="padding:8px 12px 8px 0">One lakh five thousand</td><td style="padding:8px 12px 8px 0">One hundred five thousand</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">₹2,75,250</td><td style="padding:8px 12px 8px 0">Two lakh seventy-five thousand two hundred fifty</td><td style="padding:8px 12px 8px 0">Two hundred seventy-five thousand two hundred fifty</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">₹18,40,000</td><td style="padding:8px 12px 8px 0">Eighteen lakh forty thousand</td><td style="padding:8px 12px 8px 0">One million eight hundred forty thousand</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">₹3,20,00,000</td><td style="padding:8px 12px 8px 0">Three crore twenty lakh</td><td style="padding:8px 12px 8px 0">Thirty-two million</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">The two systems read the same up to 99,999. They split at one lakh, because the Indian system groups digits in twos after the first three, while the international system always groups in threes.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Quick way to convert lakhs and crores</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>1 lakh = 100 thousand, and 10 lakh = 1 million.</li>
+        <li>1 crore = 10 million, and 100 crore = 1 billion.</li>
+        <li>To turn millions into crores, divide by 10. So 45 million is 4.5 crore.</li>
+        <li>To turn crores into millions, multiply by 10. So 7 crore is 70 million.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Mistakes that cause trouble</h3>
+      <p style="margin-top:8px">The most common slip is a missing zero place. ₹1,00,500 is "one lakh five hundred", but it is often written as "one lakh five thousand", which is ₹1,05,000. The second is mixing systems in one document, for example "one million five lakh". Pick one system for the whole invoice or agreement and write the figures with the matching commas. For rent agreements, loan papers and affidavits, write the figure first and the words in brackets after it.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>How high can this converter go?</summary><div class="faq-a"><p>Up to ±99,99,99,99,999 (≈ ₹100 arab / ~$10 billion). Beyond that, it falls back to scientific notation. For 99.99% of practical Indian cheques &amp; invoices, you're well within range.</p></div></details>
       <details class="faq-static"><summary>Is the spelling correct for legal docs?</summary><div class="faq-a"><p>Capitalisation matches the convention used on Indian bank cheques and most GST invoices. Always cross-verify with your bank's exact phrasing — some require ALL CAPS.</p></div></details>
 </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'number-to-words', faqs: [

@@ -40,16 +40,19 @@
   function simulateDebt(debts, extra, strategy) {
     let balances = debts.map(function (d) { return d.balance; });
     let totalInterest = 0, totalPaid = 0, month = 0;
+    // The monthly budget never shrinks: when a debt is cleared, its payment rolls into the next one.
+    const budget = extra + debts.reduce(function (sum, d) { return sum + d.minimum; }, 0);
     const series = [], labels = [];
     while (balances.some(function (b) { return b > 0.01; }) && month < 720) {
       const open = debts.map(function (d, i) { return balances[i] > 0.01 ? i : -1; }).filter(function (i) { return i >= 0; });
-      let available = extra;
+      let available = budget;
       open.forEach(function (i) {
         const interest = balances[i] * debts[i].rate / 1200;
         totalInterest += interest;
         balances[i] += interest;
         const minimum = Math.min(balances[i], debts[i].minimum);
         balances[i] -= minimum;
+        available -= minimum;
         totalPaid += minimum;
       });
       const target = open.filter(function (i) { return balances[i] > 0.01; }).sort(function (a, b) {
@@ -80,10 +83,10 @@
     const alternative = simulateDebt(debts, extra, strategy === 'avalanche' ? 'snowball' : 'avalanche');
     if (!selected.paidOff) return invalid('Your combined payments do not pay down the balances. Increase the minimum or extra payment.');
     set('main', money(starting) + ' debt plan'); set('months', selected.months + ' months'); set('interest', money(selected.interest)); set('paid', money(selected.paid));
-    const diff = Math.max(0, alternative.interest - selected.interest);
-    set('saved', diff ? money(diff) + ' vs ' + (strategy === 'avalanche' ? 'snowball' : 'avalanche') : 'Similar cost');
+    const diff = Math.round(alternative.interest - selected.interest), other = strategy === 'avalanche' ? 'snowball' : 'avalanche';
+    set('saved', diff ? money(Math.abs(diff)) + (diff > 0 ? ' less than ' : ' more than ') + other : 'Same as ' + other);
     set('strategy', strategy === 'avalanche' ? 'Highest APR first' : 'Smallest balance first');
-    recommendation(strategy === 'avalanche' ? 'Avalanche minimizes interest' : 'Snowball builds momentum', 'At your current payments, you can be debt-free in ' + selected.months + ' months. ' + (diff ? 'This strategy saves about ' + money(diff) + ' versus the alternative.' : 'Both strategies have a similar interest cost for these inputs.'));
+    recommendation(strategy === 'avalanche' ? 'Avalanche: highest rate first' : 'Snowball: quick wins first', 'At your current payments, you can be debt-free in ' + selected.months + ' months. ' + (diff > 0 ? 'It costs about ' + money(diff) + ' less interest than ' + other + '.' : diff < 0 ? 'It costs about ' + money(-diff) + ' more interest than ' + other + ', in return for clearing small debts first.' : 'Both strategies cost the same interest for these inputs.'));
     chart(selected.labels, [{ label: 'Combined balance', data: selected.series, borderColor: '#00C2A8', backgroundColor: 'rgba(0,194,168,.14)', fill: true, tension: .3, borderWidth: 2.5, pointRadius: 0 }], 'Debt balance over time');
   }
   function card() {
@@ -99,7 +102,7 @@
     }
     if (bal > 0.01) return invalid('The balance cannot be paid off with these payments and new purchases. Raise your payment or stop adding charges.');
     const noExtra = extra ? cardBaseline(balance, apr, minPercent, minFloor, purchases) : null;
-    set('main', money(minFloor + extra) + '+ / month'); set('months', months + ' months'); set('interest', money(interest)); set('paid', money(paid)); set('minimum', money(firstMinimum)); set('saved', noExtra && noExtra.paidOff ? money(Math.max(0, noExtra.interest - interest)) + ' with extra' : '—');
+    set('main', money(firstMinimum + extra) + ' first payment'); set('months', months + ' months'); set('interest', money(interest)); set('paid', money(paid)); set('minimum', money(firstMinimum)); set('saved', noExtra && noExtra.paidOff ? money(Math.max(0, noExtra.interest - interest)) + ' with extra' : '—');
     recommendation(purchases ? 'New purchases slow repayment' : 'A fixed extra payment changes the payoff date', 'Your current plan clears the card in ' + months + ' months and costs ' + money(interest) + ' in interest. Pay more than the moving minimum whenever cash flow allows.');
     chart(labels, [{ label: 'Card balance', data: series, borderColor: '#F59E0B', backgroundColor: 'rgba(245,158,11,.14)', fill: true, tension: .3, borderWidth: 2.5, pointRadius: 0 }], 'Credit card balance over time');
   }
@@ -133,7 +136,7 @@
     const corpus = value('corpus'), withdrawal = value('withdrawal'), rate = value('rate'), inflation = value('inflation'), years = value('years');
     if (!(corpus > 0) || withdrawal < 0 || rate < 0 || rate > 30 || inflation < 0 || inflation > 20 || !(years > 0 && years <= 60)) return invalid('Use a positive corpus, 1–60 years, a 0%–30% return and a 0%–20% inflation assumption.');
     let balance = corpus, annualWithdrawal = withdrawal, total = 0, survived = 0, labels = [], series = [];
-    for (let year = 1; year <= years; year++) { balance *= 1 + rate / 100; const actual = Math.min(balance, annualWithdrawal); balance -= actual; total += actual; survived = year; labels.push('Year ' + year); series.push(Math.max(0, balance)); if (balance <= .01) break; annualWithdrawal *= 1 + inflation / 100; }
+    for (let year = 1; year <= years; year++) { const actual = Math.min(balance, annualWithdrawal); balance = (balance - actual) * (1 + rate / 100); total += actual; survived = year; labels.push('Year ' + year); series.push(Math.max(0, balance)); if (balance <= .01) break; annualWithdrawal *= 1 + inflation / 100; }
     const withdrawalRate = withdrawal / corpus * 100, lasts = balance <= .01 ? survived + ' years' : 'Beyond plan';
     set('main', lasts); set('ending', money(balance)); set('rate', withdrawalRate.toFixed(2) + '%'); set('withdrawn', money(total)); set('years', survived + ' of ' + years); set('status', balance > .01 ? 'Plan survives' : 'Depletes in year ' + survived);
     recommendation(balance > .01 ? 'Portfolio supports this plan' : 'Withdrawal plan needs adjustment', balance > .01 ? 'After ' + years + ' years, the projection retains ' + money(balance) + '. Returns and inflation vary, so revisit the plan regularly.' : 'The portfolio runs out in year ' + survived + '. Reducing the first-year withdrawal, delaying retirement, or adding income can extend it.');

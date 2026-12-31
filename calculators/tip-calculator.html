@@ -31,7 +31,7 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},
     "name": "Free Tip Calculator",
     "url": "https://www.decidecalc.com/calculators/tip-calculator",
     "applicationCategory": "FinanceApplication",
@@ -71,6 +71,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance &amp; Tax</a><span class="sep">/</span><span>Tip Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -236,12 +237,18 @@
       <details class="faq-static"><summary>How does the Disney Cruise Line tipping calculator work?</summary><div class="faq-a"><p>Cruise gratuity = nights × guests × daily rate. Disney Cruise Line's recommended rate was about $16 per guest per night ($27.25 concierge) — the cruise gratuity estimator pre-fills it as an example, but always check the current policy since rates change.</p></div></details>
       <details class="faq-static"><summary>Is this free tip calculator available as an app for iPhone or Android?</summary><div class="faq-a"><p>No download needed — this free tip calculator works in any mobile browser on iPhone and Android. Add it to your home screen and it behaves exactly like a tip calculator app, with no install and no sign-up.</p></div></details>
     </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.irs.gov/publications/p531" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">IRS Publication 531</a>: how U.S. workers record and report tips.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
   <script src="/assets/js/dc-currency.js?v=20260913-7"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'tip-calculator', faqs: [

@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Paycheck Calculator — Take-Home Pay After Tax Withholding | DecideCalc","url":"https://www.decidecalc.com/calculators/paycheck-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Estimate your per-paycheck take-home pay. Federal brackets, state withholding by state, Social Security, Medicare, Additional Medicare Tax, pretax 401(k)/HSA/FSA, W-4 credits and various pay frequencies.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Paycheck Calculator — Take-Home Pay After Tax Withholding | DecideCalc","url":"https://www.decidecalc.com/calculators/paycheck-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Estimate your per-paycheck take-home pay. Federal brackets, state withholding by state, Social Security, Medicare, Additional Medicare Tax, pretax 401(k)/HSA/FSA, W-4 credits and various pay frequencies.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/paycheck-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/paycheck-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance &amp; Tax</a><span class="sep">/</span><span>Paycheck Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -163,11 +164,11 @@
     <section class="mt-4 card reveal" style="max-width:none">
       <h2>What's pulled from your paycheck, in order</h2>
       <ol style="margin-top:10px;padding-left:20px;color:var(--text-soft)">
-        <li><b>Pre-tax deferrals</b> come out first: 401(k) plan contribution, then HSA/FSA, then pre-tax insurance premiums. These shrink taxes below.</li>
-        <li><b>Social Security — 6.2%</b> on wages up to the $176,100 wage base (2025). Over-the-base? No SS from that dollar on.</li>
+        <li><b>Pre-tax deferrals</b> come out first: 401(k) plan contribution, then HSA/FSA, then pre-tax insurance premiums. A 401(k) lowers income tax only; HSA/FSA and premiums through payroll also lower Social Security and Medicare.</li>
+        <li><b>Social Security — 6.2%</b> on wages up to the $192,300 wage base (2027). Over-the-base? No SS from that dollar on.</li>
         <li><b>Medicare — 1.45%</b> on all earnings, plus <b>0.9% Additional Medicare Tax</b> on earnings over $200k single / $250k married.</li>
-        <li><b>Federal income tax</b> computed with 2025 progressive brackets and the $15,000 single / $30,000 married standard deduction, minus child/dependent tax credits at $2,000 each.</li>
-        <li><b>State income tax</b> using each state's progressive system (or flat rate where they have one). Alaska, Florida, Nevada, New Hampshire*, South Dakota, Tennessee, Texas, Washington and Wyoming have no wage income tax. (* NH taxes interest/dividends only.)</li>
+        <li><b>Federal income tax</b> computed with 2027 progressive brackets and the $16,600 single / $33,200 married standard deduction, minus the child tax credit of $2,300 for each child under 17.</li>
+        <li><b>State income tax</b> using each state's 2026 rates, standard deduction and personal exemption (the latest full list published). Joint brackets are doubled only in states that do so, and credits are simplified, so treat it as an estimate. Alaska, Florida, Nevada, New Hampshire, South Dakota, Tennessee, Texas, Washington and Wyoming have no wage income tax.</li>
       </ol>
       <div class="note mt-2"><span id="fIcon"></span><div><b>This is an estimate</b> for a W-2 employee withholding scenario only — self-employment taxes, local city/county taxes (Detroit, Philadelphia, NYC, more than a dozen CO municipalities), FICA on equity comp, supplemental wage withholding and one-off bonus checks all move the number in real life. Your actual paystub is the source of truth.</div></div>
     </section>
@@ -176,26 +177,33 @@
       <details class="faq-static"><summary>What taxes are taken out of my paycheck?</summary><div class="faq-a"><p>Federal income tax, state income tax (most states), Social Security at 6.2% up to a wage cap, and Medicare at 1.45% on everything — plus 0.9% Additional Medicare Tax above $200k (single) or $250k (married). High earners may also see local taxes in a small set of cities and counties.</p></div></details>
       <details class="faq-static"><summary>How do I calculate my biweekly paycheck from annual salary?</summary><div class="faq-a"><p>Divide gross salary by 26. Then subtract pre-tax deferrals (401k, HSA/FSA, premiums), then Social Security, Medicare, federal and state withholding computed on the reduced base. The calculator does all five steps automatically and shows the result per pay period.</p></div></details>
       <details class="faq-static"><summary>What is the difference between bi-weekly and semi-monthly?</summary><div class="faq-a"><p>Bi-weekly means every two weeks — 26 paychecks a year, sometimes a magical 27th when January 1 lands right. Semi-monthly means twice a month on fixed dates (typically the 15th and last day) — always 24 paychecks. Bi-weekly checks are slightly smaller but the spendable-cash flow per month evens out.</p></div></details>
-      <details class="faq-static"><summary>How much social security tax do I pay?</summary><div class="faq-a"><p>6.2% of gross wages up to the 2025 wage base of $176,100 — a maximum of $10,918.20 per year. Once your year-to-date wages cross the cap, no more SS comes out. If you switch employers mid-year you may overpay, and the IRS will refund the excess at filing.</p></div></details>
-      <details class="faq-static"><summary>Why is my first paycheck of the year different from my last?</summary><div class="faq-a"><p>Mid-year caps. Social Security stops once you hit the wage base (roughly September on a $200k salary), and 401(k) deferrals stop when they hit the $23,000 IRS limit. Checks before the caps are smaller; after them, they grow.</p></div></details>
+      <details class="faq-static"><summary>How much social security tax do I pay?</summary><div class="faq-a"><p>6.2% of wages up to the 2027 wage base of $192,300, which is a maximum of $11,922.60 a year. Once your year-to-date wages cross the cap, no more Social Security tax comes out. If you switch employers mid-year you may overpay, and you get the excess back when you file.</p></div></details>
+      <details class="faq-static"><summary>Why is my first paycheck of the year different from my last?</summary><div class="faq-a"><p>Yearly caps. Social Security stops once you reach the wage base of $192,300, and 401(k) deferrals stop at the $25,500 limit for 2027 (more at age 50+). Checks before the caps are smaller; after them, they grow.</p></div></details>
       <details class="faq-static"><summary>How do pre-tax 401(k) contributions change my take-home?</summary><div class="faq-a"><p>Every dollar you defer cuts federal and state taxable wages (not Social Security/Medicare wages). At a 22% federal plus 5% state marginal rate, $100 into 401(k) shrinks take-home by about $73 — you bought $100 of savings for $73 of lifestyle. That asymmetry is the powerful lever.</p></div></details>
       <details class="faq-static"><summary>Should I use weekly, bi-weekly, semi-monthly or monthly pay frequency?</summary><div class="faq-a"><p>It is set by your employer — you don't choose. Bi-weekly yields 26 slightly smaller checks (every year the calendar grants you a "bonus" third check in two months). Semi-monthly yields 24 larger checks that arrive on the same dates every month. The annual sum is identical.</p></div></details>
       <details class="faq-static"><summary>I got a large refund — how do I fix my withholding?</summary><div class="faq-a"><p>A big refund means you over-withheld. File a new W-4 with Step 3 (claim dependents) and Step 4(b) (deductions) filled in to reduce withholding. Most employers let you update the W-4 electronically mid-year. Fixing it once makes every future paycheck larger.</p></div></details>
     </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.irs.gov/taxtopics/tc751" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">IRS Topic 751</a>: Social Security and Medicare withholding rates.</li>
+        <li><a href="https://www.irs.gov/publications/p505" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">IRS Publication 505</a>: how federal income tax is withheld from pay.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'paycheck-calculator', faqs: [
       { q: 'What taxes are taken out of my paycheck?', a: 'Federal income tax, state income tax (most states), Social Security at 6.2% up to a wage cap, and Medicare at 1.45% on everything — plus 0.9% Additional Medicare Tax above $200k (single) or $250k (married). High earners may also see local taxes in a small set of cities and counties.' },
       { q: 'How do I calculate my biweekly paycheck from annual salary?', a: 'Divide gross salary by 26. Then subtract pre-tax deferrals (401k, HSA/FSA, premiums), then Social Security, Medicare, federal and state withholding computed on the reduced base. The calculator does all five steps automatically and shows the result per pay period.' },
       { q: 'What is the difference between bi-weekly and semi-monthly?', a: 'Bi-weekly means every two weeks — 26 paychecks a year, sometimes a magical 27th when January 1 lands right. Semi-monthly means twice a month on fixed dates (typically the 15th and last day) — always 24 paychecks. Bi-weekly checks are slightly smaller but the spendable-cash flow per month evens out.' },
-      { q: 'How much social security tax do I pay?', a: '6.2% of gross wages up to the 2025 wage base of $176,100 — a maximum of $10,918.20 per year. Once your year-to-date wages cross the cap, no more SS comes out. If you switch employers mid-year you may overpay, and the IRS will refund the excess at filing.' },
-      { q: 'Why is my first paycheck of the year different from my last?', a: 'Mid-year caps. Social Security stops once you hit the wage base (roughly September on a $200k salary), and 401(k) deferrals stop when they hit the $23,000 IRS limit. Checks before the caps are smaller; after them, they grow.' },
+      { q: 'How much social security tax do I pay?', a: '6.2% of wages up to the 2027 wage base of $192,300, which is a maximum of $11,922.60 a year. Once your year-to-date wages cross the cap, no more Social Security tax comes out. If you switch employers mid-year you may overpay, and you get the excess back when you file.' },
+      { q: 'Why is my first paycheck of the year different from my last?', a: 'Yearly caps. Social Security stops once you reach the wage base of $192,300, and 401(k) deferrals stop at the $25,500 limit for 2027 (more at age 50+). Checks before the caps are smaller; after them, they grow.' },
       { q: 'How do pre-tax 401(k) contributions change my take-home?', a: 'Every dollar you defer cuts federal and state taxable wages (not Social Security/Medicare wages). At a 22% federal plus 5% state marginal rate, $100 into 401(k) shrinks take-home by about $73 — you bought $100 of savings for $73 of lifestyle. That asymmetry is the powerful lever.' },
       { q: 'Should I use weekly, bi-weekly, semi-monthly or monthly pay frequency?', a: 'It is set by your employer — you don\'t choose. Bi-weekly yields 26 slightly smaller checks (every year the calendar grants you a "bonus" third check in two months). Semi-monthly yields 24 larger checks that arrive on the same dates every month. The annual sum is identical.' },
       { q: 'I got a large refund — how do I fix my withholding?', a: 'A big refund means you over-withheld. File a new W-4 with Step 3 (claim dependents) and Step 4(b) (deductions) filled in to reduce withholding. Most employers let you update the W-4 electronically mid-year. Fixing it once makes every future paycheck larger.' }
@@ -210,80 +218,87 @@
     function fmt(n){ if(!isFinite(n)) n=0; var v=Math.round(Math.abs(n)*100)/100; return (n<0?'−':'')+'$'+v.toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0}); }
     function fmt2(n){ if(!isFinite(n)) n=0; return (n<0?'−':'')+'$'+Math.abs(n).toLocaleString('en-US',{minimumFractionDigits:0,maximumFractionDigits:0}); }
 
-    // 2025 federal brackets
+    // 2027 federal brackets and standard deduction (Rev. Proc. 2026-35)
     var FED_BRACKETS = {
-      single: [ [11925,0.10],[48475,0.12],[103350,0.22],[197300,0.24],[250525,0.32],[626350,0.35],[ Infinity,0.37 ] ],
-      married:[ [23850,0.10],[96950,0.12],[206700,0.22],[394600,0.24],[501050,0.32],[751600,0.35],[ Infinity,0.37 ] ],
-      hoh:    [ [17000,0.10],[64850,0.12],[103350,0.22],[197300,0.24],[250500,0.32],[626350,0.35],[ Infinity,0.37 ] ]
+      single: [ [12800,0.10],[52025,0.12],[109125,0.22],[208325,0.24],[264550,0.32],[661375,0.35],[ Infinity,0.37 ] ],
+      married:[ [25600,0.10],[104050,0.12],[218250,0.22],[416650,0.24],[529100,0.32],[793650,0.35],[ Infinity,0.37 ] ],
+      hoh:    [ [18250,0.10],[69650,0.12],[109100,0.22],[208300,0.24],[264550,0.32],[661350,0.35],[ Infinity,0.37 ] ]
     };
-    var FED_STD = { single: 15000, married: 30000, hoh: 22500 };
+    var FED_STD = { single: 16600, married: 33200, hoh: 24925 };
+    var LIMITS = { k401: 25500, ssBase: 192300, childCredit: 2300 };
 
-    // State brackets 2025 (progressive, top rate; flat states listed linearly)
+    // State wage tax, single filer, 2026 (Tax Foundation, February 2026).
+    // from: [threshold, rate]; std: standard deduction [single, couple]; ex: personal exemption
+    // per person; credit: personal credit per person; dbl: joint brackets are twice the single ones.
     var STATES = {
-      AL:[ [500,.02],[3000,.04],[Infinity,.05] ],
-      AZ:[ [Infinity,.025] ],
-      AR:[ [4400,.02],[8800,.04],[Infinity,.039] ],
-      CA:[ [10756,.01],[25499,.02],[40245,.04],[55866,.06],[70606,.08],[360659,.093],[432787,.103],[721314,.113],[Infinity,.123] ],
-      CO:[ [Infinity,.044] ],
-      CT:[ [10000,.02],[50000,.045],[100000,.055],[200000,.06],[250000,.065],[500000,.069],[Infinity,.0699] ],
-      DE:[ [2000,0],[5000,.039],[10000,.048],[20000,.052],[25000,.0555],[60000,.066],[Infinity,.066] ],
-      GA:[ [750,.01],[2250,.02],[3750,.03],[5250,.04],[7000,.05],[Infinity,.0549] ],
-      HI:[ [2400,.014],[4800,.032],[9600,.055],[14400,.064],[19200,.068],[24000,.072],[36000,.076],[48000,.079],[150000,.0825],[175000,.09],[Infinity,.11] ],
-      ID:[ [Infinity,.05695] ],
-      IL:[ [Infinity,.0495] ],
-      IN:[ [Infinity,.03] ],
-      IA:[ [Infinity,.038] ],
-      KS:[ [230,t=>0],[23320,.052],[Infinity,.0558] ],
-      KY:[ [Infinity,.04] ],
-      LA:[ [Infinity,.03] ],
-      ME:[ [26050,.058],[61600,.0675],[Infinity,.0715] ],
-      MD:[ [1000,.02],[2000,.03],[3000,.04],[100000,.0475],[125000,.05],[150000,.0525],[250000,.055],[Infinity,.0575] ],
-      MA:[ [Infinity,.05] ],
-      MI:[ [Infinity,.0425] ],
-      MN:[ [31690,.0535],[104090,.068],[193240,.0785],[Infinity,.0985] ],
-      MS:[ [Infinity,.044] ],
-      MO:[ [1273,.02],[2546,.025],[3819,.03],[5092,.035],[6365,.04],[7638,.045],[8911,.05],[Infinity,.048] ],
-      MT:[ [Infinity,.057] ],
-      NE:[ [2550,.0246],[18370,.0351],[29590,.0501],[46000,.0584],[Infinity,.052] ],
-      NJ:[ [20000,.014],[35000,.0175],[40000,.035],[75000,.05525],[500000,.0637],[1000000,.0897],[Infinity,.1075] ],
-      NM:[ [5500,.017],[11000,.032],[16000,.047],[210000,.049],[Infinity,.059] ],
-      NY:[ [8500,.04],[11700,.045],[13900,.0525],[21400,.0585],[80650,.0625],[215400,.0685],[1077550,.0965],[5000000,.103],[25000000,.109],[Infinity,.093] ],
-      NC:[ [Infinity,.0425] ],
-      ND:[ [44725,.0195],[225975,.024],[Infinity,.025] ],
-      OH:[ [26050,.0],[100000,.0275],[Infinity,.035] ],
-      OK:[ [1000,.0025],[2500,.0075],[3750,.0175],[4900,.0275],[7200,.0475],[Infinity,.0475] ],
-      OR:[ [4300,.0475],[10750,.0675],[125000,.0875],[Infinity,.099] ],
-      PA:[ [Infinity,.0307] ],
-      RI:[ [79900,.0375],[181650,.0475],[Infinity,.0599] ],
-      SC:[ [3460,t=>0],[17330,.03],[Infinity,.062] ],
-      UT:[ [Infinity,.0455] ],
-      VT:[ [45400,.0335],[110050,.066],[229550,.076],[Infinity,.0875] ],
-      VA:[ [3000,.02],[5000,.03],[17000,.05],[Infinity,.0575] ],
-      WV:[ [10000,.0236],[25000,.0315],[40000,.0354],[60000,.0472],[Infinity,.0512] ],
-      WI:[ [14320,.035],[28640,.044],[315310,.053],[Infinity,.0765] ]
+      AL:{ from:[[0,.02],[500,.04],[3000,.05]], std:[3000,8500], ex:1500, dbl:1 },
+      AZ:{ from:[[0,.025]], std:[8350,16700] },
+      AR:{ from:[[0,.02],[4600,.039]], std:[2470,4940], credit:29 },
+      CA:{ from:[[0,.01],[11079,.02],[26264,.04],[41452,.06],[57542,.08],[72724,.093],[371479,.103],[445771,.113],[742953,.123],[1000000,.133]], std:[5540,11080], credit:153, dbl:1 },
+      CO:{ from:[[0,.044]], std:[16100,32200] },
+      CT:{ from:[[0,.02],[10000,.045],[50000,.055],[100000,.06],[200000,.065],[250000,.069],[500000,.0699]], ex:15000, dbl:1 },
+      DE:{ from:[[2000,.022],[5000,.039],[10000,.048],[20000,.052],[25000,.0555],[60000,.066]], std:[3250,6500], credit:110 },
+      GA:{ from:[[0,.0519]], std:[12000,24000] },
+      HI:{ from:[[0,.014],[9600,.032],[14400,.055],[19200,.064],[24000,.068],[36000,.072],[48000,.076],[125000,.079],[175000,.0825],[225000,.09],[275000,.10],[325000,.11]], std:[4400,8800], ex:1144, dbl:1 },
+      ID:{ from:[[4811,.053]], std:[16100,32200], dbl:1 },
+      IL:{ from:[[0,.0495]], ex:2925 },
+      IN:{ from:[[0,.0295]], ex:1000 },
+      IA:{ from:[[0,.038]], std:[16100,32200], credit:40 },
+      KS:{ from:[[0,.052],[23000,.0558]], std:[3605,8240], ex:9160, dbl:1 },
+      KY:{ from:[[0,.035]], std:[3360,3360] },
+      LA:{ from:[[0,.03]], std:[12875,25750] },
+      ME:{ from:[[0,.058],[27399,.0675],[64849,.0715]], std:[8350,16700], ex:5300, dbl:1 },
+      MD:{ from:[[0,.02],[1000,.03],[2000,.04],[3000,.0475],[100000,.05],[125000,.0525],[150000,.055],[250000,.0575],[500000,.0625],[1000000,.065]], std:[3350,6700], ex:3200 },
+      MA:{ from:[[0,.05],[1083150,.09]], ex:4400 },
+      MI:{ from:[[0,.0425]], ex:5900 },
+      MN:{ from:[[0,.0535],[33310,.068],[109430,.0785],[203150,.0985]], std:[15300,30600] },
+      MS:{ from:[[10000,.04]], std:[2300,4600], ex:6000 },
+      MO:{ from:[[1348,.02],[2696,.025],[4044,.03],[5392,.035],[6740,.04],[8088,.045],[9436,.047]], std:[16100,32200] },
+      MT:{ from:[[0,.047],[47500,.0565]], std:[16100,32200], dbl:1 },
+      NE:{ from:[[0,.0246],[4130,.0351],[24760,.0455]], std:[8850,17700], credit:176, dbl:1 },
+      NJ:{ from:[[0,.014],[20000,.0175],[35000,.035],[40000,.05525],[75000,.0637],[500000,.0897],[1000000,.1075]], ex:1000 },
+      NM:{ from:[[0,.015],[5500,.032],[16500,.043],[33500,.047],[66500,.049],[210000,.059]], std:[16100,32200] },
+      NY:{ from:[[0,.039],[8500,.044],[11700,.0515],[13900,.054],[80650,.059],[215400,.0685],[1077550,.0965],[5000000,.103],[25000000,.109]], std:[8000,16050], dbl:1 },
+      NC:{ from:[[0,.0399]], std:[12750,25500] },
+      ND:{ from:[[48475,.0195],[244825,.025]], std:[16100,32200] },
+      OH:{ from:[[26050,.0275]], ex:2400 },
+      OK:{ from:[[3750,.025],[4900,.035],[7200,.045]], std:[6350,12700], ex:1000, dbl:1 },
+      OR:{ from:[[0,.0475],[4550,.0675],[11400,.0875],[125000,.099]], std:[2910,5820], credit:256, dbl:1 },
+      PA:{ from:[[0,.0307]] },
+      RI:{ from:[[0,.0375],[82050,.0475],[186450,.0599]], std:[11200,22400], ex:5250 },
+      SC:{ from:[[3640,.03],[18230,.06]], std:[8350,16700] },
+      UT:{ from:[[0,.045]], credit:966 },
+      VT:{ from:[[0,.0335],[49400,.066],[119700,.076],[249700,.0875]], std:[7650,15300], ex:5300 },
+      VA:{ from:[[0,.02],[3000,.03],[5000,.05],[17000,.0575]], std:[8750,17500], ex:930 },
+      WV:{ from:[[0,.0222],[10000,.0296],[25000,.0333],[40000,.0444],[60000,.0482]], ex:2000 },
+      WI:{ from:[[0,.035],[15110,.044],[51950,.053],[332720,.0765]], std:[13960,25840], ex:700 }
     };
     var NO_TAX = ['AK','FL','NV','NH','SD','TN','TX','WA','WY'];
 
     function bracketTax(income, table) {
-      // table entries: [upperBound, rate] OR [upperBound, fn(inc)=>rate_override_effective]
       var tax = 0, lo = 0;
       for (var i = 0; i < table.length; i++) {
         var ub = table[i][0], spec = table[i][1];
         if (income <= lo) break;
         var slice = Math.min(income, ub) - lo;
         if (slice <= 0) break;
-        var rate = typeof spec === 'function' ? spec(income) : spec;
-        tax += slice * rate;
+        tax += slice * spec;
         lo = ub;
       }
       return tax;
     }
 
-    function stateRate(state, income) {
-      if (NO_TAX.indexOf(state) !== -1) return 0;
-      var tb = STATES[state];
-      if (!tb) return 0;
-      return bracketTax(income, tb);
+    function stateTax(state, income, married) {
+      var s = STATES[state];
+      if (!s) return 0;
+      var people = married ? 2 : 1, stretch = married && s.dbl ? 2 : 1;
+      var taxable = income - (s.std ? s.std[married ? 1 : 0] : 0) - (s.ex || 0) * people;
+      var tax = 0;
+      s.from.forEach(function (b, i) {
+        var lo = b[0] * stretch, hi = i + 1 < s.from.length ? s.from[i + 1][0] * stretch : Infinity;
+        if (taxable > lo) tax += (Math.min(taxable, hi) - lo) * b[1];
+      });
+      return Math.max(0, tax - (s.credit || 0) * people);
     }
 
     function compute() {
@@ -308,18 +323,18 @@
       }
 
       // annual figures
-      var k401Cap = 23500;
-      var k401AmtYr = Math.min(gross * k401 / 100, k401Cap);
-      var hsaYr = hsa;
+      var k401AmtYr = Math.min(gross * k401 / 100, LIMITS.k401);
+      var hsaYr = Math.min(hsa, gross - k401AmtYr);
       var fedStd = FED_STD[filing];
       var taxableFed = Math.max(0, gross - k401AmtYr - hsaYr - fedStd);
       var fedTax = bracketTax(taxableFed, FED_BRACKETS[filing]);
-      fedTax = Math.max(0, fedTax - dep * 2000);
-      var ssYr = Math.min(gross, 176100) * 0.062;
-      var medYr = gross * 0.0145;
-      var medAddlYr = Math.max(0, gross - (filing === 'married' ? 250000 : 200000)) * 0.009;
+      fedTax = Math.max(0, fedTax - dep * LIMITS.childCredit);
+      var ficaWages = gross - hsaYr; // payroll HSA/FSA is free of FICA, a 401(k) is not
+      var ssYr = Math.min(ficaWages, LIMITS.ssBase) * 0.062;
+      var medYr = ficaWages * 0.0145;
+      var medAddlYr = Math.max(0, ficaWages - (filing === 'married' ? 250000 : 200000)) * 0.009;
       var taxableState = Math.max(0, gross - k401AmtYr - hsaYr);
-      var stateYr = stateRate(state, taxableState);
+      var stateYr = stateTax(state, taxableState, filing === 'married');
       var netYr = gross - k401AmtYr - hsaYr - fedTax - stateYr - ssYr - medYr - medAddlYr;
 
       // per-check
@@ -357,12 +372,13 @@
       });
 
       var titleEl = document.getElementById('recoTitle'), textEl = document.getElementById('recoText');
-      if (eff < 20) titleEl.textContent = 'Efficient withholding';
-      else if (eff < 28) titleEl.textContent = 'Typical withholding level';
-      else if (eff < 35) titleEl.textContent = 'Heavy withholding — expect refund';
+      if (eff < 20) titleEl.textContent = 'Low tax share';
+      else if (eff < 28) titleEl.textContent = 'Typical tax share';
+      else if (eff < 35) titleEl.textContent = 'High tax share';
       else titleEl.textContent = 'Verify inputs with your paystub';
       var noTaxTxt = NO_TAX.indexOf(state) !== -1 ? ' Your state has no income tax, so every extra dollar stays with you.' : '';
-      textEl.textContent = 'Effective rate ' + eff.toFixed(1) + '%. Bumping 401(k) deferral by another 1% costs roughly $' + Math.round((gross/periods)*0.01*(1-eff/100)) + '/check (after saved tax) but adds $' + Math.round((gross/periods)*0.01) + '/check into long-term savings — an instant ~' + (100/(1-eff/100)).toFixed(0) + '% instant return.' + noTaxTxt;
+      var marg = (bracketTax(taxableFed, FED_BRACKETS[filing]) - bracketTax(Math.max(0, taxableFed - 100), FED_BRACKETS[filing])) / 100 + (stateYr - stateTax(state, Math.max(0, taxableState - 100), filing === 'married')) / 100;
+      textEl.textContent = 'Taxes take ' + eff.toFixed(1) + '% of your gross pay. Putting another 1% of salary ($' + Math.round(gross / periods * 0.01) + ' a check) into the 401(k) lowers your take-home by only about $' + Math.round(gross / periods * 0.01 * (1 - marg)) + ', because it saves income tax now.' + noTaxTxt;
 
       window.__lastPay = {
         net: fmt(netPp), grossPp: fmt(grossPp), fed: fmt(fedPp), state: fmt(statePp),

@@ -41,13 +41,56 @@
     <div class="search-box reveal d3" style="max-width:460px">
       <input id="toolSearch" class="input" type="search" placeholder="Search unit &amp; currency tools…" autocomplete="off" aria-label="Search Unit &amp; Currency tools">
     </div>
-    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px"></div>
+    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px">
+      <!-- list:start -->
+      <a class="tool-card" href="/calculators/unit-converter"><h3>Unit Converter</h3><p>Convert 40+ units across 7 categories — exact factors.</p></a>
+      <a class="tool-card" href="/calculators/currency-converter"><h3>Currency Converter</h3><p>INR ↔ USD/EUR/AED &amp; 20 more — editable, offline rates.</p></a>
+      <!-- list:end -->
+    </div>
     <p id="noResults" hidden style="color:var(--muted);margin-top:18px">No tools match your search. Try a different term or <a href="/">browse all categories</a>.</p>
+    <!-- guide:start -->
+    <section class="mt-4 card" style="max-width:none">
+      <h2>Two converters, two kinds of answers</h2>
+      <p style="margin-top:8px">The <b><a href="/calculators/unit-converter">Unit Converter</a></b> works with fixed facts. One inch is always 2.54 cm. The <b><a href="/calculators/currency-converter">Currency Converter</a></b> works with prices that change all day. So a unit result is final, while a currency result is only a guide until a bank gives you a rate.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Useful conversions for daily life</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">From</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">To</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Value</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">1 foot</td><td style="padding:8px 12px 8px 0">centimetres</td><td style="padding:8px 12px 8px 0">30.48</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">1 kilogram</td><td style="padding:8px 12px 8px 0">pounds</td><td style="padding:8px 12px 8px 0">2.2046</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">1 acre</td><td style="padding:8px 12px 8px 0">square feet</td><td style="padding:8px 12px 8px 0">43,560</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">1 mile</td><td style="padding:8px 12px 8px 0">kilometres</td><td style="padding:8px 12px 8px 0">1.609</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">1 US gallon</td><td style="padding:8px 12px 8px 0">litres</td><td style="padding:8px 12px 8px 0">3.785</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">100 °F</td><td style="padding:8px 12px 8px 0">°C</td><td style="padding:8px 12px 8px 0">37.8</td></tr>
+      </tbody></table></div>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: order something from abroad</h3>
+      <p style="margin-top:8px">A website sells a bag for USD 60. It weighs 3.3 pounds and is 21 inches long. Convert the size first: 1.5 kg and 53.3 cm. Then the price. At an example rate of ₹90 the bag costs ₹5,400. Add the card markup of around 3.5%, which is ₹189, and GST on the markup. Shipping and customs duty may cost more than all of these, so check them before you pay.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: measure a room for tiles</h3>
+      <p style="margin-top:8px">A room is 12 feet by 10 feet, or 120 square feet. In metres that is 3.66 × 3.05 = 11.15 square metres. A tile of 600 mm × 600 mm covers 0.36 square metre, so you need 31 tiles. Buy about 10% more for cuts and breakage, which makes 34 or 35.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Avoid common mistakes</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Square units change twice. 1 foot is 0.3048 m, but 1 square foot is 0.0929 square metre.</li>
+        <li>A US gallon and a UK gallon are not the same.</li>
+        <li>An ounce of gold is a troy ounce (31.1 g), not the normal ounce (28.35 g).</li>
+        <li>A tola is about 11.66 g, but many jewellers use 10 g for quotes.</li>
+        <li>Do not mix MB and Mb. Internet speed is in megabits, and 8 megabits make 1 megabyte.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Common questions</h3>
+      <p style="margin-top:8px"><b>Why does my bank's currency rate differ?</b> Banks add a margin to the market rate and may also charge a fee.</p>
+      <p style="margin-top:8px"><b>Do the converters work without internet?</b> The unit converter does after the page has loaded. The currency converter uses the last rate that you saved.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Guides on this topic</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><a href="/blog/travel-tipping-guide">Tipping around the world: the 2026 traveler's guide</a>: How much to tip in 10 countries — from the 18–22% US norm to Japan's no-tip culture — plus hotels, taxis, tours, cruise gratuities and the two rules that cover every bill.</li>
+        <li><a href="/blog/how-to-calculate-percentage-increase-and-decrease">How to calculate percentage increase and decrease</a>: One formula, both directions — salary raise, stock price drop, stacked discounts, and why a 50% loss always needs a 100% gain to recover.</li>
+        <li><a href="/blog/how-to-calculate-inflation-rate">How to calculate the inflation rate (CPI formula)</a>: The CPI formula, real vs nominal return, and how $50,000 in cash loses half its purchasing power in 24 years at 3% inflation.</li>
+        <li><a href="/blog/what-is-sales-tax-how-to-calculate">Sales tax: add it and reverse it correctly</a>: Price to total and receipt to pre-tax in two formulas, why divide beats subtract, and US sales tax vs VAT vs GST.</li>
+      </ul>
+    </section>
+    <!-- guide:end -->
   </main>
   <noscript><p style="max-width:720px;margin:40px auto;padding:0 20px">The Unit &amp; Currency tool list needs JavaScript. All calculators also run 100% in your browser.</p></noscript>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
   <script src="/assets/js/ads.js?v=20260911-1"></script>
   <script>
     (function () {

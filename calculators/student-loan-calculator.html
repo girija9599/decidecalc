@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Student Loan Calculator — Payment, Payoff Timeline &amp; Total Interest | DecideCalc","url":"https://www.decidecalc.com/calculators/student-loan-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Estimate your federal or private student loan monthly payment, payoff date and total interest — model extra payments, lender autopay cuts and six repayment-plan styles in one view.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Student Loan Calculator — Payment, Payoff Timeline &amp; Total Interest | DecideCalc","url":"https://www.decidecalc.com/calculators/student-loan-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Estimate your federal or private student loan monthly payment, payoff date and total interest — model extra payments, lender autopay cuts and six repayment-plan styles in one view.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/student-loan-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/student-loan-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance &amp; Tax</a><span class="sep">/</span><span>Student Loan Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -70,8 +71,8 @@
           </div>
           <div class="field">
             <label for="apr">Interest rate (% APR)</label>
-            <input class="input" id="apr" type="number" min="0" max="25" step="any" value="6.53" inputmode="decimal">
-            <div class="hint">2025–26 federal undergraduate Direct loans are 6.53%; graduate 8.08%; PLUS 9.08%. Check your servicer for your exact rate.</div>
+            <input class="input" id="apr" type="number" min="0" max="25" step="any" value="6.52" inputmode="decimal">
+            <div class="hint">Federal Direct loans first disbursed July 2026 to June 2027: undergraduate 6.52%, graduate 8.07%, PLUS 9.07%. Check your servicer for your exact rate.</div>
           </div>
 
           <div class="field">
@@ -106,7 +107,7 @@
           <div id="agiBox" style="display:none">
             <div class="field"><label for="agiF">Annual gross income (for deduction phase-out)</label>
               <div class="input-wrap"><span class="prefix">$</span><input class="input with-prefix" id="agiF" type="number" min="0" step="any" value="60000" inputmode="decimal"></div>
-              <div class="hint" id="agiHint">Single filer: full deduction below $80k, phases out by $95k (MFJ: $165k–$195k).</div>
+              <div class="hint" id="agiHint">Single filer: 2027 limits: full deduction up to $90k, phased out by $105k (MFJ: $180k–$210k).</div>
             </div>
             <div class="field-row">
               <div class="field"><label>Filing status</label>
@@ -171,35 +172,40 @@
         <li><b>Recount on income-driven plans:</b> on IDR plans, requested payment recalculation whenever income changes or family size grows — keep the payment tied to real cash flow.</li>
         <li><b>Autopay:</b> a 0.25% cut on a $30k 10-year loan saves several hundred dollars and removes the risk of a missed payment.</li>
         <li><b>Refinancing:</b> a lower private rate slashes interest — but on federal loans you give up IDR, deferment and forgiveness. Never refinance debt you're pursuing PSLF on.</li>
-        <li><b>Employer assistance:</b> up to $5,250/yr is tax-free until at least end-2025. Ask HR before you assume it doesn't exist.</li>
+        <li><b>Employer assistance:</b> up to $5,250/yr is tax-free, and the 2025 tax law made this permanent. Ask HR before you assume it doesn't exist.</li>
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>US federal vs private:</b> federal loans come with IDR, forbearance and forgiveness paths; private loans trade that flexibility for sometimes-lower rates. Treat them as different products with different payoff logic — federal flexibility has real financial value.</div></div>
     </section>
 
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
-      <details class="faq-static"><summary>How is my monthly student loan payment calculated?</summary><div class="faq-a"><p>We compute a standard amortizing payment: rate/12 × balance ÷ [1 − (1 + rate/12)^(-months)]. On a $32,000 balance at 6.53% APR with a 6-month grace and autopay cut, the effective balance becomes roughly $33,045 at 6.28% APR, which lands near $371/month over 10 years.</p></div></details>
+      <details class="faq-static"><summary>How is my monthly student loan payment calculated?</summary><div class="faq-a"><p>We compute a standard amortizing payment: rate/12 × balance ÷ [1 − (1 + rate/12)^(-months)]. On a $32,000 balance at 6.52% APR with a 6-month grace and the autopay cut, the balance grows to about $33,003 at 6.27% APR, which lands near $371/month over 10 years.</p></div></details>
       <details class="faq-static"><summary>What is the difference between subsidized and unsubsidized federal loans?</summary><div class="faq-a"><p>Subsidized – the government pays the interest while you are in school, in grace, or in deferment. Unsubsidized – interest accrues from the day of disbursement. If you don't pay it as it accrues, it capitalizes (is added to the balance) at repayment, meaning you pay interest on interest.</p></div></details>
-      <details class="faq-static"><summary>Can I deduct student loan interest from my taxes?</summary><div class="faq-a"><p>Potentially up to 
-      ,500 a year in the US, if your income is below $95k (single) or $195k (married filing jointly) for 2025. The deduction shrinks linearly between $80k–$95k / $165k–$195k and is worth at most $550/year at a 22% marginal rate. This calculator models that phase-out.</p></div></details>
-      <details class="faq-static"><summary>What is income-driven repayment and should I use it?</summary><div class="faq-a"><p>IDR plans (like the current SAVE/RAP framework or older IBR) cap your payment at a percentage of discretionary income and forgive the remainder after 20–25 years, with forgiveness being taxable. Best for low-income or PSLF-track borrowers; on standard repayment you save on interest.</p></div></details>
+      <details class="faq-static"><summary>Can I deduct student loan interest from my taxes?</summary><div class="faq-a"><p>Potentially up to $2,500 a year in the US, if your income is below $105k (single) or $210k (married filing jointly) for 2027. The deduction shrinks linearly between $90k–$105k / $180k–$210k and is worth at most $550/year at a 22% marginal rate. This calculator models that phase-out.</p></div></details>
+      <details class="faq-static"><summary>What is income-driven repayment and should I use it?</summary><div class="faq-a"><p>Income-driven plans set your payment as a share of your income and forgive what is left at the end. The SAVE plan has ended. New federal borrowers from July 1, 2026 choose between a tiered Standard plan and the Repayment Assistance Plan (RAP), which charges 1% to 10% of income and forgives any balance after 30 years. Existing borrowers can still use IBR, while PAYE and ICR close by July 2028. Forgiven balances can be taxable. These plans suit low-income or PSLF-track borrowers; on standard repayment you pay less interest.</p></div></details>
       <details class="faq-static"><summary>What is the difference between deferment and forbearance?</summary><div class="faq-a"><p>Deferment is for specific life events (back in school, active duty, hardship) and doesn't accrue interest on subsidized loans. Forbearance is a general pause that nearly always accrues interest on every loan. Both stop the payoff clock and usually lengthen your total cost.</p></div></details>
       <details class="faq-static"><summary>Does the FAFSA affect my repayment terms?</summary><div class="faq-a"><p>No — FAFSA determines your aid eligibility. Repayment length, interest rate and extras are set by the loan type and your servicer. That said, keep your IDR recertification current; missing it can revert you to standard and sometimes capitalize interest.</p></div></details>
       <details class="faq-static"><summary>Is Public Service Loan Forgiveness still available?</summary><div class="faq-a"><p>PSLF still exists: 120 qualifying payments while working full-time for a qualifying government or non-profit employer on an IDR plan, then tax-free forgiveness. Rules evolve — if PSLF is your plan, do not refinance those loans into private debt.</p></div></details>
       <details class="faq-static"><summary>What happens if I miss a student loan payment?</summary><div class="faq-a"><p>You are delinquent after one day and typically enter default at 270 days. A late mark hits your credit, and default can trigger wage garnishment, tax-refund seizure and loss of IDR eligibility. Contact your servicer immediately — hardship forbearance or IDR recalculation is usually cheaper than the damage.</p></div></details>
 </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://edfinancial.studentaid.gov/payments-interest-and-fees" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Edfinancial, U.S. federal student loan servicer</a>: the daily interest formula for federal student loans.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'student-loan-calculator', faqs: [
-      { q: 'How is my monthly student loan payment calculated?', a: 'We compute a standard amortizing payment: rate/12 × balance ÷ [1 − (1 + rate/12)^(-months)]. On a $32,000 balance at 6.53% APR with a 6-month grace and autopay cut, the effective balance becomes roughly $33,045 at 6.28% APR, which lands near $371/month over 10 years.' },
+      { q: 'How is my monthly student loan payment calculated?', a: 'We compute a standard amortizing payment: rate/12 × balance ÷ [1 − (1 + rate/12)^(-months)]. On a $32,000 balance at 6.52% APR with a 6-month grace and the autopay cut, the balance grows to about $33,003 at 6.27% APR, which lands near $371/month over 10 years.' },
       { q: 'What is the difference between subsidized and unsubsidized federal loans?', a: 'Subsidized – the government pays the interest while you are in school, in grace, or in deferment. Unsubsidized – interest accrues from the day of disbursement. If you don\'t pay it as it accrues, it capitalizes (is added to the balance) at repayment, meaning you pay interest on interest.' },
-      { q: 'Can I deduct student loan interest from my taxes?', a: 'Potentially up to $2,500 a year in the US, if your income is below $95k (single) or $195k (married filing jointly) for 2025. The deduction shrinks linearly between $80k–$95k / $165k–$195k and is worth at most $550/year at a 22% marginal rate. This calculator models that phase-out.' },
-      { q: 'What is income-driven repayment and should I use it?', a: 'IDR plans (like the current SAVE/RAP framework or older IBR) cap your payment at a percentage of discretionary income and forgive the remainder after 20–25 years, with forgiveness being taxable. Best for low-income or PSLF-track borrowers; on standard repayment you save on interest.' },
+      { q: 'Can I deduct student loan interest from my taxes?', a: 'Potentially up to $2,500 a year in the US, if your income is below $105k (single) or $210k (married filing jointly) for 2027. The deduction shrinks linearly between $90k–$105k / $180k–$210k and is worth at most $550/year at a 22% marginal rate. This calculator models that phase-out.' },
+      { q: 'What is income-driven repayment and should I use it?', a: 'Income-driven plans set your payment as a share of your income and forgive what is left at the end. The SAVE plan has ended. New federal borrowers from July 1, 2026 choose between a tiered Standard plan and the Repayment Assistance Plan (RAP), which charges 1% to 10% of income and forgives any balance after 30 years. Existing borrowers can still use IBR, while PAYE and ICR close by July 2028. Forgiven balances can be taxable. These plans suit low-income or PSLF-track borrowers; on standard repayment you pay less interest.' },
       { q: 'What is the difference between deferment and forbearance?', a: 'Deferment is for specific life events (back in school, active duty, hardship) and doesn\'t accrue interest on subsidized loans. Forbearance is a general pause that nearly always accrues interest on every loan. Both stop the payoff clock and usually lengthen your total cost.' },
       { q: 'Does the FAFSA affect my repayment terms?', a: 'No — FAFSA determines your aid eligibility. Repayment length, interest rate and extras are set by the loan type and your servicer. That said, keep your IDR recertification current; missing it can revert you to standard and sometimes capitalize interest.' },
       { q: 'Is Public Service Loan Forgiveness still available?', a: 'PSLF still exists: 120 qualifying payments while working full-time for a qualifying government or non-profit employer on an IDR plan, then tax-free forgiveness. Rules evolve — if PSLF is your plan, do not refinance those loans into private debt.' },
@@ -238,15 +244,20 @@
       return P * rMo * f / (f - 1);
     }
 
+    // 2027 phase-out ranges (IRS): single $90k-$105k, joint $180k-$210k.
     function deductFactor(agi, filing) {
-      if (filing === 'married') {
-        if (agi < 165000) return 1;
-        if (agi < 195000) return 1 - (agi - 165000) / 30000;
-        return 0;
-      }
-      if (agi < 80000) return 1;
-      if (agi < 95000) return 1 - (agi - 80000) / 15000;
-      return 0;
+      var lo = filing === 'married' ? 180000 : 90000;
+      var hi = filing === 'married' ? 210000 : 105000;
+      if (agi <= lo) return 1;
+      if (agi >= hi) return 0;
+      return 1 - (agi - lo) / (hi - lo);
+    }
+
+    // Loan balance left after n monthly payments (works at 0% too).
+    function balanceAfter(P, rMo, pay, n) {
+      if (rMo === 0) return Math.max(0, P - pay * n);
+      var f = Math.pow(1 + rMo, n);
+      return Math.max(0, P * f - pay * (f - 1) / rMo);
     }
 
     function compute() {
@@ -349,10 +360,10 @@
       for (var y2 = 0; y2 <= years; y2++) {
         labels.push('Yr ' + y2);
         var ncur = Math.min(y2 * 12, n0);
-        var rem = balStart * Math.pow(1 + rate / 12, ncur) - (pBase * (Math.pow(1 + rate / 12, ncur) - 1) / (rate / 12));
+        var rem = balanceAfter(balStart, rate / 12, pBase, ncur);
         dataStd.push(Math.max(0, Math.round(rem)));
         if (extra > 0) {
-          var rem2 = balStart * Math.pow(1 + rate / 12, ncur) - ((pBase + extra) * (Math.pow(1 + rate / 12, ncur) - 1) / (rate / 12));
+          var rem2 = balanceAfter(balStart, rate / 12, pBase + extra, ncur);
           dataExtra.push(Math.max(0, Math.round(rem2)));
         }
       }
@@ -405,7 +416,7 @@
     document.getElementById('resetBtn').addEventListener('click', function () {
       document.getElementById('ccy').value = 'USD';
       document.getElementById('balance').value = '32000';
-      document.getElementById('apr').value = '6.53';
+      document.getElementById('apr').value = '6.52';
       document.getElementById('extra').value = '0';
       document.getElementById('autopay').checked = false;
       document.getElementById('grace').checked = true;

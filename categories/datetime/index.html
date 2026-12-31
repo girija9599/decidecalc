@@ -41,13 +41,57 @@
     <div class="search-box reveal d3" style="max-width:460px">
       <input id="toolSearch" class="input" type="search" placeholder="Search date &amp; time tools…" autocomplete="off" aria-label="Search Date &amp; Time tools">
     </div>
-    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px"></div>
+    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px">
+      <!-- list:start -->
+      <a class="tool-card" href="/calculators/age-calculator"><h3>Age Calculator</h3><p>Exact age in years, months &amp; days from your date of birth.</p></a>
+      <a class="tool-card" href="/calculators/date-difference-calculator"><h3>Date Difference</h3><p>Days, weeks, hours &amp; seconds between two dates.</p></a>
+      <a class="tool-card" href="/calculators/business-days-calculator"><h3>Business Days Calculator</h3><p>Count working weekdays between two dates (excl. Sat–Sun).</p></a>
+      <a class="tool-card" href="/calculators/leap-year-checker"><h3>Leap Year Checker</h3><p>Check any year with the exact Gregorian rules &amp; reasons.</p></a>
+      <a class="tool-card" href="/calculators/time-duration-calculator"><h3>Time Duration Calculator</h3><p>Hours &amp; mins between two times — night shifts handled.</p></a>
+      <a class="tool-card" href="/calculators/countdown-timer"><h3>Event Countdown</h3><p>Live countdown to any date — days, hours, minutes, seconds ticking.</p></a>
+      <a class="tool-card" href="/calculators/financial-year-calculator"><h3>Financial Year Finder</h3><p>Any date → its FY (Apr-Mar), AY or Tax Year, fiscal quarter, calendar year.</p></a>
+      <a class="tool-card" href="/calculators/nepali-date-difference-calculator"><h3>Nepali Date Difference Calculator</h3><p>Calculate the difference between two Nepali BS dates in years, months and days, with loan tenure, BS↔AD conversion and cruise gratuity estimator.</p></a>
+      <a class="tool-card" href="/calculators/week-number-calculator"><h3>Week Number Calculator</h3><p>ISO-8601 + US week numbers, day-of-year, total weeks in the year.</p></a>
+      <!-- list:end -->
+    </div>
     <p id="noResults" hidden style="color:var(--muted);margin-top:18px">No tools match your search. Try a different term or <a href="/">browse all categories</a>.</p>
+    <!-- guide:start -->
+    <section class="mt-4 card" style="max-width:none">
+      <h2>Pick the right date tool</h2>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">You want to know</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Use</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Your exact age for a form</td><td style="padding:8px 12px 8px 0"><a href="/calculators/age-calculator">Age calculator</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Days between two dates</td><td style="padding:8px 12px 8px 0"><a href="/calculators/date-difference-calculator">Date difference</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Working days only</td><td style="padding:8px 12px 8px 0"><a href="/calculators/business-days-calculator">Business days</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Hours in a shift</td><td style="padding:8px 12px 8px 0"><a href="/calculators/time-duration-calculator">Time duration</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Which financial year a date is in</td><td style="padding:8px 12px 8px 0"><a href="/calculators/financial-year-calculator">Financial year finder</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">ISO or US week number</td><td style="padding:8px 12px 8px 0"><a href="/calculators/week-number-calculator">Week number</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Days left for an event</td><td style="padding:8px 12px 8px 0"><a href="/calculators/countdown-timer">Event countdown</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Whether February has 29 days</td><td style="padding:8px 12px 8px 0"><a href="/calculators/leap-year-checker">Leap year checker</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Gap between two Nepali (BS) dates</td><td style="padding:8px 12px 8px 0"><a href="/calculators/nepali-date-difference-calculator">Nepali date difference</a></td></tr>
+      </tbody></table></div>
+      <h3 class="mt-3" style="font-size:1.2rem">Dates decide money</h3>
+      <p style="margin-top:8px">One day can change what you pay or receive. Interest on many deposits is counted by the day. A credit card bill paid one day late brings a fee. A tax payment on 1 April falls in a new year. Counting by hand often goes wrong, because months have different lengths and it is not clear if the first day should be included.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Inclusive or exclusive?</h3>
+      <p style="margin-top:8px">From 1 June to 10 June there are 9 days between the dates, but 10 days if you count both. Hotels charge for nights, so that is 9. Leave from work counts both days, so that is 10. Before you use any result, ask which method the bank, office or contract follows.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: a notice period</h3>
+      <p style="margin-top:8px">You resign on 15 January with a notice of 60 days. If the contract counts calendar days and starts from the next day, the last day is 16 March in a normal year and 15 March in a leap year. If it counts working days, the date moves to April. Ask HR to confirm the last day in an email.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Common questions</h3>
+      <p style="margin-top:8px"><b>Do these tools include public holidays?</b> No. Holidays differ by state and company, so subtract them yourself.</p>
+      <p style="margin-top:8px"><b>Which date format should I use?</b> In India, day-month-year is common. In a file name, year-month-day is better because the files then sort in the right order.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Guides on this topic</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><a href="/blog/nepali-date-difference-calculator-guide">Nepali BS Date Difference &amp; Loan Tenure Calculator: Complete Guide</a>: Calculate exact duration between Nepali BS dates in years, months and days, with BS↔AD conversion, loan tenure tracking and PDF/Excel export.</li>
+        <li><a href="/blog/ppf-calculator-15-years">PPF Calculator for 15 Years: Year-by-Year Maturity Schedule</a>: The complete 15-year chart — ₹1.5 lakh a year matures at ₹40.68 lakh — plus extension rules and the April-5 deposit trick.</li>
+        <li><a href="/blog/gratuity-calculation-formula-india">Gratuity Calculation in India: Formula, Eligibility &amp; Examples</a>: The 15/26 rule with three worked cases, the 5-year eligibility rule, the ₹20 lakh tax exemption and the rounding rules explained.</li>
+      </ul>
+    </section>
+    <!-- guide:end -->
   </main>
   <noscript><p style="max-width:720px;margin:40px auto;padding:0 20px">The Date &amp; Time tool list needs JavaScript. All calculators also run 100% in your browser.</p></noscript>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
   <script src="/assets/js/ads.js?v=20260911-1"></script>
   <script>
     (function () {

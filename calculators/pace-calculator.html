@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Running Pace Calculator — Speed ↔ Pace ↔ Race Time Predictor | DecideCalc","url":"https://www.decidecalc.com/calculators/pace-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free running pace calculator. Convert between min/km, min/mile, km/h, mph — plus race-time predictions for 5K, 10K, half-marathon and marathon using Riegel's formula.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Running Pace Calculator — Speed ↔ Pace ↔ Race Time Predictor | DecideCalc","url":"https://www.decidecalc.com/calculators/pace-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free running pace calculator. Convert between min/km, min/mile, km/h, mph — plus race-time predictions for 5K, 10K, half-marathon and marathon using Riegel's formula.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/pace-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/pace-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/health">Health & Lifestyle</a><span class="sep">/</span><span>Pace Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -108,6 +109,46 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Heat penalty:</b> every +5°C above ~10°C slows you ~1-2% per km for races. Most Indian road races run 18-30°C — expect your prediction to look \"fast\" vs what you can actually run on race day.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Finish times at different paces</h2>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Pace per km</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">5K</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">10K</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Half marathon</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Marathon</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">5:00</td><td style="padding:8px 12px 8px 0">25:00</td><td style="padding:8px 12px 8px 0">50:00</td><td style="padding:8px 12px 8px 0">1:45:29</td><td style="padding:8px 12px 8px 0">3:30:58</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">5:30</td><td style="padding:8px 12px 8px 0">27:30</td><td style="padding:8px 12px 8px 0">55:00</td><td style="padding:8px 12px 8px 0">1:56:02</td><td style="padding:8px 12px 8px 0">3:52:04</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">6:00</td><td style="padding:8px 12px 8px 0">30:00</td><td style="padding:8px 12px 8px 0">1:00:00</td><td style="padding:8px 12px 8px 0">2:06:35</td><td style="padding:8px 12px 8px 0">4:13:10</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">6:30</td><td style="padding:8px 12px 8px 0">32:30</td><td style="padding:8px 12px 8px 0">1:05:00</td><td style="padding:8px 12px 8px 0">2:17:08</td><td style="padding:8px 12px 8px 0">4:34:16</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">7:00</td><td style="padding:8px 12px 8px 0">35:00</td><td style="padding:8px 12px 8px 0">1:10:00</td><td style="padding:8px 12px 8px 0">2:27:41</td><td style="padding:8px 12px 8px 0">4:55:22</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">8:00</td><td style="padding:8px 12px 8px 0">40:00</td><td style="padding:8px 12px 8px 0">1:20:00</td><td style="padding:8px 12px 8px 0">2:48:47</td><td style="padding:8px 12px 8px 0">5:37:34</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">These times assume the same speed from start to finish. In a real race you also lose time at water points and in crowds.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: planning a first 10K</h3>
+      <p style="margin-top:8px">Kavya runs 5 km in 32 minutes, which is 6:24 per km. The prediction formula multiplies the time by (10 ÷ 5)^1.06, which gives about 67 minutes for 10 km, or 6:40 per km. So she should begin the race near 6:45, not at her 5K pace. If she feels good after 7 km, she can speed up.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Kilometres, miles and treadmill speed</h3>
+      <p style="margin-top:8px">Most Indian treadmills show km/h, not pace.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Speed</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Pace per km</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Pace per mile</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">6 km/h</td><td style="padding:8px 12px 8px 0">10:00</td><td style="padding:8px 12px 8px 0">16:06</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">8 km/h</td><td style="padding:8px 12px 8px 0">7:30</td><td style="padding:8px 12px 8px 0">12:04</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">9 km/h</td><td style="padding:8px 12px 8px 0">6:40</td><td style="padding:8px 12px 8px 0">10:44</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">10 km/h</td><td style="padding:8px 12px 8px 0">6:00</td><td style="padding:8px 12px 8px 0">9:39</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">12 km/h</td><td style="padding:8px 12px 8px 0">5:00</td><td style="padding:8px 12px 8px 0">8:03</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">To change speed into pace, divide 60 by the speed. 60 ÷ 9 = 6.67 minutes, which is 6 minutes and 40 seconds, not 6:67.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">How to use pace in training</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b>Easy runs:</b> you can speak in full sentences. Most of your weekly distance should feel like this.</li>
+        <li><b>Steady runs:</b> you can say a few words at a time.</li>
+        <li><b>Fast repeats:</b> short parts at 5K pace or quicker, with rest between them.</li>
+        <li><b>Long run:</b> slower than race pace. The aim is time on your feet.</li>
+      </ul>
+      <p style="margin-top:8px">Beginners often run easy days too fast and then feel tired all week.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Heat, hills and air</h3>
+      <p style="margin-top:8px">Expect to be slower in hot and humid weather. Run by effort on such days and do not chase a number. Start early in the morning in summer, drink water and stop if you feel dizzy or stop sweating. On days with bad air quality, train indoors or rest.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">How far can you trust a prediction?</h3>
+      <p style="margin-top:8px">It works best when the two distances are close. A 5K time says little about a marathon if your longest run is 8 km. Use a recent result, not your best from years ago. If you have a heart condition, are pregnant or have not exercised for a long time, ask a doctor before you start.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>How accurate are the race predictions?</summary><div class="faq-a"><p>Riegel's formula is the most widely validated. For well-trained runners it's accurate to ±2-3%. For beginners running their first long race, expect to be 5-10% slower than prediction — the formula assumes you've trained for that distance.</p></div></details>
       <details class="faq-static"><summary>Why do marathon predictions look so slow?</summary><div class="faq-a"><p>Most amateur runners slow down disproportionately beyond half-marathon because aerobic base takes years to build. The 1.06 exponent is empirically the best fit, but marathon pacing strategy (negative splits, walk breaks) hugely impacts actual result.</p></div></details>
@@ -116,9 +157,9 @@
 </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'pace-calculator', faqs: [
@@ -133,14 +174,15 @@
     document.getElementById('fIcon').innerHTML = DC.icon('shield');
 
     function fmtHMS(totalSeconds) {
+      totalSeconds = Math.round(totalSeconds);
       const h = Math.floor(totalSeconds / 3600);
       const m = Math.floor((totalSeconds % 3600) / 60);
-      const s = Math.round(totalSeconds % 60);
+      const s = totalSeconds % 60;
       return h > 0 ? h + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0')
                    : m + ':' + String(s).padStart(2,'0');
     }
     function fmtPace(b) {
-      const m = Math.floor(b), s = Math.round((b - m) * 60);
+      const t = Math.round(b * 60), m = Math.floor(t / 60), s = t % 60;
       return m + ':' + String(s).padStart(2,'0') + '/km';
     }
     document.getElementById('dist').addEventListener('change', function(){
@@ -171,7 +213,7 @@
       document.getElementById('rMain').textContent = fmtPace(paceKm);
       document.getElementById('rLbl').textContent = 'sustained pace';
       document.getElementById('rPerKm').textContent = fmtPace(paceKm);
-      document.getElementById('rPerMi').textContent = Math.floor(paceMi) + ':' + String(Math.round((paceMi % 1) * 60)).padStart(2,'0') + '/mi';
+      document.getElementById('rPerMi').textContent = fmtPace(paceMi).replace('/km', '/mi');
       document.getElementById('rKmh').textContent = kmh.toFixed(2) + ' km/h';
       document.getElementById('rMph').textContent = mph.toFixed(2) + ' mph';
       document.getElementById('r5K').textContent = fmtHMS(pred(5));

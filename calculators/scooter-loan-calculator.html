@@ -37,6 +37,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Scooter Loan Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -106,13 +107,19 @@
       <details class="faq-static"><summary>Why is my dealership quoting a "flat" interest rate?</summary><div class="faq-a"><p>Flat-rate quoting is common in the two-wheeler segment because the number sounds small. It charges interest on the full principal for the entire tenure even as you repay. Convert before comparing: flat × 1.85 ≈ reducing equivalent (a 9% flat ≈ 16.5% reducing). Ask for the reducing-balance rate or the total repayment amount — both tell the true cost.</p></div></details>
       <details class="faq-static"><summary>What extra costs should I budget beyond the EMI?</summary><div class="faq-a"><p>Processing fee (₹1,000–₹2,500) plus GST, first-year comprehensive insurance (₹4,000–₹8,000 at dealers), accessories if financed, and NACH/bounce charges if an auto-debit fails. Annual running costs — fuel, service (₹1,500–₹2,500/visit), insurance renewals — continue after the loan too. The Fuel Cost Calculator helps you estimate the monthly running part.</p></div></details>
     </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
   <script src="/assets/js/dc-currency.js?v=20260913-7"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'scooter-loan-calculator'};
@@ -210,6 +217,7 @@
     });
 
     compute();
+    if (!window.Chart) window.addEventListener('load', compute); // chart library loads deferred
   </script>
 </body>
 </html>

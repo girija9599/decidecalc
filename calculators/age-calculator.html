@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Age Calculator — Exact Age in Years, Months & Days | DecideCalc","url":"https://www.decidecalc.com/calculators/age-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Calculate your exact age in years, months and days from date of birth. Free India-first age calculator with zodiac & day-of-week fun facts.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Age Calculator — Exact Age in Years, Months & Days | DecideCalc","url":"https://www.decidecalc.com/calculators/age-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Calculate your exact age in years, months and days from date of birth. Free India-first age calculator with zodiac & day-of-week fun facts.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/age-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/age-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/datetime">Date & Time</a><span class="sep">/</span><span>Age Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -100,9 +101,9 @@
     </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'age-calculator', faqs: [
@@ -116,7 +117,6 @@
     document.getElementById('recoIc').innerHTML = DC.icon('clock');
     document.getElementById('fIcon').innerHTML = DC.icon('shield');
 
-    const daysInMonth = [31,28,31,30,31,30,31,31,30,31,30,31];
     const isLeap = y => (y % 4 === 0 && y % 100 !== 0) || y % 400 === 0;
 
     function compute() {
@@ -127,23 +127,24 @@
       const dob = new Date(dobStr + 'T00:00:00');
       if (isNaN(dob.getTime()) || dob > asof) return reset('DOB must be in the past');
 
-      let y = asof.getFullYear() - dob.getFullYear();
-      let m = asof.getMonth() - dob.getMonth();
-      let d = asof.getDate() - dob.getDate();
-      if (d < 0) { m--; const prevM = (asof.getMonth() - 1 + 12) % 12; const prevY = asof.getMonth() === 0 ? asof.getFullYear() - 1 : asof.getFullYear(); d += daysInMonth[prevM] + (prevM === 1 && isLeap(prevY) ? 1 : 0); }
-      if (m < 0) { y--; m += 12; }
-
-      const totalDays = Math.floor((asof - dob) / 86400000);
+      asof.setHours(0, 0, 0, 0);
+      // Completed months: step forward from the birth date, using the month's last day when the day does not exist.
+      const addMonths = n => {
+        const first = new Date(dob.getFullYear(), dob.getMonth() + n, 1);
+        const last = new Date(first.getFullYear(), first.getMonth() + 1, 0).getDate();
+        return new Date(first.getFullYear(), first.getMonth(), Math.min(dob.getDate(), last));
+      };
+      let totalMonths = (asof.getFullYear() - dob.getFullYear()) * 12 + (asof.getMonth() - dob.getMonth());
+      if (addMonths(totalMonths) > asof) totalMonths--;
+      const y = Math.floor(totalMonths / 12), m = totalMonths % 12;
+      const d = Math.round((asof - addMonths(totalMonths)) / 86400000);
+      const totalDays = Math.round((asof - dob) / 86400000);
       const totalWeeks = Math.floor(totalDays / 7);
-      const totalMonths = (asof.getFullYear() - dob.getFullYear()) * 12 + (asof.getMonth() - dob.getMonth());
 
-      const nextBday = new Date(asof.getFullYear(), dob.getMonth(), dob.getDate());
-      if (nextBday <= asof) {
-        nextBday.setFullYear(asof.getFullYear() + 1);
-        // handle feb 29 next year
-        if (dob.getMonth() === 1 && dob.getDate() === 29 && !isLeap(nextBday.getFullYear())) nextBday.setDate(28);
-      }
-      const daysToBday = Math.ceil((nextBday - asof) / 86400000);
+      const bdayIn = yr => new Date(yr, dob.getMonth(), dob.getMonth() === 1 && dob.getDate() === 29 && !isLeap(yr) ? 28 : dob.getDate());
+      let nextBday = bdayIn(asof.getFullYear());
+      if (nextBday < asof) nextBday = bdayIn(asof.getFullYear() + 1);
+      const daysToBday = Math.round((nextBday - asof) / 86400000);
 
       const days = ['Sunday','Monday','Tuesday','Wednesday','Thursday','Friday','Saturday'];
       document.getElementById('rMain').textContent = y + 'y ' + m + 'm ' + d + 'd';

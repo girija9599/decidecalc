@@ -39,8 +39,8 @@
     "description": "APR vs APY explained: the conversion formula, which rate applies to borrowing vs savings, and how compounding changes the real cost.",
     "image": {"@type": "ImageObject", "url": "https://www.decidecalc.com/assets/img/blog/apr-vs-apy.webp", "width": 1536, "height": 1024},
     "datePublished": "2026-08-09",
-    "dateModified": "2026-08-09",
-    "author": { "@type": "Organization", "name": "DecideCalc" },
+    "dateModified": "2026-12-29",
+    "author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},
     "publisher": { "@type": "Organization", "name": "DecideCalc", "logo": { "@type": "ImageObject", "url": "https://www.decidecalc.com/assets/img/apple-touch-icon.png" } },
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.decidecalc.com/blog/apr-vs-apy" }
   }
@@ -56,18 +56,7 @@
     ]
   }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "What is the difference between APR and APY?", "acceptedAnswer": { "@type": "Answer", "text": "APR (Annual Percentage Rate) is the simple annual rate not including compounding. APY (Annual Percentage Yield) is the effective annual rate that includes compounding. For the same nominal rate, APY is always equal to or higher than APR because interest earned on interest adds up over the year." } },
-      { "@type": "Question", "name": "How do I convert APR to APY?", "acceptedAnswer": { "@type": "Answer", "text": "APY = (1 + APR/n)^n − 1, where n is the number of compounding periods per year. For a 4.5% APR compounded monthly: APY = (1 + 0.045/12)^12 − 1 = 4.59%. Compounded daily (n=365): APY = 4.60%." } },
-      { "@type": "Question", "name": "Which rate applies to credit cards?", "acceptedAnswer": { "@type": "Answer", "text": "Credit cards advertise APR. But because interest on unpaid balances compounds daily, the actual cost is closer to the APY. A 24.99% APR credit card compounded daily has an APY of about 28.4% — this is the true annual cost of carrying a balance." } },
-      { "@type": "Question", "name": "Which rate applies to savings accounts?", "acceptedAnswer": { "@type": "Answer", "text": "Savings accounts and CDs advertise APY — the rate you actually earn including daily or monthly compounding. A savings account with 5.00% APY pays exactly 5.00% per year on your money. This is the correct number to compare across accounts." } }
-    ]
-  }
-  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What's the difference between APR and APY?","acceptedAnswer":{"@type":"Answer","text":"APR doesn't include compounding; APY does. For the same stated rate, APY is always higher than APR because it accounts for interest earned on interest. Savings products advertise APY (what you earn); loan products advertise APR (the base cost before compounding effects)."}},{"@type":"Question","name":"How do I convert APR to APY?","acceptedAnswer":{"@type":"Answer","text":"APY = (1 + APR/n)^n − 1, where n = compounding periods per year. A 4.5% APR compounded monthly: APY = (1 + 0.045/12)^12 − 1 = 4.59%."}},{"@type":"Question","name":"Why does my credit card APR cost more than it looks?","acceptedAnswer":{"@type":"Answer","text":"Credit cards compound daily. A 24.99% APR compounded daily has a true APY of 28.4% — this is what carrying a balance actually costs per year, not 24.99%."}},{"@type":"Question","name":"Should I compare APY or APR when choosing a savings account?","acceptedAnswer":{"@type":"Answer","text":"Always compare APY. It's the true annual yield. Two accounts may have the same nominal rate but different APYs depending on how frequently they compound."}}]}</script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
   <script>
@@ -86,7 +75,7 @@
         <div class="article-meta-top"><span class="article-cat">Finance</span><span class="article-date">August 9, 2026</span></div>
         <h1>APR vs APY: What's the Difference?</h1>
         <p class="article-subtitle">One is what you're charged; the other is what you earn. Here's how to convert between them and why it matters.</p>
-      </header>
+      <div class="article-byline dc-author"><span>Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</span></div></header>
 
       <div class="article-hero-img"><img src="/assets/img/blog/apr-vs-apy.webp" alt="APR vs APY comparison with formula and real examples" width="1536" height="1024" loading="eager"></div>
 
@@ -117,11 +106,11 @@
           <tbody>
             <tr><td>1.00%</td><td>1.005%</td><td>1.005%</td></tr>
             <tr><td>3.00%</td><td>3.042%</td><td>3.045%</td></tr>
-            <tr><td>4.50%</td><td>4.594%</td><td>4.601%</td></tr>
+            <tr><td>4.50%</td><td>4.594%</td><td>4.602%</td></tr>
             <tr><td>5.00%</td><td>5.116%</td><td>5.127%</td></tr>
             <tr><td>7.00%</td><td>7.229%</td><td>7.250%</td></tr>
             <tr><td>12.00%</td><td>12.683%</td><td>12.747%</td></tr>
-            <tr><td>24.99%</td><td>28.391%</td><td>28.405%</td></tr>
+            <tr><td>24.99%</td><td>28.061%</td><td>28.379%</td></tr>
           </tbody>
         </table>
         <p>The higher the APR, the bigger the gap to APY — and the more important the distinction becomes.</p>
@@ -144,18 +133,18 @@
         <table class="data-table">
           <thead><tr><th></th><th>As "APR" (incorrect)</th><th>As "APY" (true cost)</th></tr></thead>
           <tbody>
-            <tr><td>Annual interest on $5,000</td><td>$1,249</td><td>$1,420</td></tr>
+            <tr><td>Annual interest on $5,000</td><td>$1,249</td><td>$1,419</td></tr>
           </tbody>
         </table>
-        <p>The true cost is $171/year more than the APR suggests — and this compounds if you don't pay it off.</p>
+        <p>The true cost is $170/year more than the APR suggests — and this compounds if you don't pay it off.</p>
 
         <h2>The savings account reward</h2>
-        <p>Two high-yield savings accounts, both advertising "5.00%":</p>
+        <p>Two high-yield savings accounts, both with a 5.00% nominal rate:</p>
         <ul>
-          <li><strong>Account A:</strong> 5.00% APY, compounded monthly</li>
-          <li><strong>Account B:</strong> 5.00% APY, compounded daily</li>
+          <li><strong>Account A:</strong> 5.00% rate, compounded monthly (5.116% APY)</li>
+          <li><strong>Account B:</strong> 5.00% rate, compounded daily (5.127% APY)</li>
         </ul>
-        <p>On a $10,000 balance: Account A earns $511.16/year; Account B earns $512.71/year. The difference is small ($1.55), but it compounds over multiple years — and comparing APY directly makes this comparison immediate without any calculation.</p>
+        <p>On a $10,000 balance: Account A earns $511.62/year; Account B earns $512.67/year. The difference is small ($1.05), but it compounds over multiple years — and comparing APY directly makes this comparison immediate without any calculation.</p>
 
         <h2>APY → APR conversion formula</h2>
         <div class="formula-box"><strong>APR = n × [(1 + APY)^(1/n) − 1]</strong></div>
@@ -185,12 +174,18 @@
 
         <div class="article-disclaimer"><p><strong>Disclaimer:</strong> This article is for educational purposes only. Actual APY and APR terms vary by institution and product. Rates change frequently. Verify terms directly with your lender or bank before making financial decisions.</p></div>
       </div>
+      <h2 style="margin:36px 0 10px">Official sources</h2>
+      <ul class="dc-sources" style="list-style:disc;padding-left:22px;margin:0 0 14px">
+        <li><a href="https://www.consumerfinance.gov/ask-cfpb/what-is-the-difference-between-a-loan-interest-rate-and-the-apr-en-733/" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">CFPB: interest rate and APR</a>: why the APR differs from the interest rate.</li>
+        <li><a href="https://www.consumerfinance.gov/rules-policy/regulations/1030/a/" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">CFPB: Regulation DD, Appendix A</a>: the official annual percentage yield formula.</li>
+      </ul>
+      <p style="font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </article>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script>
     DC.renderLayout();
     setTimeout(function () { DC.initReveal(); }, 0);

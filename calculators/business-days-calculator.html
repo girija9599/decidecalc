@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Business Days Calculator — Working Days Between Dates | DecideCalc","url":"https://www.decidecalc.com/calculators/business-days-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free business days calculator. Count working days between two dates excluding Saturdays and Sundays, or add/subtract business days from a start date.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Business Days Calculator — Working Days Between Dates | DecideCalc","url":"https://www.decidecalc.com/calculators/business-days-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free business days calculator. Count working days between two dates excluding Saturdays and Sundays, or add/subtract business days from a start date.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/business-days-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/business-days-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/datetime">Date & Time</a><span class="sep">/</span><span>Business Days Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -80,6 +81,45 @@
       <p class="mt-2">Both the start and end date are included in the calendar-day count. Every date that falls on a Saturday or Sunday is removed to get the business-day total. If the end date is before the start date, the result shows how many business days have already passed.</p>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Tip for SLAs:</b> "delivery in 5 business days" means Mon–Fri only. A Friday evening promise usually lands mid-next-week — count the business days here to pin the real date.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: count a delivery promise</h2>
+      <p style="margin-top:8px">A seller confirms your order on Thursday and promises delivery in 5 business days, counting from the next day.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Day</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Counted?</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Business day</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Friday</td><td style="padding:8px 12px 8px 0">Yes</td><td style="padding:8px 12px 8px 0">1</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Saturday and Sunday</td><td style="padding:8px 12px 8px 0">No</td><td style="padding:8px 12px 8px 0"></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Monday</td><td style="padding:8px 12px 8px 0">Yes</td><td style="padding:8px 12px 8px 0">2</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Tuesday</td><td style="padding:8px 12px 8px 0">Yes</td><td style="padding:8px 12px 8px 0">3</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Wednesday</td><td style="padding:8px 12px 8px 0">Yes</td><td style="padding:8px 12px 8px 0">4</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Thursday</td><td style="padding:8px 12px 8px 0">Yes</td><td style="padding:8px 12px 8px 0">5</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">The parcel is due by the next Thursday, which is 7 calendar days later. This tool counts the start date too, so enter Friday as the start if the first day should not be counted.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Calendar days for common business-day periods</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Business days</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Calendar days, counting from a Monday</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">3</td><td style="padding:8px 12px 8px 0">3 (Monday to Wednesday)</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">5</td><td style="padding:8px 12px 8px 0">5 (Monday to Friday)</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">7</td><td style="padding:8px 12px 8px 0">9</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">10</td><td style="padding:8px 12px 8px 0">12</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">15</td><td style="padding:8px 12px 8px 0">19</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">30</td><td style="padding:8px 12px 8px 0">40</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Every full set of 5 business days brings one weekend with it. To estimate quickly, multiply business days by 1.4. So 45 business days are about 63 calendar days, or nine weeks, before holidays.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Adjusting for Indian working weeks</h3>
+      <p style="margin-top:8px">Many Indian offices work on some or all Saturdays. Banks close on the second and fourth Saturday and on Sundays, so their working days differ from a five-day office. This calculator always removes both weekend days. If your company works on Saturdays, add those Saturdays back. If you are waiting for a bank process, add back the first, third and fifth Saturdays.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Holidays to subtract by hand</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>National holidays: 26 January, 15 August and 2 October.</li>
+        <li>State holidays, which change from one state to another.</li>
+        <li>Festival dates that move each year, such as Holi, Eid and Diwali.</li>
+        <li>Your company's own list, including optional holidays that you have taken.</li>
+      </ul>
+      <p style="margin-top:8px">Only subtract a holiday that falls on a weekday. One that falls on a Sunday is already out of the count.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Read the contract wording</h3>
+      <p style="margin-top:8px">"Within 10 days" usually means calendar days unless the paper says working days. Notice periods, refund timelines and payment terms often use calendar days. If a deadline could cost you money, ask the other side to confirm the exact date in writing instead of the number of days.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Does this include public holidays?</summary><div class="faq-a"><p>No. Public holidays differ by state and employer, so this tool only removes Saturdays and Sundays. Subtract your holiday list manually for exact company deadlines.</p></div></details>
       <details class="faq-static"><summary>Is the start date counted?</summary><div class="faq-a"><p>Yes, both start and end dates are included if they are weekdays. If both fall on the same Monday, the answer is 1 business day.</p></div></details>
@@ -88,9 +128,9 @@
     </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'business-days-calculator', faqs: [

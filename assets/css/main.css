@@ -706,12 +706,12 @@ input[type="radio"]:checked + .chip,
   background: var(--gradient-accent); -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
 }
 .result-hero .lbl { color: var(--muted); font-size:.85rem; font-weight:600; margin-top:6px; text-transform:uppercase; letter-spacing:.08em; }
-.result-grid { display:grid; grid-template-columns: 1fr 1fr; gap:14px; margin: 22px 0; }
+.result-grid { display:grid; grid-template-columns: minmax(0,1fr) minmax(0,1fr); gap:14px; margin: 22px 0; }
 .result-stat {
   background: var(--card-2); border:1px solid var(--border); border-radius: var(--radius);
   padding: 16px; text-align:center;
 }
-.result-stat .v { font-size:1.3rem; font-weight:800; color: var(--text); }
+.result-stat .v { overflow-wrap:anywhere; font-size:1.3rem; font-weight:800; color: var(--text); }
 .result-stat .k { font-size:.78rem; color: var(--muted); margin-top:4px; }
 
 /* Signal badge (GREEN/YELLOW/RED) */

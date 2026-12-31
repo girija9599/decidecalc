@@ -516,7 +516,22 @@
   DC.charts = {}; // registry for destroy/re-render on theme change
   DC.makeChart = function (id, config) {
     const canvas = (typeof id === 'string') ? document.getElementById(id) : id;
-    if (!canvas || !window.Chart) return null;
+    if (!canvas) return null;
+    if (!window.Chart) {
+      // Chart.js is loaded with defer, so the first compute() runs before it exists.
+      // Keep the latest config per chart and draw it once the page has finished loading.
+      if (document.readyState !== 'complete') {
+        if (!DC._chartQueue) {
+          DC._chartQueue = {};
+          window.addEventListener('load', function () {
+            const q = DC._chartQueue; DC._chartQueue = null;
+            Object.keys(q).forEach(function (k) { if (!DC.charts[k]) DC.makeChart(k, q[k]); });
+          });
+        }
+        if (typeof id === 'string') DC._chartQueue[id] = config;
+      }
+      return null;
+    }
     if (DC.charts[id]) { DC.charts[id].destroy(); }
     const c = DC.themeColors();
     const merged = DC._deepMerge({
