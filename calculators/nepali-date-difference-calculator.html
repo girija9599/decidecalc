@@ -28,18 +28,29 @@
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/nepali-date-difference-calculator">
   <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <style>
-    /* Ensure dropdowns always visible and interactive */
+    /* Keep BS date values readable at desktop and mobile widths. */
     .select {
       width: 100%;
-      height: 44px;
-      min-height: 44px;
+      height: auto;
+      min-height: 50px;
       padding: 13px 15px;
+      line-height: 1.4;
       border: 1.5px solid var(--border-strong);
       border-radius: var(--radius-sm);
       background: var(--card-2);
       color: var(--text);
       font-size: 0.95rem;
       cursor: pointer;
+    }
+    .bs-date-row { grid-template-columns: minmax(0,1.1fr) minmax(0,1.3fr) minmax(0,.8fr); gap:12px; }
+    .bs-date-part { min-width:0; }
+    .bs-date-part .hint { display:block; margin-top:6px; text-align:center; }
+    .field > label.date-end-label { display:flex; justify-content:space-between; align-items:center; gap:8px; }
+    .date-end-actions { display:flex; align-items:center; gap:6px; }
+    @media (max-width:560px) {
+      .bs-date-row { grid-template-columns:minmax(0,1fr); }
+      .bs-date-part .hint { text-align:left; }
+      .field > label.date-end-label { flex-wrap:wrap; }
     }
     .select:focus {
       border-color: var(--primary);
@@ -121,29 +132,19 @@
           </div>
 
           <div class="field"><label>Start date</label>
-            <div id="startBS" class="field-row" style="grid-template-columns:1.1fr 1.3fr 0.8fr">
-              <select class="select" id="sYear" aria-label="Start year"></select>
-              <select class="select" id="sMonth" aria-label="Start month"></select>
-              <select class="select" id="sDay" aria-label="Start day"></select>
-            </div>
-            <div class="hint" style="display:flex;gap:12px;margin-top:6px;font-size:.75rem;color:var(--muted)">
-              <span style="flex:1.1;text-align:center">BS Year (e.g., 2081)</span>
-              <span style="flex:1.3;text-align:center">Nepali Month</span>
-              <span style="flex:.8;text-align:center">Day (1–32)</span>
+            <div id="startBS" class="field-row bs-date-row">
+              <div class="bs-date-part"><select class="select" id="sYear" aria-label="Start year"></select><span class="hint">BS Year (e.g., 2081)</span></div>
+              <div class="bs-date-part"><select class="select" id="sMonth" aria-label="Start month"></select><span class="hint">Nepali Month</span></div>
+              <div class="bs-date-part"><select class="select" id="sDay" aria-label="Start day"></select><span class="hint">Day (1–32)</span></div>
             </div>
             <div id="startAD" class="field" style="display:none;margin-top:10px"><input class="input" id="sDateAD" type="date"></div>
           </div>
 
-          <div class="field"><label>End date <span style="float:right"><button type="button" class="btn btn-sm" id="todayBtn" style="background:#D1FAE5;color:#065F46;border-color:#A7F3D0;">Today</button> <button type="button" class="btn btn-sm" id="swapBtn" title="Swap start and end dates" style="background:#FFEDD5;color:#9A3412;border-color:#FED7AA;">Swap ↔</button></span></label>
-            <div id="endBS" class="field-row" style="grid-template-columns:1.1fr 1.3fr 0.8fr">
-              <select class="select" id="eYear" aria-label="End year"></select>
-              <select class="select" id="eMonth" aria-label="End month"></select>
-              <select class="select" id="eDay" aria-label="End day"></select>
-            </div>
-            <div class="hint" style="display:flex;gap:12px;margin-top:6px;font-size:.75rem;color:var(--muted)">
-              <span style="flex:1.1;text-align:center">BS Year (e.g., 2081)</span>
-              <span style="flex:1.3;text-align:center">Nepali Month</span>
-              <span style="flex:.8;text-align:center">Day (1–32)</span>
+          <div class="field"><label class="date-end-label">End date <span class="date-end-actions"><button type="button" class="btn btn-sm" id="todayBtn" aria-label="Today" style="background:#D1FAE5;color:#065F46;border-color:#A7F3D0;">Today</button><button type="button" class="btn btn-sm" id="swapBtn" title="Swap start and end dates" style="background:#FFEDD5;color:#9A3412;border-color:#FED7AA;">Swap ↔</button></span></label>
+            <div id="endBS" class="field-row bs-date-row">
+              <div class="bs-date-part"><select class="select" id="eYear" aria-label="End year"></select><span class="hint">BS Year (e.g., 2081)</span></div>
+              <div class="bs-date-part"><select class="select" id="eMonth" aria-label="End month"></select><span class="hint">Nepali Month</span></div>
+              <div class="bs-date-part"><select class="select" id="eDay" aria-label="End day"></select><span class="hint">Day (1–32)</span></div>
             </div>
             <div id="endAD" class="field" style="display:none;margin-top:10px"><input class="input" id="eDateAD" type="date"></div>
             <div class="hint" id="valMsg" style="margin-top:8px"></div>
