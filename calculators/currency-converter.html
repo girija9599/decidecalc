@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Currency Converter — INR, USD, EUR, GBP, AED & 20+ Currencies | DecideCalc","url":"https://www.decidecalc.com/calculators/currency-converter","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Currency converter with editable browser-saved rates and optional Frankfurter live-rate refresh. Works offline with your saved exchange rates.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Currency Converter — INR, USD, EUR, GBP, AED & 20+ Currencies | DecideCalc","url":"https://www.decidecalc.com/calculators/currency-converter","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Currency converter with editable browser-saved rates and optional Frankfurter live-rate refresh. Works offline with your saved exchange rates.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/currency-converter">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/currency-converter">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/converter">Unit Converters</a><span class="sep">/</span><span>Currency Converter</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -95,6 +96,40 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Rate time-stamp:</b> Refresh Live Rate fetches available Frankfurter mid-market rates and saves them in this browser. For currencies Frankfurter does not return, enter your own INR value; saved values remain available if refresh fails or you are offline.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: the real cost of a card payment</h2>
+      <p style="margin-top:8px">You buy something for USD 200 while the mid-market rate is, for example, ₹90. The converter shows ₹18,000. Your bank adds a 3.5% markup and charges 18% GST on that markup.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Item</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Amount</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">USD 200 at ₹90</td><td style="padding:8px 12px 8px 0">₹18,000</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Markup at 3.5%</td><td style="padding:8px 12px 8px 0">₹630</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">GST at 18% on the markup</td><td style="padding:8px 12px 8px 0">₹113.40</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">You pay</td><td style="padding:8px 12px 8px 0">₹18,743.40</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Your effective rate is ₹93.72 per dollar, not ₹90. The rate here is only an example, so enter today's rate above before you decide.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">How to compare two money transfer services</h3>
+      <p style="margin-top:8px">A service that says "zero fee" may give you a weaker rate. Compare the amount that reaches the other person.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left"></th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Service A</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Service B</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Fee</td><td style="padding:8px 12px 8px 0">₹0</td><td style="padding:8px 12px 8px 0">₹500</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Rate offered for USD 1</td><td style="padding:8px 12px 8px 0">₹92.00</td><td style="padding:8px 12px 8px 0">₹90.40</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Dollars received for ₹1,00,000</td><td style="padding:8px 12px 8px 0">1,086.96</td><td style="padding:8px 12px 8px 0">1,100.66</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Service B charges a fee and still delivers more dollars. To find the hidden cost of any service, take its rate, subtract the mid-market rate and divide by the mid-market rate. Here Service A has a hidden cost of 2.2%.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Cash, card or transfer?</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b>Cash</b> is useful for taxis and small shops. Buy it from a bank or an authorised dealer in the city before you reach the airport.</li>
+        <li><b>Forex card</b> fixes the rate on the day you load it. That helps if you want a clear travel budget.</li>
+        <li><b>Credit card</b> is easy, but look at the markup and never withdraw cash with it abroad.</li>
+        <li><b>Bank transfer</b> suits fees and family support. Ask about charges taken by banks in the middle.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Say no to "pay in rupees" abroad</h3>
+      <p style="margin-top:8px">Some shops and ATMs abroad offer to charge you in rupees. This is called dynamic currency conversion, and the rate is usually poor. Choose the local currency and let your own bank convert it.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Tax on money sent abroad</h3>
+      <p style="margin-top:8px">Under the Liberalised Remittance Scheme, tax may be collected at source (TCS) on money that you send abroad above a yearly limit. The limit and the rate depend on the purpose, and they change. TCS is not an extra cost if you file a return, because you can adjust it against your tax. Ask your bank for the current rule and keep the certificate.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Are these live exchange rates?</summary><div class="faq-a"><p>Tap Refresh Live Rate while online to request the latest available mid-market rates from the Frankfurter API. The response is saved only in your browser so the converter continues to work offline.</p></div></details>
       <details class="faq-static"><summary>What happens when I am offline?</summary><div class="faq-a"><p>The converter never needs an account or API key. It uses your previously saved live or manually edited INR rates. If no rate is saved yet, it clearly asks you to refresh or enter one instead of inventing a rate.</p></div></details>

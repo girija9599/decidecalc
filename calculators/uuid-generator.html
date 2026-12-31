@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"UUID Generator — v4 Random, Bulk Generate | DecideCalc","url":"https://www.decidecalc.com/calculators/uuid-generator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free UUID/GUID generator. Cryptographically-random v4 UUIDs via Web Crypto API. Generate one or 100, with or without dashes, raw or uppercase.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"UUID Generator — v4 Random, Bulk Generate | DecideCalc","url":"https://www.decidecalc.com/calculators/uuid-generator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free UUID/GUID generator. Cryptographically-random v4 UUIDs via Web Crypto API. Generate one or 100, with or without dashes, raw or uppercase.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/uuid-generator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/uuid-generator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/utility">Utility Tools</a><span class="sep">/</span><span>UUID Generator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -89,6 +90,33 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Used by:</b> PostgreSQL uuid type, MySQL UUID(), MongoDB ObjectID alternative, Session cookies, Distributed trace IDs, wire formats, file uploads.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Read a UUID</h2>
+      <p style="margin-top:8px">In <code>3f2b8c14-9d6e-4a71-b8f0-5c2e7d91a6b3</code>, the first digit of the third group is 4, which means version 4. The first digit of the fourth group is 8, 9, a or b, which marks the standard layout. The other digits are random. If a UUID from another system has a 1 or a 7 in the third group, it contains a time.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Can two UUIDs be the same?</h3>
+      <p style="margin-top:8px">Version 4 has 122 random bits. You would need to make about 2.7 quintillion of them before the chance of one repeat reached 50%. A program that makes one million every second would take more than 80,000 years. In real projects, repeats come from bugs, such as copying a record with its ID, and not from bad luck.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">UUID or simple number?</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left"></th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">1, 2, 3...</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">UUID v4</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">UUID v7</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Easy to read</td><td style="padding:8px 12px 8px 0">Yes</td><td style="padding:8px 12px 8px 0">No</td><td style="padding:8px 12px 8px 0">No</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Made without a database</td><td style="padding:8px 12px 8px 0">No</td><td style="padding:8px 12px 8px 0">Yes</td><td style="padding:8px 12px 8px 0">Yes</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Hides how many records you have</td><td style="padding:8px 12px 8px 0">No</td><td style="padding:8px 12px 8px 0">Yes</td><td style="padding:8px 12px 8px 0">Yes</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Sorted by time</td><td style="padding:8px 12px 8px 0">Yes</td><td style="padding:8px 12px 8px 0">No</td><td style="padding:8px 12px 8px 0">Yes</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Size</td><td style="padding:8px 12px 8px 0">4 or 8 bytes</td><td style="padding:8px 12px 8px 0">16 bytes</td><td style="padding:8px 12px 8px 0">16 bytes</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">An order page with /order/105 tells everyone that you have about a hundred orders, and it invites people to try 104. A UUID avoids both problems. But it is not a lock. The server must still check that the user is allowed to see that order.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Good places to use them</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>An ID for a record that is created on a phone while it is offline.</li>
+        <li>A request ID that follows one customer action through several services.</li>
+        <li>File names for uploads, so that two people can both upload "photo.jpg".</li>
+        <li>An idempotency key, so that a payment is not made twice when someone taps again.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Storage tips</h3>
+      <p style="margin-top:8px">Use the uuid type if your database has one. Saving it as text takes 36 bytes in place of 16 and makes indexes larger. Compare in lower case, because some systems print capital letters. Do not use a UUID as a password reset link by itself unless it also expires and works only once.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>UUID vs GUID — same thing?</summary><div class="faq-a"><p>Yes. GUID (Globally Unique IDentifier) is the Microsoft name; UUID (Universally Unique IDentifier) is the RFC 4122 standard. They have the same format and are interchangeable in practice.</p></div></details>
       <details class="faq-static"><summary>Can I use UUIDs as primary key in my database?</summary><div class="faq-a"><p>Yes — PostgreSQL has a native uuid type, MySQL has UUID(). But sequential v4 UUIDs hurt InnoDB index performance due to random inserts. For MySQL/MariaDB use UUID_TO_BIN(id, 1) (time-ordered) or the newer UUIDv7 which has timestamp prefix.</p></div></details>

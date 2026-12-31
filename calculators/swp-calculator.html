@@ -1,0 +1,166 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>SWP Calculator: Monthly Income, Tax & How Long It Lasts | DecideCalc</title>
+  <meta name="description" content="Free SWP calculator for India: see how long your mutual fund lasts, the highest safe monthly withdrawal, yearly inflation step-up and estimated tax.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/swp-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/swp-calculator">
+  <meta property="og:title" content="SWP Calculator: Monthly Income, Tax & How Long It Lasts | DecideCalc">
+  <meta property="og:description" content="Free SWP calculator for India: see how long your mutual fund lasts, the highest safe monthly withdrawal, yearly inflation step-up and estimated tax.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="SWP Calculator: Monthly Income, Tax & How Long It Lasts | DecideCalc">
+  <meta name="twitter:description" content="Free SWP calculator for India: see how long your mutual fund lasts, the highest safe monthly withdrawal, yearly inflation step-up and estimated tax.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
+  <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/swp-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/swp-calculator">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X2R2ZXN4Z');
+  </script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>SWP Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>SWP Calculator</h1><div class="sub">Monthly income from a mutual fund, with tax estimate</div></div></div>
+        <div class="calc-body">
+          <div class="field"><label for="corpus">Amount invested</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="corpus" type="number" inputmode="decimal" min="0" step="10000" value="5000000" aria-describedby="h-corpus"></div><div class="hint" id="h-corpus">One lump sum in one fund.</div></div>
+          <div class="field"><label for="monthly">Monthly withdrawal</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="monthly" type="number" inputmode="decimal" min="0" step="1000" value="30000" aria-describedby="h-monthly"></div><div class="hint" id="h-monthly">Taken at the end of each month.</div></div>
+          <div class="field"><label for="ret">Expected return per year (%)</label>
+            <div class="input-wrap"><input class="input" id="ret" type="number" inputmode="decimal" min="0" step="any" value="9" aria-describedby="h-ret"></div><div class="hint" id="h-ret">After fund expenses. Try a lower number too.</div></div>
+          <div class="field"><label for="years">Number of years</label>
+            <div class="input-wrap"><input class="input" id="years" type="number" inputmode="decimal" min="0" step="1" value="20"></div></div>
+          <div class="field"><label for="step">Raise the withdrawal each year by (%)</label>
+            <div class="input-wrap"><input class="input" id="step" type="number" inputmode="decimal" min="0" step="any" value="0" aria-describedby="h-step"></div><div class="hint" id="h-step">Use 5 or 6 to keep up with rising prices.</div></div>
+          <div class="field"><label for="fund">Fund type, for tax</label>
+            <select class="input" id="fund"><option value="equity" selected>Equity-oriented fund</option><option value="debt">Debt fund</option></select></div>
+          <div id="slabWrap" hidden>
+          <div class="field"><label for="slab">Your tax slab</label>
+            <select class="input" id="slab"><option value="30" selected>30%</option><option value="25">25%</option><option value="20">20%</option><option value="15">15%</option><option value="10">10%</option><option value="5">5%</option><option value="0">No tax</option></select></div>
+          </div>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="button">Calculate SWP</button>
+        </div>
+      </div>
+      <div class="result-panel reveal d2">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rMain">—</div><div class="lbl" id="rLbl">Money left at the end</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rLast">—</div><div class="k">Money lasts for</div></div>
+          <div class="result-stat"><div class="v" id="rTaken">—</div><div class="k">Total withdrawn</div></div>
+          <div class="result-stat"><div class="v" id="rMax">—</div><div class="k">Highest first-year withdrawal</div></div>
+          <div class="result-stat"><div class="v" id="rTax">—</div><div class="k">Estimated tax, all years</div></div>
+        </div>
+        <div class="result-actions"><button class="btn btn-accent btn-sm" id="shareBtn" type="button">Share on WhatsApp</button><button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy result</button></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">—</h4><p id="recoText"></p></div></div>
+        <div style="overflow:auto;max-height:420px;margin-top:16px"><table class="breakdown"><thead><tr><th>Year</th><th class="num" style="text-align:right">Withdrawn</th><th class="num" style="text-align:right">Tax</th><th class="num" style="text-align:right">Balance</th></tr></thead><tbody id="steps"></tbody></table></div>
+        <p id="stepNote" style="margin-top:10px;font-size:.85rem;color:var(--muted)"></p>
+      </div>
+    </div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>What is an SWP?</h2>
+      <p style="margin-top:8px">A systematic withdrawal plan is the reverse of a SIP. You invest a lump sum in a mutual fund and the fund house sells a few units every month and sends you a fixed amount. The rest stays invested. People use it for retirement income, a career break or a child’s college costs.</p>
+      <p style="margin-top:8px">An SWP is not guaranteed income. If the fund falls, more units must be sold to pay the same amount, and those units are not there to recover later.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Worked example: ₹50 lakh and ₹30,000 a month</h2>
+      <p style="margin-top:8px">Meera invests ₹50 lakh and withdraws ₹30,000 a month for 20 years. Small changes in the assumptions change the result a lot:</p>
+      <div style="overflow-x:auto;margin-top:10px"><table class="breakdown"><thead><tr><th>Plan</th><th class="num" style="text-align:right">Total withdrawn</th><th class="num" style="text-align:right">After 20 years</th></tr></thead><tbody><tr><td>9% return, fixed ₹30,000</td><td class="num">₹72,00,000</td><td class="num">₹88,56,503 left</td></tr><tr><td>6% return, fixed ₹30,000</td><td class="num">₹72,00,000</td><td class="num">₹24,32,518 left</td></tr><tr><td>9% return, withdrawal up 6% a year</td><td class="num">₹1,14,56,267</td><td class="num">Runs out after 18 years 3 months</td></tr><tr><td>7% return, withdrawal up 6% a year</td><td class="num">₹87,17,344</td><td class="num">Runs out after 15 years 4 months</td></tr></tbody></table></div>
+      <p style="margin-top:8px">The first row looks very safe, but ₹30,000 will buy far less in 20 years. At 6% inflation, Meera would need about ₹96,214 a month by then for the same shopping. The rows with a yearly rise are the more honest test.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>How SWP withdrawals are taxed</h2>
+      <p style="margin-top:8px">Only the profit part of each withdrawal is taxed. If your units have grown by 10%, about ₹9 of every ₹100 you withdraw is profit and the rest is your own money coming back.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table class="breakdown"><thead><tr><th>Fund</th><th>Units held 12 months or less</th><th>Units held longer</th></tr></thead><tbody><tr><td>Equity-oriented</td><td>20%</td><td>12.5% on gains above ₹1.25 lakh a year</td></tr><tr><td>Debt, bought on or after 1 April 2023</td><td>Your slab rate</td><td>Your slab rate</td></tr></tbody></table></div>
+      <p style="margin-top:8px">Add 4% cess. The oldest units are treated as sold first. With one lump sum, withdrawals in the first year are short-term and later ones are long-term. This is why early SWPs from equity funds cost a little more tax. In the first row of the example, the estimated tax over all 20 years is ₹2,06,506 if the rates stay the same.</p>
+      <p style="margin-top:8px">The estimate assumes you have no other equity gains and leaves out surcharge and any unused basic exemption. For a single sale, use the <a href="/calculators/capital-gains-tax-calculator">capital gains tax calculator</a>. Resident investors generally have no TDS on these withdrawals, so check whether you need to pay <a href="/calculators/advance-tax-calculator">advance tax</a>.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>How to plan a safer SWP</h2>
+      <ul style="margin-top:8px;padding-left:20px;line-height:1.75"><li><b>Test a bad case.</b> Lower the return by 2 to 3 points. If the plan fails, withdraw less.</li><li><b>Beware of early losses.</b> A market fall in the first few years does the most damage. This calculator uses a smooth return and cannot show that.</li><li><b>Keep a buffer.</b> Many people hold one to three years of expenses in a deposit or liquid fund, so they can pause the SWP in a crash.</li><li><b>Check the exit load.</b> Some funds charge about 1% if you sell within a year. It is in the scheme document.</li><li><b>Start later if you can.</b> Waiting 12 months before the first withdrawal avoids short-term tax on equity funds.</li></ul>
+      <h3 class="mt-3" style="font-size:1.2rem">SWP, dividend option or fixed deposit?</h3>
+      <p style="margin-top:8px">In the dividend (IDCW) option, the fund decides how much to pay and when, and the full payout is taxed at your slab rate. With an SWP you choose the amount and only the gain is taxed. A fixed deposit gives a known return with no market risk, but all the interest is taxed. Many retirees use a mix. The <a href="/calculators/retirement-withdrawal-calculator">retirement withdrawal calculator</a> compares yearly withdrawal rates, and the <a href="/calculators/sip-calculator">SIP calculator</a> shows how to build the lump sum.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Method and sources</h2>
+      <p style="margin-top:8px">Checked on 29 December 2026.</p>
+      <ul style="margin-top:8px;padding-left:20px;line-height:1.75"><li>Growth is applied monthly using the monthly rate that compounds to your yearly return. The withdrawal is taken at month end, and rises once every 12 months if you set a yearly increase.</li><li>Taxation of SWP and order of units: <a href="https://www.dspim.com/knowledge-hub/personal-finance-guide/capital-gains-filing-in-india-what-to-report-where-and-how/how-swp-is-taxed-in-mutual-funds" target="_blank" rel="noopener">DSP Mutual Fund guide</a></li><li>Short-term equity rate: <a href="https://www.incometaxindia.gov.in/w/section-196-76" target="_blank" rel="noopener">Income-tax Act 2025, section 196</a></li><li>Long-term rate and limit: <a href="https://www.incometaxindia.gov.in/w/tax-on-long-term-capital-gains%E2%80%8B" target="_blank" rel="noopener">Income Tax Department guide</a></li></ul>
+    </section>
+
+    <div class="note mt-4"><span id="fIcon"></span><div><b>Estimate only:</b> mutual fund returns are not fixed or guaranteed. This is a planning tool, not investment advice.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini" id="relatedTools"></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>How much SWP can I take from ₹50 lakh?</summary><div class="faq-a"><p>At a steady 9% return, about ₹43,863 a month would use up the full amount in 20 years. If the withdrawal rises 6% every year, the starting amount drops to about ₹28,082.</p></div></details>
+      <details class="faq-static"><summary>Is SWP income tax-free?</summary><div class="faq-a"><p>No, but only the gain inside each withdrawal is taxed. For equity funds, long-term gains up to ₹1.25 lakh a year are free of tax.</p></div></details>
+      <details class="faq-static"><summary>Can I stop or change an SWP?</summary><div class="faq-a"><p>Yes. You can normally stop it, change the amount or withdraw the full balance through the fund house or your platform. Exit load and tax still apply.</p></div></details>
+      <details class="faq-static"><summary>Is SWP better than a fixed deposit?</summary><div class="faq-a"><p>It can give higher returns and lower tax, but the value can fall and the money can run out. A deposit suits expenses you cannot afford to miss.</p></div></details>
+      <details class="faq-static"><summary>Should I start an SWP right after investing?</summary><div class="faq-a"><p>You can, but equity fund units sold within 12 months are taxed at 20% and may have an exit load. Waiting a year usually costs less.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20260911-1"></script>
+  <script src="/assets/js/layout.js?v=20260911-1"></script>
+  <script src="/assets/js/tools.js?v=20261229-1"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script src="/assets/js/plan-tools.js?v=20261229-1"></script>
+  <script>
+    DC.page = { slug: 'swp-calculator' };
+    DC.initCalcPage();
+    const $ = function (id) { return document.getElementById(id); };
+    $('ic').innerHTML = DC.icon('piggy');
+    $('recoIc').innerHTML = DC.icon('shield');
+    $('fIcon').innerHTML = DC.icon('shield');
+    const val = function (id) { return Math.max(0, DC.fnum($(id).value)); };
+    const set = function (id, text) { $(id).textContent = text; };
+    const row = function (cells) { return '<tr>' + cells.map(function (c, i) { return '<td' + (i ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; };
+
+    function span(m) {
+      const y = Math.floor(m / 12), k = m % 12;
+      return [y ? y + (y > 1 ? ' years' : ' year') : '', k ? k + (k > 1 ? ' months' : ' month') : ''].filter(Boolean).join(' ') || '0 months';
+    }
+    function compute() {
+      $('slabWrap').hidden = $('fund').value !== 'debt';
+      const o = { corpus: val('corpus'), monthly: val('monthly'), annualReturn: Math.min(50, val('ret')), years: Math.min(60, Math.round(val('years'))), stepUp: Math.min(50, val('step')), fund: $('fund').value, slabRate: Number($('slab').value) };
+      if (!o.corpus || !o.monthly || !o.years) {
+        ['rMain', 'rLast', 'rTaken', 'rMax', 'rTax'].forEach(function (id) { set(id, '—'); });
+        $('steps').innerHTML = ''; set('stepNote', ''); set('recoTitle', 'Enter the amount, withdrawal and years'); set('recoText', 'All three must be more than zero.');
+        return;
+      }
+      const r = DC.planTools.swp(o), max = DC.planTools.swpMax(o);
+      set('rMain', DC.inr(r.end));
+      set('rLast', r.survives ? 'All ' + span(r.months) : span(r.lasted));
+      set('rTaken', DC.inr(r.withdrawn));
+      set('rMax', DC.inr(max));
+      set('rTax', DC.inr(r.tax));
+      $('steps').innerHTML = r.rows.map(function (y) { return row([y.year, DC.inr(y.withdrawn), DC.inr(y.tax), DC.inr(y.end)]); }).join('');
+      set('recoTitle', r.survives ? (r.end >= o.corpus ? 'Your balance grows even after withdrawals' : 'The plan lasts, but the balance falls') : 'Your money runs out after ' + span(r.lasted));
+      set('recoText', r.survives ? 'You could start with up to ' + DC.inr(max) + ' a month and still finish the period with nothing left over. Stay well below that figure, because returns are never this steady.'
+        : 'To last ' + o.years + ' years at this return, start with no more than ' + DC.inr(max) + ' a month.');
+      set('stepNote', (o.years !== val('years') || o.annualReturn !== val('ret') || o.stepUp !== val('step') ? 'Limits used: 60 years, 50% return and 50% yearly rise. ' : '') + 'Tax is estimated at today’s rates and is not taken out of the balance. Keep that amount aside from what you withdraw.');
+    }
+    $('calcBtn').addEventListener('click', compute);
+    document.querySelectorAll('.calc-body input, .calc-body select').forEach(function (el) { el.addEventListener('input', compute); });
+    compute();
+    const summary = function () { return 'SWP Calculator\n' + $('rLbl').textContent + ': ' + $('rMain').textContent + '\n' + $('recoTitle').textContent; };
+    $('shareBtn').addEventListener('click', function () { DC.shareWhatsApp(summary()); });
+    $('copyBtn').addEventListener('click', function () { DC.copyResult(summary()); });
+  </script>
+</body>
+</html>

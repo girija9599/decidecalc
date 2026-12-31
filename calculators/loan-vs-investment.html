@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Loan vs Investment Calculator — Repay or Invest? | DecideCalc","url":"https://www.decidecalc.com/calculators/loan-vs-investment","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Should you repay your loan early or invest the money instead? Compare returns vs interest saved over 10 years with a clear projection chart.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Loan vs Investment Calculator — Repay or Invest? | DecideCalc","url":"https://www.decidecalc.com/calculators/loan-vs-investment","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Should you repay your loan early or invest the money instead? Compare returns vs interest saved over 10 years with a clear projection chart.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/loan-vs-investment">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/loan-vs-investment">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Loan vs Investment</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -76,7 +77,7 @@
         </div>
         <div class="result-grid">
           <div class="result-stat"><div class="v" id="rInvest">₹15.5 L</div><div class="k">If you Invest</div></div>
-          <div class="result-stat"><div class="v" id="rPrepay">₹8.1 L</div><div class="k">Interest Saved</div></div>
+          <div class="result-stat"><div class="v" id="rPrepay">₹8.1 L</div><div class="k">If you Prepay (freed EMIs reinvested at loan rate)</div></div>
           <div class="result-stat"><div class="v" id="rDiff">₹7.4 L</div><div class="k">Net Advantage</div></div>
           <div class="result-stat"><div class="v" id="rGap">3.0%</div><div class="k">Return − Loan Rate</div></div>
         </div>
@@ -98,6 +99,36 @@
       </ul>
       <div class="note mt-2"><span id="fIcon2"></span><div><b>Hybrid approach:</b> split the amount — prepay part to reduce EMI stress, invest part to keep wealth compounding. Many financial planners recommend this.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Two examples with real numbers</h2>
+      <p style="margin-top:8px"><b>Personal loan at 14%.</b> You get ₹2 lakh and have 4 years left on the loan. Paying it into the loan is worth ₹2,00,000 × 1.14⁴ = ₹3,37,792. Investing at 11% and paying 12.5% tax on the gain at the end leaves ₹2,90,662, which is 9.8% a year after tax. Prepaying wins by about ₹47,130, with no risk.</p>
+      <p style="margin-top:8px"><b>Home loan at 8.5%.</b> You have ₹5 lakh and 15 years left. Prepaying is worth ₹16,99,871. Investing at 12% with the same tax leaves ₹24,57,185, which is 11.2% a year after tax. Investing is ahead by about ₹7,57,314 on paper, but only if the market really delivers 12% for 15 years.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">The return you need to beat your loan</h3>
+      <p style="margin-top:8px">This is the yearly return before tax that an investment must earn to match prepayment over 10 years, with 12.5% tax on the gain when you sell.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Loan rate</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Return needed</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">8%</td><td style="padding:8px 12px 8px 0">8.8%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">9%</td><td style="padding:8px 12px 8px 0">9.9%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">10.5%</td><td style="padding:8px 12px 8px 0">11.5%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">12%</td><td style="padding:8px 12px 8px 0">13.0%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">14%</td><td style="padding:8px 12px 8px 0">15.1%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">18%</td><td style="padding:8px 12px 8px 0">19.3%</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">At a loan rate of 12% or more, you need 13% or more every year. Few investments can promise that, so high-cost loans should usually go first.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Things the maths leaves out</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b>Emergency money.</b> Cash put into a loan is hard to get back. Keep three to six months of expenses before you prepay.</li>
+        <li><b>Prepayment charges.</b> Floating-rate home loans to individuals normally have none. Fixed-rate and personal loans may have a fee, so ask first.</li>
+        <li><b>Tax benefit.</b> In the old regime, home loan interest can reduce your tax, which lowers the real cost of the loan.</li>
+        <li><b>Your habits.</b> A plan to invest works only if you stay invested when the market falls.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Reduce the EMI or the tenure?</h3>
+      <p style="margin-top:8px">After a part payment, banks usually offer both choices. Keeping the EMI the same and cutting the tenure saves more interest. A lower EMI gives you more room each month. If your job is stable, cut the tenure. If your income goes up and down, take the lower EMI and prepay again when you can.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">A middle path</h3>
+      <p style="margin-top:8px">You do not have to choose only one. Putting half in the loan and half in an index fund gives you a sure saving and some growth. Review the split once a year, because loan rates and your income change.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Should I always prepay high-interest loans first?</summary><div class="faq-a"><p>Yes — credit card debt (36-42%) and personal loans (12-24%) almost always warrant prepayment before investing. Returns rarely beat those rates reliably.</p></div></details>
       <details class="faq-static"><summary>What about home loan tax benefits?</summary><div class="faq-a"><p>Home loan principal (₹1.5L under 80C) and interest (₹2L under Section 24) give deductions. This effectively lowers your loan rate — factor it in before prepaying.</p></div></details>
@@ -105,6 +136,13 @@
       <details class="faq-static"><summary>What is the safest approach?</summary><div class="faq-a"><p>Build an emergency fund first, then prepay any loan above 11%, then invest surplus in a mix of equity and debt matching your goals.</p></div></details>
       <details class="faq-static"><summary>Why does tax matter here?</summary><div class="faq-a"><p>Investment gains are taxed (LTCG 12.5% on equity over ₹1.25L, slab rate on debt). This reduces your effective return, sometimes flipping the decision toward prepayment.</p></div></details>
 </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+        <li><a href="https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">SEBI: FAQs for mutual fund investors (PDF)</a>: SIPs, expense ratio, performance and risk labels.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -132,15 +170,17 @@
       const tenure = DC.fnum(document.getElementById('tenure').value);
       const invReturn = DC.fnum(document.getElementById('invReturn').value) / 100;
       const tax = DC.fnum(document.getElementById('tax').value) / 100;
-      const afterTax = invReturn * (1 - tax);
+      // Tax is paid on the gain when you sell, not every year.
+      const grow = function (y) { const g = amt * Math.pow(1 + invReturn, y); return g - Math.max(0, g - amt) * tax; };
+      const afterTax = tenure > 0 ? Math.pow(grow(tenure) / amt, 1 / tenure) - 1 : 0; // yearly return after tax
 
       // Correct comparison: what does the lump-sum grow to?
       // OPTION A (Prepay): you avoid future interest AND free up the principal for redeployment.
       //   The principal amount was going toward the loan, but now stays in your pocket.
       //   Effective benefit = amt compounded at loanRate over tenure (avoided future EIs).
-      // OPTION B (Invest): grows at afterTax rate.
+      // OPTION B (Invest): grows at the full return, then tax on the gain at the end.
       const interestSaved = amt * (Math.pow(1 + loanRate, tenure) - 1);
-      const investVal = amt * Math.pow(1 + afterTax, tenure);
+      const investVal = grow(tenure);
       const prepayTotal = amt + interestSaved; // total saving vs. holding the loan
       const diff = investVal - prepayTotal;
 
@@ -164,7 +204,7 @@
       const labels = [], invSer = [], preSer = [];
       for (let y = 0; y <= tenure; y++) {
         labels.push('Yr ' + y);
-        invSer.push(Math.round(amt * Math.pow(1 + afterTax, y)));
+        invSer.push(Math.round(grow(y)));
         preSer.push(Math.round(amt * Math.pow(1 + loanRate, y)));
       }
       DC.makeChart('cmpChart', {

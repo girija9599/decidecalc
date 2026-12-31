@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Base64 Encode / Decode — Free, Offline, Unicode-Safe | DecideCalc","url":"https://www.decidecalc.com/calculators/base64-tool","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free Base64 encoder and decoder. Handles Unicode/emoji correctly. Also supports URL-safe Base64 and percent-encoding. 100% in-browser, nothing sent anywhere.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Base64 Encode / Decode — Free, Offline, Unicode-Safe | DecideCalc","url":"https://www.decidecalc.com/calculators/base64-tool","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free Base64 encoder and decoder. Handles Unicode/emoji correctly. Also supports URL-safe Base64 and percent-encoding. 100% in-browser, nothing sent anywhere.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/base64-tool">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/base64-tool">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/dev">Developer Tools</a><span class="sep">/</span><span>Base64 & URL Tool</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -96,6 +97,33 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Decoding sanity check:</b> if the decoded output looks like garbage characters, the input wasn't actually Base64 — most errors come from mixing in whitespace or an invalid character.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>How Base64 works, with a small example</h2>
+      <p style="margin-top:8px">Take the word "Hi!". It has 3 characters, which is 24 bits. Base64 cuts these into four groups of 6 bits and gives each group one letter from a list of 64. The result is <code>SGkh</code>. The word "Hi" has only 2 characters, so one place is filled with an equals sign, and you get <code>SGk=</code>. This is why some Base64 text ends in one or two equals signs.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">How much larger will my file get?</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Original size</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Base64 size, about</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">3 KB</td><td style="padding:8px 12px 8px 0">4 KB</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">30 KB</td><td style="padding:8px 12px 8px 0">40 KB</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">300 KB</td><td style="padding:8px 12px 8px 0">400 KB</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">3 MB</td><td style="padding:8px 12px 8px 0">4 MB</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">For a small icon, putting the image inside CSS saves one request. For a photo, a normal image file is better, because it is smaller and the browser can cache it.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">URL encoding example</h3>
+      <p style="margin-top:8px">A search for "home loan &amp; EMI" inside a link must become <code>home%20loan%20%26%20EMI</code>. Without this, the browser reads the &amp; as the start of a new parameter and the word EMI is lost. Encode only the value, not the full address. If you encode the whole link, the slashes and the colon change too and it stops working.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Errors you may meet</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b>Invalid character:</b> the text has a space, a line break or a quote mark in the middle. Remove it.</li>
+        <li><b>Strange letters:</b> the content is an image or a PDF, not text, or it uses another character set.</li>
+        <li><b>Wrong length:</b> some letters were cut off while copying. The length without spaces should be a multiple of 4 when padding is used.</li>
+        <li><b>Has - or _ in it:</b> this is Base64URL. Change - to + and _ to / before decoding.</li>
+        <li><b>%2520 in a link:</b> the text was encoded twice. Decode it two times.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Is it safe for private data?</h3>
+      <p style="margin-top:8px">The conversion runs in your browser. But Base64 hides nothing. Anyone can turn it back in a second. If you find a password or an API key stored in Base64 in a file, treat it as plain text and move it to a safe place.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Is Base64 safe for passwords?</summary><div class="faq-a"><p>Absolutely not. Base64 is reversible by anyone without any key. It's an encoding — like writing in a different alphabet — not encryption. For password hashing use bcrypt/argon2.</p></div></details>
       <details class="faq-static"><summary>Why is the output about 33% longer?</summary><div class="faq-a"><p>Base64 packs every 3 bytes into 4 printable characters. That 1.33× markup is the price paid to move binary data through text-only channels like JSON or email.</p></div></details>

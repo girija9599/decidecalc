@@ -37,6 +37,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Loan Payment Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -99,6 +100,12 @@
       <details class="faq-static"><summary>Does prepaying a loan really save interest?</summary><div class="faq-a"><p>Yes — most when done early. Prepaying ₹1 lakh in year 1 of the ₹5 lakh/11%/4-year example saves roughly ₹33,000 in interest over the remaining tenure; the same prepayment in year 3 saves only about ₹8,000. Check your agreement for prepayment penalties (RBI bars them on floating-rate individual loans) and always opt to reduce tenure rather than EMI when prepaying.</p></div></details>
       <details class="faq-static"><summary>Is a longer tenure with small EMIs ever smart?</summary><div class="faq-a"><p>Only as cash-flow insurance, not as a plan. Taking the 5-year EMI (₹10,871 on this example) while voluntarily prepaying the 4-year amount whenever possible gives you flexibility: in tight months you pay the legal minimum, in good months you cut interest. But simply choosing the longest tenure and paying exactly it is the most expensive way to borrow.</p></div></details>
       <details class="faq-static"><summary>What costs does this calculator not include?</summary><div class="faq-a"><p>Processing fees (0.4–2.5% typical), GST on fees and on interest for consumer loans, insurance premiums bundled into the loan, documentation charges, and any late/bounce penalties. Add financed fees to the loan amount manually if you want the all-in EMI — and compare lenders on total repayment, not just the rate.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
@@ -205,6 +212,7 @@
     });
 
     compute();
+    if (!window.Chart) window.addEventListener('load', compute); // chart library loads deferred
   </script>
 </body>
 </html>

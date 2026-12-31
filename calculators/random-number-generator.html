@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Random Number Generator — Dice, Range, Lottery, Coin Flip | DecideCalc","url":"https://www.decidecalc.com/calculators/random-number-generator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free random number generator: pick between any range, roll dice, flip a coin, or generate lottery picks. Cryptographically secure randomness, runs offline.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Random Number Generator — Dice, Range, Lottery, Coin Flip | DecideCalc","url":"https://www.decidecalc.com/calculators/random-number-generator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free random number generator: pick between any range, roll dice, flip a coin, or generate lottery picks. Cryptographically secure randomness, runs offline.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/random-number-generator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/random-number-generator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/utility">Utility Tools</a><span class="sep">/</span><span>Random Number Generator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -116,6 +117,43 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>A note on lottery:</b> every combination is equally likely — no tool predicts winning numbers. If any site claims to, close the tab.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: a fair giveaway</h2>
+      <p style="margin-top:8px">You have 250 comments on a post and need three winners.</p>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Close the entries at the announced time and remove double entries.</li>
+        <li>Give each entry a number from 1 to 250 in a list.</li>
+        <li>Set the range to 1 and 250, choose 3 picks and turn on unique numbers.</li>
+        <li>Record the screen while you press Generate, so that people can see it.</li>
+        <li>Match the numbers to the list and publish the names.</li>
+      </ul>
+      <p style="margin-top:8px">Decide the rules before the draw, for example what happens if a winner does not reply in two days. Pick two extra numbers in the same draw as a backup.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">What are the chances?</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Event</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Chance</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Heads on one coin</td><td style="padding:8px 12px 8px 0">1 in 2</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Three heads in a row</td><td style="padding:8px 12px 8px 0">1 in 8</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">A six on one dice</td><td style="padding:8px 12px 8px 0">1 in 6</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Two sixes on two dice</td><td style="padding:8px 12px 8px 0">1 in 36</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">A total of 7 on two dice</td><td style="padding:8px 12px 8px 0">1 in 6</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">6 numbers from 49, all correct</td><td style="padding:8px 12px 8px 0">1 in 13,983,816</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">A total of 7 is more common than a total of 12, because six pairs of numbers make 7 and only one pair makes 12.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Random results can look strange</h3>
+      <p style="margin-top:8px">Flip a coin 20 times and you will often get four or more of the same side in a row. That is normal. The coin does not remember the last flip. After five heads, the chance of heads is still 1 in 2. Many people lose money because they believe that a number is "due".</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Repeats: allowed or not?</h3>
+      <p style="margin-top:8px">Turn on unique numbers when each result can be used only once, such as roll numbers, seats or winners. Turn it off when each draw stands alone, such as practice sums or dice games. With repeats allowed, picking 23 numbers from 1 to 365 gives at least one repeat about half the time. This is the well-known birthday problem.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Other uses</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Choose which student answers next, so that everyone gets a chance.</li>
+        <li>Pick a sample of bills to check in an audit.</li>
+        <li>Decide the order of speakers or teams.</li>
+        <li>Make practice questions for mental maths.</li>
+      </ul>
+      <p style="margin-top:8px">Do not use this page for gambling. No generator can predict a lottery result. For passwords, use the <a href="/calculators/password-generator">password generator</a>, which mixes letters and symbols as well.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>How is crypto.getRandomValues better than Math.random?</summary><div class="faq-a"><p>Math.random uses a deterministic seed — with enough observations the stream is predictable. crypto.getRandomValues pulls from the OS entropy pool — the same source that secures your HTTPS connections. It's designed to be unpredictable.</p></div></details>
       <details class="faq-static"><summary>Is there an audit trail?</summary><div class="faq-a"><p>The session counter shows how many rolls you've made. Refresh clears it — nothing is logged or transmitted. Independent verification is your trust model.</p></div></details>
@@ -168,9 +206,14 @@
         const unique = document.getElementById('unique').checked;
         if (!isFinite(min) || !isFinite(max) || max < min) { DC.toast('Min must be ≤ Max', 'error'); return; }
         if (unique && (max - min + 1) < cnt) { DC.toast('Not enough unique values in range', 'error'); return; }
-        const picks = new Set();
-        while (picks.size < cnt) picks.add(genRange(min, max));
-        const arr = Array.from(picks);
+        let arr = [];
+        if (unique) {
+          const picks = new Set();
+          while (picks.size < cnt) picks.add(genRange(min, max));
+          arr = Array.from(picks);
+        } else {
+          for (let i = 0; i < cnt; i++) arr.push(genRange(min, max));
+        }
         out = arr.join(' · ');
         label = 'Range ' + min + '–' + max + ' (' + cnt + ' pick' + (cnt>1?'s':'') + ')';
         const sum = arr.reduce((a,b)=>a+b,0);

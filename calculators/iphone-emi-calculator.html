@@ -37,6 +37,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>iPhone EMI Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -85,7 +86,7 @@
       <h3 class="mt-3" style="font-size:1.2rem">Worked example: ₹79,990 iPhone at 16% for 12 months</h3>
       <p style="margin-top:8px">With P = ₹79,990, r = 0.013333 and n = 12, the EMI comes to ₹7,258 per month. Over the year you pay ₹87,091 in total — ₹7,101 of it is interest. The same phone on a 9-month <em>no-cost</em> EMI (effective 0%) costs just ₹8,888 per month with zero interest, which is why no-cost offers during Flipkart Big Billion Days or Amazon Great Indian Festival sales are the cheapest way to finance an iPhone in India. Set the interest slider to 0% above to simulate a no-cost plan.</p>
       <h3 class="mt-3" style="font-size:1.2rem">What iPhone financing actually costs in India</h3>
-      <p style="margin-top:8px">Most iPhone purchases in India are financed one of three ways. <strong>Credit-card EMI</strong> (HDFC, ICICI, Axis, SBI Card) converts the purchase into 3–24 EMIs, typically at 12–18% — with no-cost subventions on select models during sales. <strong>Cardless NBFC finance</strong> (Bajaj Finserv, IDFC First, HDB Financial) is available at Apple Premium Stores and large retailers via Aadhaar KYC, usually 0% "no-cost" plans of 6–10 months where the interest is discounted because the retailer pays a commission. <strong>Apple's own instalment plans** are offered through partner banks and financiers at checkout. Remember two hidden charges: GST at 18% is charged <em>on the interest component</em> of every EMI (and on processing fees), and breaking a no-cost EMI early can forfeit the discount. A phone bought on EMI should be paid off within its ownership cycle — if you upgrade every 2 years, keep the tenure well under 24 months.</p>
+      <p style="margin-top:8px">Most iPhone purchases in India are financed one of three ways. <strong>Credit-card EMI</strong> (HDFC, ICICI, Axis, SBI Card) converts the purchase into 3–24 EMIs, typically at 12–18% — with no-cost subventions on select models during sales. <strong>Cardless NBFC finance</strong> (Bajaj Finserv, IDFC First, HDB Financial) is available at Apple Premium Stores and large retailers via Aadhaar KYC, usually 0% "no-cost" plans of 6–10 months where the interest is discounted because the retailer pays a commission. <strong>Apple's own instalment plans</strong> are offered through partner banks and financiers at checkout. Remember two hidden charges: GST at 18% is charged <em>on the interest component</em> of every EMI (and on processing fees), and breaking a no-cost EMI early can forfeit the discount. A phone bought on EMI should be paid off within its ownership cycle — if you upgrade every 2 years, keep the tenure well under 24 months.</p>
       <h3 class="mt-3" style="font-size:1.2rem">Tips before you finance an iPhone</h3>
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
         <li><b>Buy during festive sales:</b> no-cost EMI + bank cashback (₹3,000–₹8,000 typical) stack best during Big Billion Days / Great Indian Festival.</li>
@@ -105,6 +106,13 @@
       <details class="faq-static"><summary>What happens if I miss an iPhone EMI payment?</summary><div class="faq-a"><p>The lender charges a late fee (often ₹300–₹500 per bounce plus 1.5–2% monthly penalty on the overdue amount), reports the delay to CIBIL after 30 days, and on a card EMI can block further conversions. A bounced NACH auto-debit also attracts bank charges. If a payment will bounce, call the lender before the due date.</p></div></details>
       <details class="faq-static"><summary>Can I close my iPhone EMI early?</summary><div class="faq-a"><p>Yes — banks and NBFCs allow foreclosure, usually after 3–6 EMIs, charging 2–5% of the outstanding as a foreclosure fee plus GST. On a no-cost EMI, foreclosing early can retroactively remove the interest discount, so confirm the final payoff figure with the lender in writing before paying.</p></div></details>
       <details class="faq-static"><summary>Does a phone EMI affect my CIBIL score?</summary><div class="faq-a"><p>Yes. Consumer-durable loans and card EMIs are reported like any loan: on-time payments build history, while misses reduce your score. A ₹80,000 phone EMI also adds to your monthly obligations (FOIR), which lenders count when you later apply for a bigger loan like a home loan.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Credit Card Directions, 2025</a>: rules on minimum amount due, interest, late charges and card EMIs.</li>
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
@@ -210,6 +218,7 @@
     });
 
     compute();
+    if (!window.Chart) window.addEventListener('load', compute); // chart library loads deferred
   </script>
 </body>
 </html>

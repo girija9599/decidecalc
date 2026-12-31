@@ -5,11 +5,11 @@
   <meta name="google-adsense-account" content="ca-pub-3027138458482943">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>Rent vs Buy House Calculator — Should You Rent or Buy? | DecideCalc</title>
-  <meta name="description" content="India-first rent vs buy calculator. Compare the 10-year true cost of renting versus buying a home — including EMIs, property appreciation, rent hikes & opportunity cost.">
+  <meta name="description" content="India-first rent vs buy calculator. Compare the true cost of renting versus buying a home — including EMIs, property appreciation, rent hikes & opportunity cost.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DecideCalc">
   <meta property="og:title" content="Rent vs Buy House Calculator — Should You Rent or Buy? | DecideCalc">
-  <meta property="og:description" content="India-first rent vs buy calculator. Compare the 10-year true cost of renting versus buying a home — including EMIs, property appreciation, rent hikes & opportunity cost.">
+  <meta property="og:description" content="India-first rent vs buy calculator. Compare the true cost of renting versus buying a home — including EMIs, property appreciation, rent hikes & opportunity cost.">
   <meta property="og:url" content="https://www.decidecalc.com/calculators/rent-vs-buy">
   <meta property="og:image" content="https://www.decidecalc.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Rent vs Buy House Calculator — Should You Rent or Buy? | DecideCalc">
-  <meta name="twitter:description" content="India-first rent vs buy calculator. Compare the 10-year true cost of renting versus buying a home — including EMIs, property appreciation, rent hikes & opportunity cost.">
+  <meta name="twitter:description" content="India-first rent vs buy calculator. Compare the true cost of renting versus buying a home — including EMIs, property appreciation, rent hikes & opportunity cost.">
   <meta name="twitter:image" content="https://www.decidecalc.com/assets/img/og.png">
 
   <link rel="canonical" href="https://www.decidecalc.com/calculators/rent-vs-buy">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Rent vs Buy House Calculator — Should You Rent or Buy? | DecideCalc","url":"https://www.decidecalc.com/calculators/rent-vs-buy","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"India-first rent vs buy calculator. Compare the 10-year true cost of renting versus buying a home — including EMIs, property appreciation, rent hikes & opportunity cost.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Rent vs Buy House Calculator — Should You Rent or Buy? | DecideCalc","url":"https://www.decidecalc.com/calculators/rent-vs-buy","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"India-first rent vs buy calculator. Compare the true cost of renting versus buying a home — including EMIs, property appreciation, rent hikes & opportunity cost.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/rent-vs-buy">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/rent-vs-buy">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,10 +46,11 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Rent vs Buy</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
-        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Rent vs Buy House</h1><div class="sub">10-year cost comparison</div></div></div>
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Rent vs Buy House</h1><div class="sub">Net worth comparison over your years</div></div></div>
         <div class="calc-body">
           <div class="field">
             <label>Property Price</label>
@@ -74,13 +75,17 @@
             <div class="field"><label>Annual Rent Hike (%)</label><input class="input" id="rentHike" type="number" value="8" step="0.5"></div>
             <div class="field"><label>Alt. Investment Return (%)</label><input class="input" id="altReturn" type="number" value="11" step="0.5"></div>
           </div>
+          <div class="field-row">
+            <div class="field"><label for="maint">Maintenance + property tax (% of price a year)</label><input class="input" id="maint" type="number" value="1" min="0" max="5" step="0.1"></div>
+            <div class="field"><label for="years">Compare after (years)</label><input class="input" id="years" type="number" value="10" min="1" max="30" step="1"></div>
+          </div>
           <button class="btn btn-primary btn-block" id="calcBtn">Compare</button>
         </div>
       </div>
 
       <div class="result-panel reveal d2">
         <div class="result-hero">
-          <div class="lbl" style="margin-bottom:10px">Recommendation after 10 years</div>
+          <div class="lbl" style="margin-bottom:10px">Recommendation after <span id="hYears">10</span> years</div>
           <span class="signal green" id="signal">RENT IS BETTER</span>
         </div>
         <div class="result-grid">
@@ -99,12 +104,12 @@
       <p class="mt-2">This isn't just "EMI vs rent". The real comparison is <b>net worth after the period</b>:</p>
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
         <li><b>Buy path:</b> pay down payment + EMIs + maintenance. Your asset is the appreciated property minus the remaining loan.</li>
-        <li><b>Rent path:</b> pay rent (rising yearly) + invest the savings (down payment + monthly EMI-rent gap) at your alternative return.</li>
+        <li><b>Rent path:</b> pay rent (rising yearly) + invest the savings (down payment, stamp duty and the monthly gap between EMI + upkeep and rent) at your alternative return.</li>
         <li>If property appreciation beats your alt investment rate, buying usually wins. If not, renting + investing often wins.</li>
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Rule of thumb:</b> if annual rent &lt; 3% of property price (rental yield), renting is typically cheaper. Above ~4%, buying looks better.</div></div>
       <h3 class="mt-3" style="font-size:1.2rem">Worked example: ₹80 lakh flat vs ₹25,000 rent</h3>
-      <p style="margin-top:8px">Buying: ₹80,00,000 property with a ₹16,00,000 down payment leaves a ₹64,00,000 loan at 8.5% for 20 years — an EMI of ₹55,541, plus ~1% maintenance and 6% stamp duty upfront (₹4,80,000). Renting: ₹25,000/month rising 8% a year, with the down payment and the EMI-rent gap invested at 11%. After 10 years at 6% property appreciation, this calculator's net-worth comparison typically lands close to a draw — which is the honest answer: in India's metro math, neither side wins universally. Move appreciation to 8% or your stay to 15+ years and buying pulls ahead; keep rent-to-price under 3% and relocation options open, and renting + investing wins. That sensitivity is exactly why the sliders above matter more than any rule of thumb.</p>
+      <p style="margin-top:8px">Buying: a ₹80,00,000 flat with ₹16,00,000 down leaves a ₹64,00,000 loan at 8.5% for 20 years, an EMI of ₹55,541. Add 6% stamp duty and registration upfront (₹4,80,000) and 1% a year for maintenance and property tax. Renting: ₹25,000 a month rising 8% a year, with the down payment, the stamp duty money and the monthly difference invested at 11%. After 10 years at 6% property appreciation, the buyer has about ₹98.5 lakh and the renter about ₹1.27 crore, so renting is ahead by about ₹29 lakh. At 8% appreciation the two are almost equal (₹1.28 crore against ₹1.29 crore), and at 9% buying is ahead by about ₹15 lakh. If the same flat rents for ₹40,000 instead of ₹25,000, buying is ahead by about ₹15 lakh even at 6% appreciation. The result depends most on property growth, rent and whether the renter really invests the difference.</p>
       <h3 class="mt-3" style="font-size:1.2rem">The costs this comparison must include</h3>
       <p style="margin-top:8px">Renters in India usually ignore three buying-side costs and buyers ignore one renting-side opportunity. On the buy side: stamp duty and registration (5–7% in most states), GST on under-construction flats (5%), interiors (₹1,500–₹3,000/sq ft), maintenance, and property tax — together 10–15% on top of the base price. On the rent side: the EMI-rent gap is investable money, and in cities like Bengaluru or Gurugram, rent for an equivalent flat is often 40–60% below the EMI for owning it. HRA exemptions narrow that gap for salaried renters, while Section 24(b) (₹2 lakh interest deduction) and 80C principal benefits narrow it for buyers — both regimes' numbers, not just one side's.</p>
       <h3 class="mt-3" style="font-size:1.2rem">A decision matrix beyond the spreadsheet</h3>
@@ -120,12 +125,19 @@
       <p style="margin-top:8px"><strong>Related guides:</strong> <a href="/blog/rent-or-buy-house-2026-india">Rent or buy a house in 2026?</a> · <a href="/calculators/home-loan-eligibility">Home Loan Eligibility Calculator</a> · <a href="/calculators/rent-affordability-calculator">Rent Affordability Calculator</a> · <a href="/calculators/emi-calculator">EMI Calculator</a></p>
     </section>
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
-      <details class="faq-static"><summary>When does buying make more sense than renting?</summary><div class="faq-a"><p>When property appreciation is high (8%+), you plan to stay 7–10+ years, and the EMI is comfortably affordable. Emotional stability of ownership also matters — no landlord can ask you to leave. Run your own numbers above: the horizon slider is usually the deciding variable, not the appreciation rate.</p></div></details>
+      <details class="faq-static"><summary>When does buying make more sense than renting?</summary><div class="faq-a"><p>When property appreciation is high (8%+), you plan to stay 7–10+ years, and the EMI is comfortably affordable. Emotional stability of ownership also matters — no landlord can ask you to leave. Run your own numbers above: property appreciation and the rent for a similar home usually decide the result.</p></div></details>
       <details class="faq-static"><summary>When is renting better than buying in India?</summary><div class="faq-a"><p>When you may relocate within 5 years, when rent-to-price ratios are low (under 3% — common in Mumbai and Gurugram), or when you can genuinely invest the EMI-rent difference at 10%+ rather than spending it. Renting wins on flexibility and liquidity; buying wins on forced savings and stability.</p></div></details>
       <details class="faq-static"><summary>Is property guaranteed to appreciate in India?</summary><div class="faq-a"><p>No. Indian real estate has had long flat stretches — 2014–2019 saw many metros stagnate in real terms. Location matters enormously: tier-1 city cores and job-growth corridors appreciate faster than distant suburbs with unsold inventory. The calculator lets you test conservative scenarios; plan on 5–6%, not the 12–15% of boom years.</p></div></details>
       <details class="faq-static"><summary>What costs does the rent vs buy comparison usually miss?</summary><div class="faq-a"><p>On the buy side: stamp duty and registration (5–7%), interiors, maintenance, property tax, society corpus charges and broker fees — together often 10–15% of price. On the rent side: the opportunity return on your down payment if you didn't buy, plus HRA tax benefits that renters forget to count. Our calculator factors the big ones; interiors are best added to your own down-payment number.</p></div></details>
       <details class="faq-static"><summary>Should I buy my first home to live in, even if the math says rent?</summary><div class="faq-a"><p>If it's your primary residence and you'll genuinely stay 10+ years, the stability, customization and forced-savings value often justify buying even when pure math is close. The math should still be checked first — the worst outcome is an EMI that caps your career choices and investment capacity, not the purchase itself.</p></div></details>
       <details class="faq-static"><summary>How does the 3% rental-yield rule work?</summary><div class="faq-a"><p>Compare annual rent with property price: if a ₹80,00,000 flat rents for under ₹20,000/month (3% yield), renting the equivalent home is usually cheaper than owning it once maintenance and opportunity cost are counted. Above 4% yield (common in smaller cities), buying typically wins. India's metro yields of 2–3.5% are why rent-vs-buy is closer here than global rules suggest.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+        <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12939" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Housing Finance Companies Directions, 2025</a>: the 75% to 90% loan-to-value limits on home loans from housing finance companies.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
@@ -149,45 +161,47 @@
 
     function compute() {
       const price = DC.fnum(document.getElementById('price').value);
-      const down = DC.fnum(document.getElementById('down').value);
+      const down = Math.min(price, Math.max(0, DC.fnum(document.getElementById('down').value)));
       const loanRate = DC.fnum(document.getElementById('loanRate').value) / 100;
       const tenure = DC.fnum(document.getElementById('tenure').value);
       const apprec = DC.fnum(document.getElementById('apprec').value) / 100;
       const rent0 = DC.fnum(document.getElementById('rent').value);
       const rentHike = DC.fnum(document.getElementById('rentHike').value) / 100;
       const altRet = DC.fnum(document.getElementById('altReturn').value) / 100;
-      const years = 10;
+      const maintPct = Math.max(0, DC.fnum(document.getElementById('maint').value)) / 100;
+      const years = Math.min(30, Math.max(1, Math.round(DC.fnum(document.getElementById('years').value) || 10)));
+      document.getElementById('hYears').textContent = years;
 
       const loanP = Math.max(0, price - down);
       const r = loanRate / 12; const n = tenure * 12;
       const emi = loanP && r > 0 ? loanP * r * Math.pow(1 + r, n) / (Math.pow(1 + r, n) - 1) : (loanP > 0 && n > 0 ? loanP / n : 0);
       const mAlt = altRet / 12;
 
-      // ---- BUY path ----
-      // Loan amortizes on EMI; each EMI pays interest + reduces principal (builds equity).
-      // The buyer also pays stamp duty + registration upfront (~6% typical) which is sunk cost.
-      let loanBal = loanP;
+      // Both people spend the same money every month. Whoever has the cheaper month
+      // (EMI + upkeep vs rent) invests the difference at the alternative return.
+      const stampDuty = price * 0.06; // ~6% typical (stamp duty + registration), varies by state
+      const labels = [], buySer = [], rentSer = [];
+      let loanBal = loanP, buyInv = 0, rentInv = down + stampDuty, rent = rent0;
       for (let y = 1; y <= years; y++) {
+        const upkeep = price * Math.pow(1 + apprec, y - 1) * maintPct / 12;
         for (let m = 0; m < 12; m++) {
-          const intr = loanBal * r; const prin = Math.min(loanBal, emi - intr);
-          loanBal -= prin;
-        }
-      }
-      const stampDuty = price * 0.06; // ~6% typical (registration + stamp), adjusting per state
-      const propertyVal = price * Math.pow(1 + apprec, years);
-      const buyNet = propertyVal - Math.max(0, loanBal) - stampDuty * Math.pow(1 + altRet, years); // stamp duty included as lost opportunity
-
-      // ---- RENT path ----
-      // Renter invests down payment AND the EMI−rent monthly gap (when positive).
-      let rentInv = down;
-      let rent = rent0;
-      for (let y = 1; y <= years; y++) {
-        for (let m = 0; m < 12; m++) {
-          rentInv = rentInv * (1 + mAlt) + Math.max(0, emi - rent);
+          let paid = 0;
+          if (loanBal > 0.01) { // EMI stops once the loan is over
+            const intr = loanBal * r;
+            paid = Math.min(emi, loanBal + intr);
+            loanBal = Math.max(0, loanBal + intr - paid);
+          }
+          const gap = paid + upkeep - rent;
+          rentInv = rentInv * (1 + mAlt) + Math.max(0, gap);
+          buyInv = buyInv * (1 + mAlt) + Math.max(0, -gap);
         }
         rent = rent * (1 + rentHike);
+        labels.push('Yr ' + y);
+        buySer.push(Math.round(price * Math.pow(1 + apprec, y) - loanBal + buyInv));
+        rentSer.push(Math.round(rentInv));
       }
-      const rentNet = rentInv;
+      const buyNet = buySer[years - 1];
+      const rentNet = rentSer[years - 1];
 
       document.getElementById('rBuyNet').textContent = DC.compact(buyNet);
       document.getElementById('rRentNet').textContent = DC.compact(rentNet);
@@ -205,18 +219,7 @@
         txt.textContent = 'Given ' + DC.pct(apprec * 100) + ' property appreciation vs ' + DC.pct(altRet * 100) + ' investment returns, owning builds ~' + DC.compact(Math.abs(diff)) + ' more. Plus you own a home. Strong case to buy if you\'ll stay put.';
       }
 
-      // chart - cumulative net worth each year
-      const labels = [], buySer = [], rentSer = [];
-      let lb = loanP, ri = down, rr = rent0;
-      for (let y = 1; y <= years; y++) {
-        for (let m = 0; m < 12; m++) { const intr = lb * r; const prin = Math.min(lb, emi - intr); lb -= prin; }
-        const pv = price * Math.pow(1 + apprec, y);
-        buySer.push(Math.round(pv - Math.max(0, lb)));
-        for (let m = 0; m < 12; m++) { ri = ri * (1 + mAlt) + Math.max(0, emi - rr); }
-        rr = rr * (1 + rentHike);
-        rentSer.push(Math.round(ri));
-        labels.push('Yr ' + y);
-      }
+      // chart - net worth at the end of each year, same numbers as above
       DC.makeChart('cmpChart', {
         type: 'bar',
         data: { labels: labels, datasets: [
@@ -227,7 +230,7 @@
       });
     }
     document.getElementById('calcBtn').addEventListener('click', compute);
-    ['price','down','loanRate','tenure','apprec','rent','rentHike','altReturn'].forEach(function (id) { const el = document.getElementById(id); el.addEventListener('input', compute); });
+    ['price','down','loanRate','tenure','apprec','rent','rentHike','altReturn','maint','years'].forEach(function (id) { const el = document.getElementById(id); el.addEventListener('input', compute); });
     compute();
 
     document.getElementById('shareBtn').addEventListener('click', function () { DC.shareWhatsApp('Rent vs Buy: ' + document.getElementById('signal').textContent + ' — ' + document.getElementById('recoTitle').textContent + '. Decide yours on DecideCalc!'); });

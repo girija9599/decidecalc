@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"FD Calculator — Fixed Deposit Maturity & Interest | DecideCalc","url":"https://www.decidecalc.com/calculators/fd-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free FD calculator: compute Fixed Deposit maturity value and interest earned with monthly/quarterly/half-yearly/yearly compounding. Useful for SBI, HDFC, ICICI & post-office FDs.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"FD Calculator — Fixed Deposit Maturity & Interest | DecideCalc","url":"https://www.decidecalc.com/calculators/fd-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free FD calculator: compute Fixed Deposit maturity value and interest earned with monthly/quarterly/half-yearly/yearly compounding. Useful for SBI, HDFC, ICICI & post-office FDs.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/fd-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/fd-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>FD Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -99,18 +100,42 @@
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
         <li>₹1L at 7% quarterly for 5 yrs → ₹1,41,478 (₹41,478 interest)</li>
         <li>Same principal at monthly compounding → ₹1,41,762 (₹284 more)</li>
-        <li><b>TDS:</b> banks deduct 10% TDS on interest above ₹40,000/yr (₹50,000 for seniors) — file ITR to claim refund if you're in a lower slab.</li>
+        <li><b>TDS:</b> banks deduct 10% TDS on interest above ₹50,000/yr (₹1,00,000 for seniors) — file ITR to claim refund if you're in a lower slab.</li>
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Ladder strategy:</b> split ₹5L across 5 annual FDs of ₹1L each. Every year one matures — you get liquidity AND catch any rate rises.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>What ₹1,00,000 becomes at different rates</h2>
+      <p style="margin-top:8px">Quarterly compounding, before tax.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Rate</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">1 year</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">3 years</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">5 years</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">6%</td><td style="padding:8px 12px 8px 0">₹1,06,136</td><td style="padding:8px 12px 8px 0">₹1,19,562</td><td style="padding:8px 12px 8px 0">₹1,34,686</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">6.5%</td><td style="padding:8px 12px 8px 0">₹1,06,660</td><td style="padding:8px 12px 8px 0">₹1,21,341</td><td style="padding:8px 12px 8px 0">₹1,38,042</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">7%</td><td style="padding:8px 12px 8px 0">₹1,07,186</td><td style="padding:8px 12px 8px 0">₹1,23,144</td><td style="padding:8px 12px 8px 0">₹1,41,478</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">7.5%</td><td style="padding:8px 12px 8px 0">₹1,07,714</td><td style="padding:8px 12px 8px 0">₹1,24,972</td><td style="padding:8px 12px 8px 0">₹1,44,995</td></tr>
+      </tbody></table></div>
+      <h3 class="mt-3" style="font-size:1.2rem">Return after tax</h3>
+      <p style="margin-top:8px">An FD at 7% with quarterly compounding gives an effective 7.19% a year. After tax it is about 6.81% in the 5% slab, 5.69% in the 20% slab and 4.94% in the 30% slab, with cess included. If prices rise 5% a year, a person in the 30% slab keeps almost no real growth. An FD is good for safety and fixed dates, but not for long-term wealth.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Monthly income or money at the end?</h3>
+      <p style="margin-top:8px">Choose a cumulative FD if you do not need the interest now. Choose monthly or quarterly payout if you need regular income, for example after retirement. The payout option gives less in total, because the interest is not added back to the deposit.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
-      <details class="faq-static"><summary>Is FD interest taxable?</summary><div class="faq-a"><p>Yes — fully. Interest is added to your income and taxed at your slab. Banks also deduct 10% TDS once yearly interest crosses ₹40,000 (₹50,000 if you're a senior citizen).</p></div></details>
+      <details class="faq-static"><summary>Is FD interest taxable?</summary><div class="faq-a"><p>Yes — fully. Interest is added to your income and taxed at your slab. Banks also deduct 10% TDS once yearly interest crosses ₹50,000 (₹1,00,000 if you're a senior citizen).</p></div></details>
       <details class="faq-static"><summary>What happens if I break my FD early?</summary><div class="faq-a"><p>The bank pays the rate applicable for the shorter tenure held — and deducts ~0.5-1% penalty. A 5-yr FD broken at 2 yrs earns only the 2-yr rate, minus penalty.</p></div></details>
       <details class="faq-static"><summary>Are small-finance banks (SFBs) safe?</summary><div class="faq-a"><p>Yes, up to ₹5 lakh per depositor per bank (DICGC insurance covers principal + interest). Above that limit, prefer nationalised banks (SBI, PNB) or established private banks.</p></div></details>
       <details class="faq-static"><summary>Quarterly vs monthly compounding — does it really matter?</summary><div class="faq-a"><p>Small but real. ₹1L at 7% for 10 yrs quarterly → ₹2,01,598; monthly → ₹2,01,929. The long-haul gap grows to ~₹1,700 by 20 yrs.</p></div></details>
-      <details class="faq-static"><summary>How much will ₹2 lakh become in a 5-year FD at 7%?</summary><div class="faq-a"><p>With quarterly compounding (the norm at most banks), ₹2,00,000 at 7% for 5 years grows to about ₹2,82,956 â€” roughly ₹82,956 of interest. A non-cumulative FD paying interest out monthly would pay you about ₹1,166/month instead, without compounding.</p></div></details>
+      <details class="faq-static"><summary>How much will ₹2 lakh become in a 5-year FD at 7%?</summary><div class="faq-a"><p>With quarterly compounding (the norm at most banks), ₹2,00,000 at 7% for 5 years grows to about ₹2,82,956 — roughly ₹82,956 of interest. A non-cumulative FD paying interest out monthly would pay you about ₹1,166/month instead, without compounding.</p></div></details>
       <details class="faq-static"><summary>Which banks offer the highest FD rates?</summary><div class="faq-a"><p>Small finance banks and NBFCs typically pay 0.5-1.5% more than large public banks. Deposits up to ₹5 lakh per bank are DICGC-insured, so splitting large amounts across banks keeps every rupee insured while you chase the better rates. Senior citizens usually earn 0.25-0.75% extra.</p></div></details>
 </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.dicgc.org.in/FAQs" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">DICGC: deposit insurance FAQs</a>: the ₹5 lakh insurance limit on savings, fixed and recurring deposits.</li>
+        <li><a href="https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=132" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">National Savings Institute, Ministry of Finance</a>: current and past interest rates for PPF, NSC, KVP, Sukanya Samriddhi, SCSS, recurring and time deposits.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -120,7 +145,7 @@
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'fd-calculator', faqs: [
-      { q: 'Is FD interest taxable?', a: 'Yes — fully. Interest is added to your income and taxed at your slab. Banks also deduct 10% TDS once yearly interest crosses ₹40,000 (₹50,000 if you\'re a senior citizen).' },
+      { q: 'Is FD interest taxable?', a: 'Yes — fully. Interest is added to your income and taxed at your slab. Banks also deduct 10% TDS once yearly interest crosses ₹50,000 (₹1,00,000 if you\'re a senior citizen).' },
       { q: 'What happens if I break my FD early?', a: 'The bank pays the rate applicable for the shorter tenure held — and deducts ~0.5-1% penalty. A 5-yr FD broken at 2 yrs earns only the 2-yr rate, minus penalty.' },
       { q: 'Are small-finance banks (SFBs) safe?', a: 'Yes, up to ₹5 lakh per depositor per bank (DICGC insurance covers principal + interest). Above that limit, prefer nationalised banks (SBI, PNB) or established private banks.' },
       { q: 'Quarterly vs monthly compounding — does it really matter?', a: 'Small but real. ₹1L at 7% for 10 yrs quarterly → ₹2,01,598; monthly → ₹2,01,929. The long-haul gap grows to ~₹1,700 by 20 yrs.' }

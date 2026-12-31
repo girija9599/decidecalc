@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Capital Gains Tax Calculator India 2026-27: LTCG & STCG | DecideCalc</title>
+  <meta name="description" content="Work out LTCG and STCG tax for 2026-27 on shares, equity and debt funds, property, gold and unlisted shares, with the 20% indexation option for property.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/capital-gains-tax-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/capital-gains-tax-calculator">
+  <meta property="og:title" content="Capital Gains Tax Calculator India 2026-27: LTCG & STCG | DecideCalc">
+  <meta property="og:description" content="Work out LTCG and STCG tax for 2026-27 on shares, equity and debt funds, property, gold and unlisted shares, with the 20% indexation option for property.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Capital Gains Tax Calculator India 2026-27: LTCG & STCG | DecideCalc">
+  <meta name="twitter:description" content="Work out LTCG and STCG tax for 2026-27 on shares, equity and debt funds, property, gold and unlisted shares, with the 20% indexation option for property.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
+  <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/capital-gains-tax-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/capital-gains-tax-calculator">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X2R2ZXN4Z');
+  </script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Capital Gains Tax Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Capital Gains Tax Calculator</h1><div class="sub">Shares, mutual funds, property, gold · India, tax year 2026-27</div></div></div>
+        <div class="calc-body">
+          <div class="field"><label for="asset">What did you sell?</label>
+            <select class="input" id="asset"><option value="equity" selected>Listed shares or equity mutual fund</option><option value="debt">Debt mutual fund</option><option value="property">House, flat or land</option><option value="gold">Physical gold or jewellery</option><option value="unlisted">Unlisted shares</option></select></div>
+          <div class="field"><label for="buyDate">Purchase date</label><input class="input" id="buyDate" type="date" value="2023-05-10"></div>
+          <div class="field"><label for="sellDate">Sale date</label><input class="input" id="sellDate" type="date" value="2026-08-20"></div>
+          <div class="field"><label for="buy">Total purchase price</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="buy" type="number" inputmode="decimal" min="0" step="1000" value="400000" aria-describedby="h-buy"></div><div class="hint" id="h-buy"><span id="buyHint">Include stamp duty, brokerage or making charges you paid.</span></div></div>
+          <div class="field"><label for="sell">Total sale price</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="sell" type="number" inputmode="decimal" min="0" step="1000" value="800000"></div></div>
+          <div class="field"><label for="expenses">Selling expenses</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="expenses" type="number" inputmode="decimal" min="0" step="100" value="0" aria-describedby="h-expenses"></div><div class="hint" id="h-expenses">Brokerage or commission. STT cannot be deducted.</div></div>
+          <div id="fmvWrap" hidden>
+          <div class="field"><label for="fmv">Value on 31 January 2018</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="fmv" type="number" inputmode="decimal" min="0" step="1000" value="0" aria-describedby="h-fmv"></div><div class="hint" id="h-fmv">Total value of the same units or shares on that date.</div></div>
+          </div>
+          <div id="impWrap" hidden>
+          <div class="field"><label for="imp">Cost of improvements</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="imp" type="number" inputmode="decimal" min="0" step="1000" value="0" aria-describedby="h-imp"></div><div class="hint" id="h-imp">Major work such as an extra floor. Repairs do not count.</div></div>
+          <div class="field"><label for="impYear">Financial year of the improvement (starting year)</label>
+            <div class="input-wrap"><input class="input" id="impYear" type="number" inputmode="decimal" min="0" step="1" value="2020" aria-describedby="h-impYear"></div><div class="hint" id="h-impYear">Enter 2020 for 2020-21.</div></div>
+          </div>
+          <h3 style="margin:22px 0 10px;font-size:1.1rem">Your other income</h3>
+          <div class="field"><label for="other">Other taxable income this year</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="other" type="number" inputmode="decimal" min="0" step="1000" value="1200000" aria-describedby="h-other"></div><div class="hint" id="h-other">Salary, rent, interest and so on, after deductions.</div></div>
+          <div class="field"><label for="usedEq">Other long-term equity gains this year</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="usedEq" type="number" inputmode="decimal" min="0" step="1000" value="0" aria-describedby="h-usedEq"></div><div class="hint" id="h-usedEq">They share the same ₹1.25 lakh limit.</div></div>
+          <div class="field"><label for="regime">Tax regime</label>
+            <select class="input" id="regime"><option value="new" selected>New regime (default)</option><option value="old">Old regime</option></select></div>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="button">Calculate capital gains tax</button>
+        </div>
+      </div>
+      <div class="result-panel reveal d2">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rMain">—</div><div class="lbl" id="rLbl">Extra tax because of this sale</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rGain">—</div><div class="k">Capital gain</div></div>
+          <div class="result-stat"><div class="v" id="rTerm">—</div><div class="k">Type of gain</div></div>
+          <div class="result-stat"><div class="v" id="rRate">—</div><div class="k">Rate applied</div></div>
+          <div class="result-stat"><div class="v" id="rNet">—</div><div class="k">Sale money after tax</div></div>
+        </div>
+        <div class="result-actions"><button class="btn btn-accent btn-sm" id="shareBtn" type="button">Share on WhatsApp</button><button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy result</button></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">—</h4><p id="recoText"></p></div></div>
+        <div style="overflow-x:auto;margin-top:16px"><table class="breakdown"><tbody id="steps"></tbody></table></div>
+        <p id="stepNote" style="margin-top:10px;font-size:.85rem;color:var(--muted)"></p>
+      </div>
+    </div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Capital gains tax rates for 2026-27</h2>
+      <p style="margin-top:8px">Two things decide your rate: what you sold and how long you held it. The table is for sales between 1 April 2026 and 31 March 2027. Add 4% cess to every rate.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table class="breakdown"><thead><tr><th>What you sold</th><th>Long-term if held</th><th>Short-term rate</th><th>Long-term rate</th></tr></thead><tbody><tr><td>Listed shares, equity funds (STT paid)</td><td>More than 12 months</td><td>20%</td><td>12.5% above ₹1.25 lakh a year</td></tr><tr><td>House, flat, land</td><td>More than 24 months</td><td>Slab rate</td><td>12.5%, or 20% with indexation if bought before 23 July 2024</td></tr><tr><td>Physical gold, jewellery</td><td>More than 24 months</td><td>Slab rate</td><td>12.5%</td></tr><tr><td>Unlisted shares</td><td>More than 24 months</td><td>Slab rate</td><td>12.5%</td></tr><tr><td>Debt funds bought on or after 1 April 2023</td><td>Never</td><td>Slab rate</td><td>Not available</td></tr><tr><td>Debt funds bought earlier</td><td>More than 24 months</td><td>Slab rate</td><td>12.5%</td></tr></tbody></table></div>
+      <p style="margin-top:8px">“Slab rate” means the gain is added to your salary and other income and taxed with it.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Worked example: selling an equity fund</h2>
+      <p style="margin-top:8px">Neha invested ₹4,00,000 in an equity fund in May 2023 and sold it for ₹8,00,000 in August 2026. Their other taxable income is ₹12 lakh.</p>
+      <ol style="margin-top:8px;padding-left:20px;line-height:1.75"><li>Held for more than 12 months, so the gain is long-term.</li><li>Gain: 8,00,000 − 4,00,000 = ₹4,00,000.</li><li>Less the yearly tax-free amount: 4,00,000 − 1,25,000 = ₹2,75,000.</li><li>Tax: 12.5% of 2,75,000 = ₹34,375. With 4% cess: <b>₹35,750</b>.</li></ol>
+      <p style="margin-top:8px">There is a second effect that many people miss. On ₹12 lakh of income alone, Neha pays no tax because of the rebate. The gain takes total income above ₹12 lakh, so that rebate is lost and tax on the salary part returns. The full extra tax becomes <b>₹98,150</b>. Selling part of the units in one financial year and part in the next can reduce this, so test both amounts before you sell.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Property: 12.5% flat or 20% with indexation?</h2>
+      <p style="margin-top:8px">If you bought land or a building before 23 July 2024, you can pay whichever is lower. Indexation raises your purchase price in line with the Cost Inflation Index, which is 384 for 2026-27. Here are two flats, both bought for ₹30 lakh and sold for ₹70 lakh by someone with no other income:</p>
+      <div style="overflow-x:auto;margin-top:10px"><table class="breakdown"><thead><tr><th>Bought in</th><th class="num" style="text-align:right">Indexed cost</th><th class="num" style="text-align:right">Tax at 12.5%</th><th class="num" style="text-align:right">Tax at 20%</th><th class="num" style="text-align:right">You pay</th></tr></thead><tbody><tr><td>August 2010</td><td class="num">₹68,98,204</td><td class="num">₹4,68,000</td><td class="num">₹0</td><td class="num">₹0</td></tr><tr><td>August 2019</td><td class="num">₹39,86,159</td><td class="num">₹4,68,000</td><td class="num">₹5,43,680</td><td class="num">₹4,68,000</td></tr></tbody></table></div>
+      <p style="margin-top:8px">Indexation helps when you held for many years and the price rose slowly. When the price grew much faster than inflation, the flat rate usually wins.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Legal ways to pay less</h2>
+      <ul style="margin-top:8px;padding-left:20px;line-height:1.75"><li><b>Use the ₹1.25 lakh limit every year.</b> It cannot be carried forward. Selling and reinvesting some equity gains each March resets your cost.</li><li><b>Wait for long-term status.</b> One extra day after 12 or 24 months can change the rate.</li><li><b>Set off losses.</b> Short-term losses reduce any capital gain. Long-term losses reduce only long-term gains.</li><li><b>Reinvest property gains.</b> Buying another house, or notified bonds within the time limit, can exempt some or all of the gain. The conditions are strict, so read them before the sale.</li><li><b>Keep records.</b> Purchase deeds, improvement bills and broker statements support your cost.</li></ul>
+      <p style="margin-top:8px">Large gains can also make you liable for advance tax. Check with the <a href="/calculators/advance-tax-calculator">advance tax calculator</a>. To find the return you must file, use the <a href="/calculators/itr-form-finder">ITR form finder</a>.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">What this tool does not cover</h3>
+      <p style="margin-top:8px">Reinvestment exemptions, buybacks, crypto, sovereign gold bonds, gold ETFs, inherited or gifted assets, stamp duty value rules for property, non-residents and the higher old-regime exemption from age 60. It handles one sale at a time.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Rules and sources</h2>
+      <p style="margin-top:8px">Checked on 29 December 2026.</p>
+      <ul style="margin-top:8px;padding-left:20px;line-height:1.75"><li>Surcharge limit of 15% on capital gains, and slab rates: <a href="https://www.indiabudget.gov.in/doc/memo.pdf" target="_blank" rel="noopener">Finance Bill 2026 memorandum, Ministry of Finance</a></li><li>Short-term equity gains: <a href="https://www.incometaxindia.gov.in/w/section-196-76" target="_blank" rel="noopener">Income-tax Act 2025, section 196</a></li><li>Long-term rates, holding periods and the property option: <a href="https://www.incometaxindia.gov.in/w/tax-on-long-term-capital-gains%E2%80%8B" target="_blank" rel="noopener">Income Tax Department guide to long-term gains</a>. It is written for the previous year; these rates have not changed.</li><li>Rebate limits: <a href="https://www.incometaxindia.gov.in/w/section-156-84" target="_blank" rel="noopener">Income-tax Act 2025, section 156</a></li><li>Index of 384: CBDT Notification 85/2026, listed in this <a href="https://abcaus.in/income-tax/cost-inflation-index-up-to-date-table.html" target="_blank" rel="noopener">year-by-year table</a></li></ul>
+    </section>
+
+    <div class="note mt-4"><span id="fIcon"></span><div><b>Estimate only:</b> tax rules have exceptions that a calculator cannot see. Check large or unusual sales with a chartered accountant before you file.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini" id="relatedTools"></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>How much long-term equity gain is tax-free?</summary><div class="faq-a"><p>₹1,25,000 in a financial year, across all listed shares and equity funds together. Only the amount above it is taxed at 12.5% plus cess.</p></div></details>
+      <details class="faq-static"><summary>Is capital gain included in the ₹12 lakh tax-free limit?</summary><div class="faq-a"><p>The gain counts when the ₹12 lakh total is checked, but the new-regime rebate does not reduce tax on gains charged at special rates such as 20% or 12.5%. So you can owe capital gains tax even when your salary tax is zero.</p></div></details>
+      <details class="faq-static"><summary>Do I pay tax if I switch from one mutual fund to another?</summary><div class="faq-a"><p>Yes. A switch is a sale of the first fund and a purchase of the second, even inside the same fund house.</p></div></details>
+      <details class="faq-static"><summary>Can I use my unused basic exemption against capital gains?</summary><div class="faq-a"><p>Yes, if you are a resident individual. If your other income is ₹3 lakh in the new regime, ₹1 lakh of the ₹4 lakh exemption is still unused and reduces your taxable gain. The calculator does this for you.</p></div></details>
+      <details class="faq-static"><summary>Is tax charged on inflation in property prices?</summary><div class="faq-a"><p>For property bought on or after 23 July 2024, yes, because indexation is no longer available. For older property, resident individuals can still choose the indexed method if it gives lower tax.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20260911-1"></script>
+  <script src="/assets/js/layout.js?v=20260911-1"></script>
+  <script src="/assets/js/tools.js?v=20261229-1"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script src="/assets/js/india-tax.js?v=20261229-1"></script>
+  <script>
+    DC.page = { slug: 'capital-gains-tax-calculator' };
+    DC.initCalcPage();
+    const $ = function (id) { return document.getElementById(id); };
+    $('ic').innerHTML = DC.icon('trending');
+    $('recoIc').innerHTML = DC.icon('scale');
+    $('fIcon').innerHTML = DC.icon('shield');
+    const val = function (id) { return Math.max(0, DC.fnum($(id).value)); };
+    const set = function (id, text) { $(id).textContent = text; };
+    const row = function (cells) { return '<tr>' + cells.map(function (c, i) { return '<td' + (i ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; };
+
+    function compute() {
+      const asset = $('asset').value, buyDate = $('buyDate').value, sellDate = $('sellDate').value;
+      $('fmvWrap').hidden = !(asset === 'equity' && buyDate && buyDate < '2018-02-01');
+      $('impWrap').hidden = asset !== 'property';
+      set('buyHint', asset === 'property' && buyDate && buyDate < '2001-04-01' ? 'Bought before April 2001: you may enter the fair market value on 1 April 2001 instead.' : 'Include stamp duty, brokerage or making charges you paid.');
+      if (!buyDate || !sellDate || sellDate < buyDate || !val('sell')) {
+        ['rMain', 'rGain', 'rTerm', 'rRate', 'rNet'].forEach(function (id) { set(id, '—'); });
+        $('steps').innerHTML = ''; set('stepNote', ''); set('recoTitle', 'Check the dates and prices'); set('recoText', 'The sale date must be on or after the purchase date, and the sale price cannot be zero.');
+        return;
+      }
+      const isProp = asset === 'property';
+      const c = DC.indiaTax.capitalGainTax({
+        asset: asset, buyDate: buyDate, sellDate: sellDate, buy: val('buy'), sell: val('sell'), expenses: val('expenses'),
+        fmv2018: $('fmvWrap').hidden ? 0 : val('fmv'), improvement: isProp ? val('imp') : 0, improvementFY: isProp ? val('impYear') : 0,
+        otherIncome: val('other'), otherEquityLtcg: val('usedEq'), regime: $('regime').value
+      });
+      const rates = { none: 'No tax', st20: '20%', eq125: '12.5% above ₹1.25 lakh', lt125: '12.5%', indexed: '20% with indexation', slab: 'Your slab rate' };
+      set('rMain', DC.inr(c.tax));
+      set('rGain', (c.gain < 0 ? '−' : '') + DC.inr(Math.abs(c.gain)));
+      set('rTerm', c.longTerm ? 'Long-term' : 'Short-term');
+      set('rRate', rates[c.method]);
+      set('rNet', DC.inr(val('sell') - val('expenses') - c.tax));
+      const rows = [['Sale price', DC.inr(val('sell'))], ['Selling expenses', '−' + DC.inr(val('expenses'))], [c.cost > val('buy') ? 'Cost (31 January 2018 value)' : 'Purchase price', '−' + DC.inr(c.cost)]];
+      if (isProp && val('imp')) rows.push(['Improvements', '−' + DC.inr(val('imp'))]);
+      rows.push(['<b>Capital gain</b>', (c.gain < 0 ? '−' : '') + DC.inr(Math.abs(c.gain))]);
+      if (c.indexed !== null && c.gain > 0) rows.push(['Indexed cost', DC.inr(c.indexedCost)], ['Tax at 12.5%, no indexation', DC.inr(c.taxFlat)], ['Tax at 20%, with indexation', DC.inr(c.taxIndexed)]);
+      $('steps').innerHTML = rows.map(row).join('');
+      if (c.gain <= 0) {
+        set('recoTitle', c.gain < 0 ? 'This is a capital loss' : 'No gain, no tax');
+        set('recoText', c.gain < 0 ? 'A ' + (c.longTerm ? 'long-term loss can be set off only against long-term gains.' : 'short-term loss can be set off against any capital gain.') + ' File your return by the due date to carry it forward for up to 8 years.' : 'You sold at cost.');
+      } else if (c.specified) {
+        set('recoTitle', 'Taxed like interest'); set('recoText', 'Debt fund units bought on or after 1 April 2023 are always short-term, so the gain is added to your income however long you held them.');
+      } else if (!c.longTerm) {
+        set('recoTitle', 'Short-term: held ' + c.needMonths + ' months or less'); set('recoText', 'Holding for more than ' + c.needMonths + ' months would make this a long-term gain, which is taxed at 12.5%.');
+      } else if (c.indexed !== null) {
+        set('recoTitle', c.method === 'indexed' ? 'Indexation saves you ' + DC.inr(c.taxFlat - c.taxIndexed) : 'The flat 12.5% rate is cheaper for you');
+        set('recoText', 'You may use either method because the property was bought before 23 July 2024. The calculator picks the lower tax. This choice is only for resident individuals and HUFs.');
+      } else {
+        set('recoTitle', 'Long-term: held more than ' + c.needMonths + ' months');
+        set('recoText', c.method === 'eq125' ? 'The first ₹1.25 lakh of long-term equity gains each year is free of tax.' : 'The gain is taxed at 12.5% without indexation.');
+      }
+      const notes = [];
+      if (sellDate < '2026-04-01' || sellDate > '2027-03-31') notes.push('These are the rates for sales between 1 April 2026 and 31 March 2027. Your sale date is outside that year.');
+      if (val('other') + Math.max(0, c.gain) > 5000000) notes.push('Your total income is above ₹50 lakh, so surcharge is included. Have a professional confirm the surcharge relief.');
+      set('stepNote', notes.join(' '));
+    }
+    $('calcBtn').addEventListener('click', compute);
+    document.querySelectorAll('.calc-body input, .calc-body select').forEach(function (el) { el.addEventListener('input', compute); });
+    compute();
+    const summary = function () { return 'Capital Gains Tax Calculator\n' + $('rLbl').textContent + ': ' + $('rMain').textContent + '\n' + $('recoTitle').textContent; };
+    $('shareBtn').addEventListener('click', function () { DC.shareWhatsApp(summary()); });
+    $('copyBtn').addEventListener('click', function () { DC.copyResult(summary()); });
+  </script>
+</body>
+</html>

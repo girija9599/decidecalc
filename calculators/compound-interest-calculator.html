@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Compound Interest Calculator — Grow Your Savings | DecideCalc","url":"https://www.decidecalc.com/calculators/compound-interest-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free compound interest calculator. See exactly how a one-time savings grows with monthly, quarterly or yearly compounding. India-first.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Compound Interest Calculator — Grow Your Savings | DecideCalc","url":"https://www.decidecalc.com/calculators/compound-interest-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free compound interest calculator. See exactly how a one-time savings grows with monthly, quarterly or yearly compounding. India-first.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/compound-interest-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/compound-interest-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Compound Interest Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -120,13 +121,35 @@
       <h3 class="mt-3" style="font-size:1.2rem">How this calculator works</h3>
       <p style="margin-top:8px;color:var(--text-soft)">The tool applies A = P(1 + r/n)^(nt) with your chosen compounding frequency (yearly, half-yearly, quarterly, monthly or daily), plus optional recurring additions. All maths runs in your browser — no login, nothing stored. For the full formula walkthrough with more examples, see <a href="/blog/how-to-calculate-compound-interest">How to Calculate Compound Interest</a>; for monthly SIP-style investing use the <a href="/calculators/sip-calculator">SIP Calculator</a>.</p>
     </section>
-
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Start early or invest more?</h2>
+      <p style="margin-top:8px">Asha invests ₹1,00,000 at 25 and Vikram invests ₹2,00,000 at 40. Both earn 10% a year until they are 60.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left"></th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Invested</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Years</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Value at 60</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Asha</td><td style="padding:8px 12px 8px 0">₹1,00,000</td><td style="padding:8px 12px 8px 0">35</td><td style="padding:8px 12px 8px 0">₹28,10,244</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Vikram</td><td style="padding:8px 12px 8px 0">₹2,00,000</td><td style="padding:8px 12px 8px 0">20</td><td style="padding:8px 12px 8px 0">₹13,45,500</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Asha put in half the money and ends with more than twice as much. Time did the work.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">A small fee is also compounded</h3>
+      <p style="margin-top:8px">₹5,00,000 for 25 years at 11% becomes ₹67,92,732. If a yearly fee of 1% brings the return to 10%, it becomes ₹54,17,353. The 1% fee costs ₹13,75,379. Compare costs before you choose between similar products.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Tax slows it down</h3>
+      <p style="margin-top:8px">At 8% with tax paid every year in the 30% slab, your money really grows at about 5.5%. Over 20 years ₹1,00,000 becomes ₹2,91,776 in place of ₹4,66,096. Products that are tax-free or taxed only at the end keep more of the growth.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>What is compound interest?</summary><div class="faq-a"><p>Interest calculated on both the principal and the accumulated interest of prior periods. It makes savings grow faster than simple (flat) interest.</p></div></details>
       <details class="faq-static"><summary>What is the compound interest formula?</summary><div class="faq-a"><p>A = P(1 + r/n)^(nt), where P is principal, r the annual rate, n compounding frequency per year and t years. Example: ₹5 lakh at 8% yearly for 10 years = 5,00,000 × 1.08¹⁰ = ₹10.79 lakh.</p></div></details>
       <details class="faq-static"><summary>Does compounding frequency matter?</summary><div class="faq-a"><p>Yes — the more frequent the compounding, the slightly higher your final value. Monthly beats yearly for the same rate.</p></div></details>
       <details class="faq-static"><summary>Is the return rate guaranteed?</summary><div class="faq-a"><p>No. Use 7–9% for FDs/bonds and 10–12% for equity over long periods. Higher rates over short horizons are unreliable.</p></div></details>
       <details class="faq-static"><summary>How is this different from SIP?</summary><div class="faq-a"><p>This calculator is for one-time (lump sum) savings. For monthly contributions, use the SIP Returns Calculator.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.investor.gov/financial-tools-calculators/calculators/compound-interest-calculator" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">U.S. SEC, Investor.gov: compound interest calculator</a>: a second calculator to compare your result.</li>
+        <li><a href="https://investor.sebi.gov.in/pdf/downloadable-documents/Financial%20Education%20Booklet%20-%20English.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">SEBI: Financial Education Booklet (PDF)</a>: how compounding works.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
@@ -183,7 +206,7 @@
       const title = document.getElementById('recoTitle'), txt = document.getElementById('recoText');
       if (t >= 15) { title.textContent = 'Time did the heavy lifting ⏳'; txt.textContent = 'Over ' + t + ' years your principal grew to ' + DC.compact(total) + ' — about ' + (total/p).toFixed(1) + 'x. Few things beat starting early.'; }
       else if (r >= 12) { title.textContent = 'Strong growth rate 🚀'; txt.textContent = 'At ' + DC.fnum(document.getElementById('rate').value) + '% your savings grow to ' + DC.compact(total) + '. If this is an equity-linked investment, keep a long horizon to ride out volatility.'; }
-      else { title.textContent = 'Power of compounding ✨'; txt.textContent = 'Your savings grow to ' + DC.compact(total) + ' — interest earned (' + DC.compact(interest) + ') exceeds the principal. Try a longer period to see compounding take off.'; }
+      else { title.textContent = 'Power of compounding ✨'; txt.textContent = 'Your savings grow to ' + DC.compact(total) + ' — interest earned is ' + DC.compact(interest) + (interest > p ? ', more than the principal itself.' : '. Try a longer period to see compounding take off.'); }
     }
     document.getElementById('calcBtn').addEventListener('click', compute);
     ['principal','rate','years'].forEach(function (id) { document.getElementById(id).addEventListener('input', compute); });

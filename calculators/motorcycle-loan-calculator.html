@@ -37,6 +37,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Motorcycle Loan Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -110,6 +111,12 @@
       <details class="faq-static"><summary>Can I get a bike loan without income proof?</summary><div class="faq-a"><p>Yes, several ways: a secured loan against an FD, a co-applicant with income, or NBFC schemes that accept 3–6 months of bank statements instead of salary slips. Some lenders approve small two-wheeler loans (under ₹1.5 lakh) on Aadhaar + PAN + bank statement alone. Expect slightly higher rates or a bigger down payment for the flexibility.</p></div></details>
       <details class="faq-static"><summary>Should I take zero-down-payment bike finance?</summary><div class="faq-a"><p>Only if cash flow genuinely demands it. Zero-down schemes carry the highest rates (14–18% or flat-rate equivalents), and with bikes depreciating 25–30% in year one you start owing more than the bike is worth from day one. Even ₹20,000–₹40,000 down meaningfully cuts both the EMI and the total interest on a ₹2 lakh bike.</p></div></details>
       <details class="faq-static"><summary>What happens to my bike loan if I sell the bike early?</summary><div class="faq-a"><p>The loan doesn't transfer with the bike — the hypothecation in the RC must be cleared first. You either foreclose the loan (pay the outstanding plus any foreclosure charge), get the buyer to pay the lender directly in a tri-party settlement, or pay off the balance from the sale proceeds. Only after the NOC and hypothecation removal at the RTO can the RC legally move to the buyer.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
@@ -215,6 +222,7 @@
     });
 
     compute();
+    if (!window.Chart) window.addEventListener('load', compute); // chart library loads deferred
   </script>
 </body>
 </html>

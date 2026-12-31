@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CAGR Calculator — Compound Annual Growth Rate | DecideCalc","url":"https://www.decidecalc.com/calculators/cagr-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free CAGR calculator. Find the actual compound annual growth rate of any investment from start and end values. Essential for stocks, mutual funds, business revenue.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"CAGR Calculator — Compound Annual Growth Rate | DecideCalc","url":"https://www.decidecalc.com/calculators/cagr-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free CAGR calculator. Find the actual compound annual growth rate of any investment from start and end values. Essential for stocks, mutual funds, business revenue.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/cagr-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/cagr-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>CAGR Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -94,6 +95,33 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Benchmarks to compare against:</b> Nifty 50 long-run ~12%, FD 6-7%, gold 9-10%, CPI inflation ~6%. Any CAGR under 6% is actually losing real value.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Same gain, different CAGR</h2>
+      <p style="margin-top:8px">₹1,00,000 becomes ₹2,00,000 in each case below. Only the time changes.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Years taken</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Total return</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">CAGR</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">3</td><td style="padding:8px 12px 8px 0">100%</td><td style="padding:8px 12px 8px 0">25.99%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">5</td><td style="padding:8px 12px 8px 0">100%</td><td style="padding:8px 12px 8px 0">14.87%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">7</td><td style="padding:8px 12px 8px 0">100%</td><td style="padding:8px 12px 8px 0">10.41%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">10</td><td style="padding:8px 12px 8px 0">100%</td><td style="padding:8px 12px 8px 0">7.18%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">15</td><td style="padding:8px 12px 8px 0">100%</td><td style="padding:8px 12px 8px 0">4.73%</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">An advertisement that says "money doubled" means little until you know how long it took.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: comparing a flat with a fund</h3>
+      <p style="margin-top:8px">You bought a flat for ₹40 lakh and sold it after 9 years for ₹72 lakh. CAGR = (72 ÷ 40)^(1/9) − 1 = 6.75%. A mutual fund grew from ₹5 lakh to ₹11.5 lakh in the same time, which is 9.70%. The fund grew faster. But add the costs for a fair result. The flat had stamp duty, registration, repairs and property tax, and it may also have earned rent or saved you rent. Put the full amount you spent in the starting value.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">When the time is not a round number</h3>
+      <p style="margin-top:8px">Change months into years with decimals. For 4 years and 3 months use 4.25. If ₹80,000 grew to ₹1,16,000 in that time, CAGR is (1.45)^(1/4.25) − 1 = 9.14%. For periods of less than one year, look at the simple return instead. A 6% gain in two months does not mean you will earn 42% in a year.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Work backwards to a target</h3>
+      <p style="margin-top:8px">To turn ₹3 lakh into ₹10 lakh in 10 years you need a CAGR of 12.8%. To do it in 7 years you need 18.8%. If the number is much higher than what similar investments have earned, invest more or wait longer. Do not take more risk only to make the sum work.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Three checks before you trust a CAGR</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b>Start and end dates.</b> A period that starts at a market low looks better than one that starts at a high. Ask for 3, 5 and 10 year figures.</li>
+        <li><b>Dividends and fees.</b> See whether they are included.</li>
+        <li><b>Bumpy years.</b> Two funds with the same CAGR can feel very different if one fell 40% on the way.</li>
+      </ul>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Can CAGR be negative?</summary><div class="faq-a"><p>Yes — if ending value is below starting value, CAGR is negative. ₹1L dropping to ₹60K in 3 yrs = -15.7% CAGR.</p></div></details>
       <details class="faq-static"><summary>Does CAGR work for SIPs?</summary><div class="faq-a"><p>No — CAGR assumes one lump-sum investment. For regular investments use XIRR (extended internal rate of return), which accounts for each instalment's timing.</p></div></details>
@@ -101,6 +129,12 @@
       <details class="faq-static"><summary>Is CAGR the same as absolute return?</summary><div class="faq-a"><p>No. Absolute return is the total percentage change (40% over 5 years, say). CAGR converts it to an annualised rate (7% per year) that can be compared across investments of different tenures. A 100% return over 10 years is only 7.2% CAGR.</p></div></details>
       <details class="faq-static"><summary>What are CAGR limitations?</summary><div class="faq-a"><p>CAGR smooths volatility - it shows the smooth path between two points but hides the journey. A fund that fell 50% and doubled shows a flat 0% CAGR. It also ignores cash flows in and out, which is why SIPs should be judged with XIRR instead.</p></div></details>
 </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.sebi.gov.in/sebi_data/faqfiles/sep-2024/1727242783639.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">SEBI: FAQs for mutual fund investors (PDF)</a>: SIPs, expense ratio, performance and risk labels.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script src="/assets/js/core.js?v=20260911-1"></script>

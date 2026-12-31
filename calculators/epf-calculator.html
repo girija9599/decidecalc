@@ -5,11 +5,11 @@
   <meta name="google-adsense-account" content="ca-pub-3027138458482943">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>EPF Calculator — Employee Provident Fund Retirement Savings | DecideCalc</title>
-  <meta name="description" content="Free EPF calculator with the real EPS carve-out: 12% employee + 12% employer (of which 8.33% goes to EPS capped at ₹1,250/mo) + projected corpus at retirement.">
+  <meta name="description" content="Free EPF calculator with the ₹25,000 wage ceiling (from 17 September 2026): 12% employee + 12% employer, of which 8.33% up to ₹2,083/mo goes to EPS, plus projected corpus at 58.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DecideCalc">
   <meta property="og:title" content="EPF Calculator — Employee Provident Fund Retirement Savings | DecideCalc">
-  <meta property="og:description" content="Free EPF calculator with the real EPS carve-out: 12% employee + 12% employer (of which 8.33% goes to EPS capped at ₹1,250/mo) + projected corpus at retirement.">
+  <meta property="og:description" content="Free EPF calculator with the ₹25,000 wage ceiling (from 17 September 2026): 12% employee + 12% employer, of which 8.33% up to ₹2,083/mo goes to EPS, plus projected corpus at 58.">
   <meta property="og:url" content="https://www.decidecalc.com/calculators/epf-calculator">
   <meta property="og:image" content="https://www.decidecalc.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
@@ -17,7 +17,7 @@
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="EPF Calculator — Employee Provident Fund Retirement Savings | DecideCalc">
-  <meta name="twitter:description" content="Free EPF calculator with the real EPS carve-out: 12% employee + 12% employer (of which 8.33% goes to EPS capped at ₹1,250/mo) + projected corpus at retirement.">
+  <meta name="twitter:description" content="Free EPF calculator with the ₹25,000 wage ceiling (from 17 September 2026): 12% employee + 12% employer, of which 8.33% up to ₹2,083/mo goes to EPS, plus projected corpus at 58.">
   <meta name="twitter:image" content="https://www.decidecalc.com/assets/img/og.png">
 
   <link rel="canonical" href="https://www.decidecalc.com/calculators/epf-calculator">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"EPF Calculator — Employee Provident Fund Retirement Savings | DecideCalc","url":"https://www.decidecalc.com/calculators/epf-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free EPF calculator with the real EPS carve-out: 12% employee + 12% employer (of which 8.33% goes to EPS capped at ₹1,250/mo) + projected corpus at retirement.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"EPF Calculator — Employee Provident Fund Retirement Savings | DecideCalc","url":"https://www.decidecalc.com/calculators/epf-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free EPF calculator with the ₹25,000 wage ceiling (from 17 September 2026): 12% employee + 12% employer, of which 8.33% up to ₹2,083/mo goes to EPS, plus projected corpus at 58.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/epf-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/epf-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>EPF Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -84,7 +85,7 @@
           <button class="btn btn-accent btn-sm" id="shareBtn">Share on WhatsApp</button>
           <button class="btn btn-ghost btn-sm" id="copyBtn">Copy result</button>
         </div>
-        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">EPS caps your pension at ₹7,500/mo</h4><p id="recoText">8.33% of your basic (capped at ₹1,250/mo since September 2014 under the old rules) diverts to the EPS pension scheme, which pays a fixed ₹7,500/mo max regardless of your salary. Only the remaining employer slice compounds at the EPF rate.</p></div></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">EPS is a small base pension</h4><p id="recoText"></p></div></div>
       </div>
     </div>
 
@@ -92,21 +93,36 @@
     <section class="mt-4 card reveal" style="max-width:none">
       <h2>Where does your 12% + 12% actually go?</h2>
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
-        <li><b>Employee 12%:</b> fully into your EPF account, earns declared interest (8.25% for FY25)</li>
-        <li><b>Employer 12%:</b> split — 8.33% of basic (max ₹1,250/mo) → EPS pension; the rest → your EPF</li>
-        <li><b>On ₹25K basic:</b> EE ₹3,000 + ER-EPF ₹1,750 + EPS ₹1,250 = ₹6,000 total monthly</li>
-        <li><b>On ₹1L basic:</b> EE ₹12,000 + ER-EPF ₹10,750 + EPS ₹1,250 (still capped!) = ₹24,000</li>
+        <li><b>Employee 12%:</b> fully into your EPF account, earns declared interest (8.25% now)</li>
+        <li><b>Employer 12%:</b> split — 8.33% of basic (max ₹2,083/mo) → EPS pension; the rest → your EPF</li>
+        <li><b>On ₹25K basic:</b> EE ₹3,000 + ER-EPF ₹917 + EPS ₹2,083 = ₹6,000 total monthly</li>
+        <li><b>On ₹1L basic:</b> EE ₹12,000 + ER-EPF ₹9,917 + EPS ₹2,083 (capped) = ₹24,000</li>
       </ul>
-      <div class="note mt-2"><span id="fIcon"></span><div><b>2024-25 update:</b> the Supreme Court allowed higher-pension opt-in with joint option, but most employees are still on the capped EPS. This calculator assumes the standard rule — verify on your EPF passbook if you opted for higher pension.</div></div>
+      <div class="note mt-2"><span id="fIcon"></span><div><b>New wage ceiling:</b> from 17 September 2026 the EPF/EPS wage ceiling went up from ₹15,000 to ₹25,000. This calculator assumes PF on your full basic + DA. Some employers pay PF only on the ceiling amount, and people who first joined above the ceiling may not be EPS members, in which case the full 12% goes to EPF. Check your payslip and passbook.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: do not withdraw when you change jobs</h2>
+      <p style="margin-top:8px">You have ₹4,00,000 in EPF at 32. If you transfer it and add nothing more, at 8.25% it becomes about ₹31,41,851 by 58. If you withdraw and spend it, you lose all of that growth. A withdrawal before 5 years of total service can also be taxed. Transfer the balance through your UAN and check after a month that it has moved.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
-      <details class="faq-static"><summary>What is the EPF interest rate currently?</summary><div class="faq-a"><p>FY2024-25 declared rate is 8.25% p.a., one of the highest guaranteed returns in India. It's tax-free up to ₹2.5L annual employee contribution (above that, interest on the excess is taxable).</p></div></details>
-      <details class="faq-static"><summary>When can I withdraw EPF?</summary><div class="faq-a"><p>Full at 58 or on retirement. Partial allowed after 3 years: 75% for house purchase, 90% (1 year before retirement) — final withdrawal fully at 58. Job change → transfer via UAN, don't withdraw (loses compounding and counts as income if job &lt; 5 years).</p></div></details>
+      <details class="faq-static"><summary>What is the EPF interest rate currently?</summary><div class="faq-a"><p>The declared rate is 8.25% p.a. It is announced every year, so use the slider to test lower rates. Interest is tax-free on your own contributions up to ₹2.5 lakh a year; interest on the part above that is taxable.</p></div></details>
+      <details class="faq-static"><summary>When can I withdraw EPF?</summary><div class="faq-a"><p>Under the EPF Scheme 2026 (notified 29 June 2026), you can withdraw up to 75% of the balance after 12 months of membership, while 25% stays in the account during service. After losing a job, the last 25% is released after 12 months without work. You get the full amount on retirement. On a job change, transfer the balance using your UAN instead of withdrawing it.</p></div></details>
       <details class="faq-static"><summary>Can I contribute more than 12%?</summary><div class="faq-a"><p>Yes — Voluntary Provident Fund (VPF) lets you add up to 100% of basic + DA. Same rate as EPF, same lock-in, same Section 80C benefit. Often the best "guaranteed" vehicle for the 30% tax bracket.</p></div></details>
-      <details class="faq-static"><summary>Why is EPS capped at ₹1,250/mo?</summary><div class="faq-a"><p>The 8.33% EPS contribution is computed on the lower of (actual basic) or (₹15,000). On ₹15,000 basic it's exactly ₹1,250. Higher salaries don't attract proportionally higher EPS — this keeps the defined-benefit pension scheme solvent.</p></div></details>
+      <details class="faq-static"><summary>How much of my PF goes to EPS?</summary><div class="faq-a"><p>The cap is now higher. EPS gets 8.33% of basic + DA, counted only up to the wage ceiling. The ceiling was ₹15,000 (₹1,250 a month) until 16 September 2026 and is ₹25,000 (₹2,083 a month) from 17 September 2026. EPS pension is based on this capped wage and your years of service, not on the full salary.</p></div></details>
       <details class="faq-static"><summary>Is EPF interest taxable?</summary><div class="faq-a"><p>Since FY 2021-22, interest on contributions above ₹2.5 lakh/year (₹5 lakh where there is no employer contribution) is taxed at your slab. Withdrawals after 5 continuous years of service remain tax-free; earlier withdrawals are taxable if interest exceeds that threshold.</p></div></details>
       <details class="faq-static"><summary>How can I check my EPF balance?</summary><div class="faq-a"><p>Four ways: the UMANG app, the EPFO member portal (passbook view), a missed call to 9966044425 from your registered number, or an SMS in the format EPFOHO UAN to 7738299899. Balance updates lag by a couple of months because interest credits annually.</p></div></details>
 </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2234502" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Press Information Bureau: EPF interest rate for 2025-26</a>: the 8.25% rate recommended by the EPF Central Board of Trustees.</li>
+        <li><a href="https://newsonair.gov.in/epfo-notifies-8-25-interest-rate-on-epf-deposits-for-fy-2025-26/" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">News On AIR, 1 July 2026: EPF interest rate notified</a>: the 8.25% rate for 2025-26 after government approval.</li>
+        <li><a href="https://www.pib.gov.in/PressReleasePage.aspx?PRID=2314111" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Press Information Bureau: EPF wage ceiling raised to ₹25,000</a>: the new wage ceiling from September 2026 and the higher EPS limit.</li>
+        <li><a href="https://www.pib.gov.in/PressReleseDetailm.aspx?PRID=2179689" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Press Information Bureau: EPF withdrawal reforms</a>: the 75% withdrawal limit, the 25% that stays in the account and the 12-month rules.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script src="/assets/js/core.js?v=20260911-1"></script>
@@ -115,10 +131,10 @@
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'epf-calculator', faqs: [
-      { q: 'What is the EPF interest rate currently?', a: 'FY2024-25 declared rate is 8.25% p.a., one of the highest guaranteed returns in India. It\'s tax-free up to ₹2.5L annual employee contribution (above that, interest on the excess is taxable).' },
-      { q: 'When can I withdraw EPF?', a: 'Full at 58 or on retirement. Partial allowed after 3 years: 75% for house purchase, 90% (1 year before retirement) — final withdrawal fully at 58. Job change → transfer via UAN, don\'t withdraw (loses compounding and counts as income if job < 5 years).' },
+      { q: 'What is the EPF interest rate currently?', a: 'The declared rate is 8.25% p.a. It is announced every year, so use the slider to test lower rates. Interest is tax-free on your own contributions up to ₹2.5 lakh a year; interest on the part above that is taxable.' },
+      { q: 'When can I withdraw EPF?', a: 'Under the EPF Scheme 2026 (notified 29 June 2026), you can withdraw up to 75% of the balance after 12 months of membership, while 25% stays in the account during service. After losing a job, the last 25% is released after 12 months without work. You get the full amount on retirement. On a job change, transfer the balance using your UAN instead of withdrawing it.' },
       { q: 'Can I contribute more than 12%?', a: 'Yes — Voluntary Provident Fund (VPF) lets you add up to 100% of basic + DA. Same rate as EPF, same lock-in, same Section 80C benefit. Often the best \"guaranteed\" vehicle for the 30% tax bracket.' },
-      { q: 'Why is EPS capped at ₹1,250/mo?', a: 'The 8.33% EPS contribution is computed on the lower of (actual basic) or (₹15,000). On ₹15,000 basic it\'s exactly ₹1,250. Higher salaries don\'t attract proportionally higher EPS — this keeps the defined-benefit pension scheme solvent.' }
+      { q: 'How much of my PF goes to EPS?', a: 'The cap is now higher. EPS gets 8.33% of basic + DA, counted only up to the wage ceiling. The ceiling was ₹15,000 (₹1,250 a month) until 16 September 2026 and is ₹25,000 (₹2,083 a month) from 17 September 2026. EPS pension is based on this capped wage and your years of service, not on the full salary.' }
     ]};
     DC.initCalcPage();
     document.getElementById('ic').innerHTML = DC.icon('bank');
@@ -140,21 +156,20 @@
         return;
       }
 
-      // Monthly contribution: EE 12% of basic; ER: 8.33% capped at 1250 to EPS, rest to EPF
-      const EPS_CAP = 1250;
+      // Monthly contribution: EE 12% of basic; ER: 8.33% (up to the wage ceiling) to EPS, rest to EPF
+      const EPS_CAP = 25000 * 0.0833; // wage ceiling 25,000 from 17 Sep 2026
       let b = basic;
       let corpus = 0;
       let invested = 0;
-      const r = rate / 12;
       for (let yr = 0; yr < yrs; yr++) {
         const ee = b * 0.12;
         const eps = Math.min(b * 0.0833, EPS_CAP);
         const erEpf = b * 0.12 - eps;
         const monthlyToEpf = ee + erEpf;
-        for (let m = 0; m < 12; m++) {
-          corpus = (corpus + monthlyToEpf) * (1 + r);
-          invested += ee + erEpf;
-        }
+        // EPFO works out interest on the monthly balance but adds it once a year,
+        // so a month's deposit starts earning from the next month (11 + 10 + ... + 0 = 66)
+        corpus += corpus * rate + monthlyToEpf * 12 + monthlyToEpf * rate * 66 / 12;
+        invested += monthlyToEpf * 12;
         b = b * (1 + growth);
       }
       // first-month breakdowns for display
@@ -172,14 +187,14 @@
       let title, text;
       const ratio = corpus / (invested || 1);
       if (basic > 50000) {
-        title = 'Your EPS pension is capped at ₹7,500/mo regardless';
-        text = 'Even at ₹' + Math.round(basic/1000) + 'K basic, EPS gets only ₹1,250/mo. The employer EPF + your EPF compounding at ' + (rate*100).toFixed(2) + '% is where the real retirement money is. Treat EPS as a small base pension, not the plan.';
+        title = 'Your EPS part is capped';
+        text = 'Even at ₹' + Math.round(basic/1000) + 'K basic, EPS gets only ₹2,083/mo. The employer EPF + your EPF compounding at ' + (rate*100).toFixed(2) + '% is where the real retirement money is. Treat EPS as a small base pension, not the plan.';
       } else if (ratio > 2.5) {
         title = 'Compounding is doing the work — don\'t withdraw early';
-        text = 'Of the ₹' + Math.round(corpus/100000).toFixed(1) + 'L at retirement, ₹' + Math.round((corpus - invested)/100000).toFixed(1) + 'L is pure growth. Early withdrawal resets compounding and may be taxable (if service < 5 years).';
+        text = 'Of the ₹' + Math.round(corpus/100000) + 'L at retirement, ₹' + Math.round((corpus - invested)/100000) + 'L is pure growth. Early withdrawal resets compounding and may be taxable (if service < 5 years).';
       } else {
         title = 'EPF alone is rarely a full retirement plan';
-        text = 'At 8.25% with ' + ((growth)*100).toFixed(0) + '% annual growth, this build is safe but slow. Most advisors suggest adding NPS Tier I or diversified equity MF for the remaining 30-40% of retirement savings.';
+        text = 'At ' + (rate*100).toFixed(2) + '% with ' + ((growth)*100).toFixed(0) + '% annual growth, this build is safe but slow. Most advisors suggest adding NPS Tier I or diversified equity MF for the remaining 30-40% of retirement savings.';
       }
       document.getElementById('recoTitle').textContent = title;
       document.getElementById('recoText').textContent = text;

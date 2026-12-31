@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Savings Goal Calculator — Required Monthly Savings by Target Date | DecideCalc","url":"https://www.decidecalc.com/calculators/savings-goal-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Reverse SIP calculator: enter a savings target, deadline and expected return to see the exact monthly saving needed, how much is interest, and whether your goal is reachable.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Savings Goal Calculator — Required Monthly Savings by Target Date | DecideCalc","url":"https://www.decidecalc.com/calculators/savings-goal-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Reverse SIP calculator: enter a savings target, deadline and expected return to see the exact monthly saving needed, how much is interest, and whether your goal is reachable.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/savings-goal-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/savings-goal-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance &amp; Tax</a><span class="sep">/</span><span>Savings Goal Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -134,13 +135,32 @@
         <li><b>If the number looks impossible,</b> extend the deadline or raise contributions later (step-up) rather than assuming unrealistic returns.</li>
       </ul>
     </section>
-
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: ₹6 lakh for a car down payment</h2>
+      <p style="margin-top:8px">You have ₹1,00,000 now and want ₹6,00,000 in 4 years.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Return</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Saving needed each month</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">0%</td><td style="padding:8px 12px 8px 0">₹10,417</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">4%</td><td style="padding:8px 12px 8px 0">₹9,290</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">7%</td><td style="padding:8px 12px 8px 0">₹8,473</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">10%</td><td style="padding:8px 12px 8px 0">₹7,681</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Going from 4% to 10% changes the monthly amount by less than ₹2,000, but it adds a real risk of having less when you need it. If you give yourself 5 years at 7%, the amount falls to ₹6,401. For a goal this close, a longer time is safer than a higher return.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>How is the required monthly saving calculated?</summary><div class="faq-a"><p>We invert the SIP future-value formula. Your target minus the grown value of current savings is divided by the annuity factor [((1+i)^n − 1) ÷ i], where i is the monthly return and n is the months to your deadline. At 0% return it is simple division: gap ÷ months.</p></div></details>
       <details class="faq-static"><summary>What if my current savings already cover the goal?</summary><div class="faq-a"><p>Then you do not need to save anything more — the tool shows a required contribution of zero and confirms the goal is reachable even without new savings.</p></div></details>
       <details class="faq-static"><summary>What does it mean when the tool says the goal is impossible?</summary><div class="faq-a"><p>Even with reasonable assumptions, some target/date/savings combinations require an unrealistic monthly amount. When the required saving exceeds 80% of the target per month of horizon, we flag it and suggest extending the deadline or raising contributions.</p></div></details>
       <details class="faq-static"><summary>Should I use the date picker or years/months?</summary><div class="faq-a"><p>Either works. The date picker converts the deadline into whole months from today. If you type years or months, those override the date — useful for round horizons like "5 years".</p></div></details>
       <details class="faq-static"><summary>What annual return should I assume?</summary><div class="faq-a"><p>Match it to where the money actually sits. High-yield cash: 0–5%; debt funds / fixed deposits: 5–8%; diversified equity funds: 10–12% for 5+ year horizons. Do not plan on above-market returns.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://files.consumerfinance.gov/f/documents/cfpb_ymyg-savings-booklet.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">CFPB: savings booklet (PDF)</a>: setting savings goals and building emergency savings.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 

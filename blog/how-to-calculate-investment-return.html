@@ -5,7 +5,7 @@
   <meta name="google-adsense-account" content="ca-pub-3027138458482943">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
   <title>How to Calculate Investment Return (CAGR vs Simple)</title>
-  <meta name="description" content="Total return vs annualized return (CAGR), the XIRR effect of monthly contributions, and why 10 years of 7% beats 20 years of 5%.">
+  <meta name="description" content="Total return vs annualized return (CAGR), the XIRR effect of monthly contributions, and why rate and time both matter.">
   <link rel="canonical" href="https://www.decidecalc.com/blog/how-to-calculate-investment-return">
   <meta name="theme-color" content="#0F1533">
   <link rel="icon" href="/favicon.ico" sizes="any">
@@ -19,7 +19,7 @@
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/blog/how-to-calculate-investment-return">
   <meta property="og:type" content="article">
   <meta property="og:title" content="How to Calculate Investment Return (CAGR vs Simple)">
-  <meta property="og:description" content="Total return vs annualized return (CAGR), the XIRR effect of monthly contributions, and why 10 years of 7% beats 20 years of 5%.">
+  <meta property="og:description" content="Total return vs annualized return (CAGR), the XIRR effect of monthly contributions, and why rate and time both matter.">
   <meta property="og:url" content="https://www.decidecalc.com/blog/how-to-calculate-investment-return">
   <meta property="og:image" content="https://www.decidecalc.com/assets/img/blog/how-to-calculate-investment-return.webp">
   <meta property="og:image:width" content="1536">
@@ -27,7 +27,7 @@
   <meta property="og:site_name" content="DecideCalc">
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="How to Calculate Investment Return (CAGR vs Simple)">
-  <meta name="twitter:description" content="Total return vs annualized return (CAGR), the XIRR effect of monthly contributions, and why 10 years of 7% beats 20 years of 5%.">
+  <meta name="twitter:description" content="Total return vs annualized return (CAGR), the XIRR effect of monthly contributions, and why rate and time both matter.">
   <meta name="twitter:image" content="https://www.decidecalc.com/assets/img/blog/how-to-calculate-investment-return.webp">
   <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <link rel="stylesheet" href="/blog/blog.css?v=20260911-1">
@@ -36,11 +36,11 @@
     "@context": "https://schema.org",
     "@type": "Article",
     "headline": "How to Calculate Investment Return (CAGR vs Simple)",
-    "description": "Total return vs annualized return (CAGR), the XIRR effect of monthly contributions, and why 10 years of 7% beats 20 years of 5%.",
+    "description": "Total return vs annualized return (CAGR), the XIRR effect of monthly contributions, and why rate and time both matter.",
     "image": {"@type": "ImageObject", "url": "https://www.decidecalc.com/assets/img/blog/how-to-calculate-investment-return.webp", "width": 1536, "height": 1024},
     "datePublished": "2026-08-08",
-    "dateModified": "2026-08-08",
-    "author": { "@type": "Organization", "name": "DecideCalc" },
+    "dateModified": "2026-12-29",
+    "author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},
     "publisher": { "@type": "Organization", "name": "DecideCalc", "logo": { "@type": "ImageObject", "url": "https://www.decidecalc.com/assets/img/apple-touch-icon.png" } },
     "mainEntityOfPage": { "@type": "WebPage", "@id": "https://www.decidecalc.com/blog/how-to-calculate-investment-return" }
   }
@@ -56,18 +56,7 @@
     ]
   }
   </script>
-  <script type="application/ld+json">
-  {
-    "@context": "https://schema.org",
-    "@type": "FAQPage",
-    "mainEntity": [
-      { "@type": "Question", "name": "What is the formula for calculating investment return?", "acceptedAnswer": { "@type": "Answer", "text": "Simple total return = (Ending Value − Beginning Value) / Beginning Value × 100. For annualized return (CAGR): CAGR = (Ending Value / Beginning Value)^(1/years) − 1. CAGR is the correct way to compare returns across different time periods." } },
-      { "@type": "Question", "name": "What is CAGR and why does it matter?", "acceptedAnswer": { "@type": "Answer", "text": "CAGR (Compound Annual Growth Rate) is the steady annual rate at which an investment would have grown from start to finish, assuming compounding. It smooths out year-to-year volatility and allows apples-to-apples comparison of investments held for different lengths of time." } },
-      { "@type": "Question", "name": "Does 10 years at 7% really beat 20 years at 5%?", "acceptedAnswer": { "@type": "Answer", "text": "Yes — on a $10,000 lump sum. 10 years at 7% CAGR grows to $19,672. 20 years at 5% CAGR grows to $26,533, so in that case the longer investment wins. But if you start the 7% investment 10 years earlier (equal 20-year comparison), $10,000 at 7% for 20 years = $38,697 vs $26,533 at 5%." } },
-      { "@type": "Question", "name": "How do I calculate return if I made contributions over time?", "acceptedAnswer": { "@type": "Answer", "text": "Use IRR (Internal Rate of Return) or XIRR if the contribution dates are irregular. A simple shortcut: divide total gain by average invested capital (beginning balance plus half of total contributions). For a precise annualized return on a portfolio with regular contributions, a financial calculator or spreadsheet XIRR function is needed." } }
-    ]
-  }
-  </script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","mainEntity":[{"@type":"Question","name":"What is the formula for calculating investment return?","acceptedAnswer":{"@type":"Answer","text":"Simple total return = (Ending Value − Beginning Value) / Beginning Value × 100. For annualized return (CAGR): CAGR = (Ending Value / Beginning Value)^(1/years) − 1."}},{"@type":"Question","name":"What is CAGR and why does it matter?","acceptedAnswer":{"@type":"Answer","text":"CAGR is the steady annual rate at which an investment grew from start to finish, assuming compounding. It smooths out year-to-year volatility and allows apples-to-apples comparison of investments held for different lengths of time."}},{"@type":"Question","name":"Does 10 years at 7% beat 20 years at 5%?","acceptedAnswer":{"@type":"Answer","text":"For a lump sum held for the same 20 years: $10,000 at 7% CAGR grows to $38,697; at 5% it reaches $26,533. The 7% investment wins if held for equal time. For only 10 years at 7%, the result is $19,672 — less than the 20-year 5% result of $26,533."}},{"@type":"Question","name":"How do I calculate return if I made contributions over time?","acceptedAnswer":{"@type":"Answer","text":"Use IRR or XIRR in a spreadsheet. Each contribution has a different holding period, so simple total return understates or overstates performance. XIRR accounts for the timing of every cash flow to produce an accurate annualized return."}}]}</script>
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
   <script>
@@ -86,7 +75,7 @@
         <div class="article-meta-top"><span class="article-cat">Finance</span><span class="article-date">August 8, 2026</span></div>
         <h1>How to Calculate Investment Return (CAGR vs. Simple Growth)</h1>
         <p class="article-subtitle">Total return vs annualized CAGR, the impact of contributions, and why rate × time beats rate alone.</p>
-      </header>
+      <div class="article-byline dc-author"><span>Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</span></div></header>
 
       <div class="article-hero-img"><img src="/assets/img/blog/how-to-calculate-investment-return.webp" alt="Investment return calculation comparing CAGR and simple total return with growth chart" width="1536" height="1024" loading="eager"></div>
 
@@ -96,7 +85,7 @@
           <p>Use our free <a href="/calculators/cagr-calculator">CAGR Calculator</a> — find your exact annualized return from any start and end value.</p>
         </div>
 
-        <p>You invested $10,000 five years ago and it's now worth $16,105. What was your return? The simple answer is "61%," but that doesn't tell the full story. A more useful number is the <strong>7% per year (CAGR)</strong> — the annualized rate that lets you compare this investment against any other, regardless of how long it was held.</p>
+        <p>You invested $10,000 five years ago and it's now worth $16,105. What was your return? The simple answer is "61%," but that doesn't tell the full story. A more useful number is the <strong>10% per year (CAGR)</strong> — the annualized rate that lets you compare this investment against any other, regardless of how long it was held.</p>
 
         <h2>Two ways to measure return</h2>
 
@@ -108,7 +97,7 @@
         <h3>2. CAGR (Compound Annual Growth Rate)</h3>
         <div class="formula-box"><strong>CAGR = (Ending Value / Beginning Value)^(1/years) − 1</strong></div>
         <p>Example: (16,105 / 10,000)^(1/5) − 1 = 1.6105^0.2 − 1 = <strong>10.0% per year</strong></p>
-        <p>Wait — 10%, not 7%? Yes. The example above was designed for 10% CAGR. CAGR is always higher than the simple average of annual returns if returns varied. It's the geometrically correct average.</p>
+        <p>Check it: $10,000 growing 10% a year for 5 years is exactly $16,105. When yearly returns vary, CAGR is always lower than their simple average. It's the geometrically correct average.</p>
 
         <h2>Worked example: $10,000 at different rates</h2>
         <table class="data-table">
@@ -129,8 +118,8 @@
         <table class="data-table">
           <thead><tr><th>Gross return</th><th>Annual fee</th><th>Net CAGR</th><th>$10K after 20 years</th><th>Lost to fees</th></tr></thead>
           <tbody>
-            <tr><td>7%</td><td>0.04% (index fund)</td><td>6.96%</td><td>$38,467</td><td>$230</td></tr>
-            <tr><td>7%</td><td>0.75% (active fund)</td><td>6.25%</td><td>$33,863</td><td>$4,834</td></tr>
+            <tr><td>7%</td><td>0.04% (index fund)</td><td>6.96%</td><td>$38,409</td><td>$288</td></tr>
+            <tr><td>7%</td><td>0.75% (active fund)</td><td>6.25%</td><td>$33,619</td><td>$5,079</td></tr>
             <tr><td>7%</td><td>1.50% (high-cost fund)</td><td>5.50%</td><td>$29,178</td><td>$9,519</td></tr>
           </tbody>
         </table>
@@ -138,7 +127,7 @@
 
         <h2>Calculating return when you made contributions</h2>
         <p>If you invested $10,000 upfront and added $200/month for 10 years, your total invested capital is $10,000 + ($200 × 120) = $34,000. If the portfolio is worth $53,000, is that a good return?</p>
-        <p>Simple total return: ($53,000 − $34,000) / $34,000 = 56%. But this ignores that the last month's $200 had only 1 month to grow while the first $10,000 had 10 years. The correct tool here is <strong>XIRR</strong> (in Excel or Google Sheets), which calculates an internal rate of return accounting for the timing of each cash flow. For regular monthly contributions at market returns of ~7%, a $53,000 balance on $34,000 invested over 10 years implies roughly a <strong>6.5–7% annualized return</strong>.</p>
+        <p>Simple total return: ($53,000 − $34,000) / $34,000 = 56%. But this ignores that the last month's $200 had only 1 month to grow while the first $10,000 had 10 years. The correct tool here is <strong>XIRR</strong> (in Excel or Google Sheets), which calculates an internal rate of return accounting for the timing of each cash flow. For regular monthly contributions at market returns of ~7%, a $53,000 balance on $34,000 invested over 10 years implies roughly a <strong>6.7% annualized return</strong>.</p>
 
         <h2>Quick reference: CAGR vs simple return</h2>
         <table class="data-table">

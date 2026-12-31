@@ -36,6 +36,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Take-Home Pay Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
     <div class="calc-layout">
       <div class="calc-shell reveal">
         <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Take-Home Pay Calculator</h1><div class="sub">US gross → net estimate</div></div></div>
@@ -69,7 +70,7 @@
       <h2>From gross pay to net take-home pay</h2>
       <p style="margin-top:8px"><strong>What is net take-home pay?</strong> It is your gross salary minus every mandatory deduction — income tax, social security contributions and any forced payroll deductions. What is left is the number that actually lands in your bank account, and the only number worth budgeting from.</p>
       <p style="margin-top:8px"><strong>How to calculate net pay from gross pay (worked example):</strong> on a $75,000 US salary, subtract federal income tax (~$8,200), FICA at 7.65% (~$5,738) and state tax where applicable — netting roughly $58,000–60,000, or about $4,850/month. A quick planning shortcut: middle-income earners typically keep 72–80% of gross.</p>
-      <p style="margin-top:8px"><strong>Calculating in-hand salary in India (CTC → net):</strong> Indian CTC includes employer PF and gratuity that never reach your account. For an India-specific computation with old vs new tax regime, EPF, professional tax and standard deduction, use the <a href="/calculators/income-tax-calculator">Income Tax Calculator (India)</a> — it computes your in-hand salary side by side for both regimes. For US paychecks, read <a href="/blog/how-to-calculate-paycheck-from-salary">How to Calculate Your Paycheck From Salary</a>.</p>
+      <p style="margin-top:8px"><strong>Calculating in-hand salary in India (CTC → net):</strong> Indian CTC includes employer PF and gratuity that never reach your account. For an India-specific computation with old vs new tax regime, EPF, professional tax and standard deduction, use the <a href="/calculators/in-hand-salary-calculator">In-Hand Salary Calculator (India)</a>, which shows your in-hand salary for both regimes. For US paychecks, read <a href="/blog/how-to-calculate-paycheck-from-salary">How to Calculate Your Paycheck From Salary</a>.</p>
       <p style="margin-top:8px;color:var(--text-soft)"><strong>How this calculator works:</strong> enter gross pay and a deduction percentage (or use the presets); the tool computes net pay across pay frequencies instantly in your browser — nothing is stored. Content reviewed and updated for 2026.</p>
     </section>
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
@@ -79,6 +80,13 @@
       <details class="faq-static"><summary>Is this calculator result exact?</summary><div class="faq-a"><p>It is a close planning estimate. Real paychecks depend on filing status, state, pre-tax elections and benefit choices. Confirm final figures with your payroll team.</p></div></details>
       <details class="faq-static"><summary>Can I use this tool for any currency?</summary><div class="faq-a"><p>Yes. Use the currency selector — INR, USD, EUR, GBP, AED, CAD, AUD, SGD, JPY, CNY, CHF, NZD, ZAR or SAR. The math is identical; only the symbol and formatting change. The tool does not convert between currencies.</p></div></details>
       <details class="faq-static"><summary>Is my data saved or shared?</summary><div class="faq-a"><p>No. Every calculation runs entirely in your browser — nothing you type is sent to any server, stored, or shared with anyone.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.irs.gov/taxtopics/tc751" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">IRS Topic 751</a>: Social Security and Medicare withholding rates.</li>
+        <li><a href="https://www.irs.gov/publications/p505" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">IRS Publication 505</a>: how federal income tax is withheld from pay.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
   <script src="/assets/js/core.js?v=20260911-1"></script>

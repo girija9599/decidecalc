@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Markdown to HTML Converter — Live Preview, Free | DecideCalc","url":"https://www.decidecalc.com/calculators/markdown-to-html","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Convert Markdown to clean HTML instantly with live preview. Supports headings, bold, italic, lists, links, code blocks, tables, blockquotes. 100% offline in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Markdown to HTML Converter — Live Preview, Free | DecideCalc","url":"https://www.decidecalc.com/calculators/markdown-to-html","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Convert Markdown to clean HTML instantly with live preview. Supports headings, bold, italic, lists, links, code blocks, tables, blockquotes. 100% offline in your browser.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/markdown-to-html">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/markdown-to-html">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/dev">Developer Tools</a><span class="sep">/</span><span>Markdown → HTML</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -91,9 +92,43 @@
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>Not full GitHub-Flavoured Markdown:</b> this is a compact subset that covers ~95% of blog/article writing. For tables and footnotes use a full CommonMark library.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: one short note, two forms</h2>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Markdown</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">HTML</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><code>## Price list</code></td><td style="padding:8px 12px 8px 0"><code>&lt;h2&gt;Price list&lt;/h2&gt;</code></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><code>**Free delivery**</code></td><td style="padding:8px 12px 8px 0"><code>&lt;strong&gt;Free delivery&lt;/strong&gt;</code></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><code>[Contact us](/contact)</code></td><td style="padding:8px 12px 8px 0"><code>&lt;a href="/contact"&gt;Contact us&lt;/a&gt;</code></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><code>- Tea</code></td><td style="padding:8px 12px 8px 0"><code>&lt;ul&gt;&lt;li&gt;Tea&lt;/li&gt;&lt;/ul&gt;</code></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0"><code>&gt; Closed on Sunday</code></td><td style="padding:8px 12px 8px 0"><code>&lt;blockquote&gt;Closed on Sunday&lt;/blockquote&gt;</code></td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">Markdown is quicker to type and easy to read before it is converted. HTML is what the browser needs.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Steps for a blog post</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Write the post in Markdown in any notes app.</li>
+        <li>Paste it here and look at the preview.</li>
+        <li>Copy the HTML and open the "Custom HTML" or "Code" view of your editor.</li>
+        <li>Paste it there, then switch back to the normal view to check the headings and links.</li>
+      </ul>
+      <p style="margin-top:8px">Do not paste HTML in the normal visual editor. It will show the tags as text.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Why the output looks wrong</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b>A heading shows as plain text:</b> put a space after the # sign.</li>
+        <li><b>Two lines join into one:</b> leave a blank line between paragraphs.</li>
+        <li><b>A list does not start:</b> leave a blank line before the first item.</li>
+        <li><b>Stars appear in the text:</b> the opening and closing stars do not match, or there is a space just inside them.</li>
+        <li><b>A code block swallows the page:</b> the closing three backticks are missing.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Headings that help readers and search</h3>
+      <p style="margin-top:8px">Your website normally adds the page title as H1. So begin the text with ## and use ### for parts inside it. Do not jump from ## to ####. Use headings to say what comes next, such as "Documents needed", instead of "More details". This helps people who use a screen reader and people who skim on a phone.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Links and images</h3>
+      <p style="margin-top:8px">Write link text that makes sense alone, for example "see the fee table" and not "click here". For images, use the square brackets for a short description. It is read aloud to blind users and is shown if the image does not load. Check that links to your own pages start with a slash, and that links to other websites start with https.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Is it safe to paste Markdown with embedded script tags?</summary><div class="faq-a"><p>Yes — every input character is HTML-escaped first, then Markdown syntax is rebuilt into a safe subset of tags. Any &lt;script&gt; you type renders as plain text, never executes.</p></div></details>
-      <details class="faq-static"><summary>Does it support tables?</summary><div class="faq-a"><p>Not in this lightweight version. For complex tables, write the HTML by hand in the input and the converter will pass it through (after escaping, so use the raw HTML textarea to copy it).</p></div></details>
+      <details class="faq-static"><summary>Does it support tables?</summary><div class="faq-a"><p>Not in this lightweight version. Convert the rest of the text here, then add the table in HTML inside your website editor. HTML tags typed in the input are shown as plain text for safety.</p></div></details>
       <details class="faq-static"><summary>Can I use this for GitHub READMEs?</summary><div class="faq-a"><p>Yes for the common subset — headings, lists, code blocks, links and emphasis all match GitHub's rendering. Subtle differences exist in nested lists and task list checkboxes.</p></div></details>
       <details class="faq-static"><summary>Where can I paste the output?</summary><div class="faq-a"><p>Anywhere that accepts HTML — WordPress Custom HTML block, Mailchimp source view, Jekyll/Hugo static sites, your own blog template. Skip if the destination only takes Markdown.</p></div></details>
 </section>
@@ -106,7 +141,7 @@
   <script>
     DC.page = { slug: 'markdown-to-html', faqs: [
       { q: 'Is it safe to paste Markdown with embedded script tags?', a: 'Yes — every input character is HTML-escaped first, then Markdown syntax is rebuilt into a safe subset of tags. Any <script> you type renders as plain text, never executes.' },
-      { q: 'Does it support tables?', a: 'Not in this lightweight version. For complex tables, write the HTML by hand in the input and the converter will pass it through (after escaping, so use the raw HTML textarea to copy it).' },
+      { q: 'Does it support tables?', a: 'Not in this lightweight version. Convert the rest of the text here, then add the table in HTML inside your website editor. HTML tags typed in the input are shown as plain text for safety.' },
       { q: 'Can I use this for GitHub READMEs?', a: 'Yes for the common subset — headings, lists, code blocks, links and emphasis all match GitHub\'s rendering. Subtle differences exist in nested lists and task list checkboxes.' },
       { q: 'Where can I paste the output?', a: 'Anywhere that accepts HTML — WordPress Custom HTML block, Mailchimp source view, Jekyll/Hugo static sites, your own blog template. Skip if the destination only takes Markdown.' }
     ]};

@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Credit Utilization Calculator — Overall & Per-Card Ratio | DecideCalc","url":"https://www.decidecalc.com/calculators/credit-utilization-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Calculate overall and highest-card credit utilization from revolving credit limits and reported balances. Get a clear utilization band and practical next step.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Credit Utilization Calculator — Overall & Per-Card Ratio | DecideCalc","url":"https://www.decidecalc.com/calculators/credit-utilization-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Calculate overall and highest-card credit utilization from revolving credit limits and reported balances. Get a clear utilization band and practical next step.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/credit-utilization-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/credit-utilization-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb" aria-label="Breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance &amp; Tax</a><span class="sep">/</span><span>Credit Utilization Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -135,7 +136,20 @@
         <div class="result-stat"><div class="v">50%+</div><div class="k">Very high</div></div>
       </div>
     </section>
-
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: same total, different picture</h2>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Card</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Limit</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Balance</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Used</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">A</td><td style="padding:8px 12px 8px 0">₹1,00,000</td><td style="padding:8px 12px 8px 0">₹45,000</td><td style="padding:8px 12px 8px 0">45%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">B</td><td style="padding:8px 12px 8px 0">₹2,00,000</td><td style="padding:8px 12px 8px 0">₹15,000</td><td style="padding:8px 12px 8px 0">7.5%</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Total</td><td style="padding:8px 12px 8px 0">₹3,00,000</td><td style="padding:8px 12px 8px 0">₹60,000</td><td style="padding:8px 12px 8px 0">20%</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">The total looks fine, but card A is high. Paying ₹20,000 on card A brings it to 25% and the total to about 13%. The same payment on card B would leave card A at 45%.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Closing a card can raise your ratio</h3>
+      <p style="margin-top:8px">If you close card B after clearing it, your limit falls to ₹1,00,000 and the ₹45,000 on card A becomes 45% of everything you have. An old card with no yearly fee is often worth keeping open with one small bill on it.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>What is credit utilization?</summary><div class="faq-a"><p>Credit utilization is the percentage of available revolving credit that appears as a reported balance: total revolving balances divided by total revolving credit limits, multiplied by 100. Credit cards and revolving lines are typical examples.</p></div></details>
       <details class="faq-static"><summary>Does credit utilization include mortgages or other installment loans?</summary><div class="faq-a"><p>Usually no. The utilization ratio shown here is for revolving credit. Mortgages, auto loans, student loans, and other installment loans can affect a credit profile, but their remaining balance is not normally added to revolving utilization.</p></div></details>
@@ -143,6 +157,12 @@
       <details class="faq-static"><summary>Why does my highest individual card utilization matter?</summary><div class="faq-a"><p>Credit reports and scoring models may look at both total utilization and utilization on individual revolving accounts. A card carrying a large share of its own limit can be a concern even if your overall percentage is lower.</p></div></details>
       <details class="faq-static"><summary>When should I pay a card balance to lower reported utilization?</summary><div class="faq-a"><p>Reporting dates vary by issuer and bureau. Paying before a statement closes may lower the balance that is reported, but confirm the issuer's reporting practice. Always make at least the required payment by its due date.</p></div></details>
 </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.consumerfinance.gov/archive/blog/credit-score-myths-might-be-holding-you-back-improving-your-credit/" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">CFPB: credit score myths</a>: credit utilization and the under-30% guideline.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>

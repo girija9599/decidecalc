@@ -41,8 +41,46 @@
     <div class="search-box reveal d3" style="max-width:460px">
       <input id="toolSearch" class="input" type="search" placeholder="Search business tools tools…" autocomplete="off" aria-label="Search Business Tools tools">
     </div>
-    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px"></div>
+    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px">
+      <!-- list:start -->
+      <a class="tool-card" href="/calculators/gst-calculator"><h3>GST Calculator</h3><p>Calculate GST-inclusive or GST-exclusive amounts.</p></a>
+      <a class="tool-card" href="/calculators/fuel-cost-calculator"><h3>Fuel Cost Calculator</h3><p>Estimate a trip fuel cost from distance and mileage.</p></a>
+      <!-- list:end -->
+    </div>
     <p id="noResults" hidden style="color:var(--muted);margin-top:18px">No tools match your search. Try a different term or <a href="/">browse all categories</a>.</p>
+    <!-- guide:start -->
+    <section class="mt-4 card" style="max-width:none">
+      <h2>Tools for small shops and self-employed people</h2>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b><a href="/calculators/gst-calculator">GST Calculator</a></b> adds GST to a price or takes it out of a bill that already includes it. It also shows CGST and SGST, or IGST.</li>
+        <li><b><a href="/calculators/fuel-cost-calculator">Fuel Cost Calculator</a></b> tells you what a trip costs from the distance, mileage and fuel price.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: set a price that covers GST and delivery</h3>
+      <p style="margin-top:8px">You buy an item for ₹700 and want a profit of ₹200. Delivery costs ₹100. Your price before tax is ₹1,000. With GST at 18%, the customer pays ₹1,180. The ₹180 is not your income. You collect it for the government, after taking credit for the GST that you paid on your own purchases.</p>
+      <p style="margin-top:8px">If you print ₹1,000 as the final price and forget GST, the tax comes out of your own money. The real price before tax is then only 1,000 ÷ 1.18 = ₹847, and your profit falls from ₹200 to ₹47.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: is home delivery worth it?</h3>
+      <p style="margin-top:8px">A bike gives 45 km a litre and petrol costs, for example, ₹105. A trip of 12 km both ways uses 0.27 litre, or about ₹28. If a delivery person earning ₹100 an hour takes 40 minutes, add ₹67. The delivery costs about ₹95. A delivery charge of ₹40 does not cover it unless the order is large or you carry several orders at once.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Good habits for business money</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Keep business and personal money in two bank accounts.</li>
+        <li>Move the GST that you collect to a separate place so that you do not spend it.</li>
+        <li>Write down fuel, phone and internet costs on the same day.</li>
+        <li>Send invoices at once and note the due date.</li>
+        <li>Set aside money for income tax every three months. The <a href="/calculators/advance-tax-calculator">advance tax calculator</a> helps with the amount.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Other tools that business owners use</h3>
+      <p style="margin-top:8px">The <a href="/calculators/emi-calculator">EMI calculator</a> helps before a machine or shop loan. The <a href="/calculators/truck-loan-calculator">truck loan calculator</a> covers a commercial vehicle. The <a href="/calculators/business-days-calculator">business days calculator</a> helps you count payment terms, and <a href="/calculators/number-to-words">number to words</a> helps with cheques and invoices.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Common questions</h3>
+      <p style="margin-top:8px"><b>Does every business need GST registration?</b> No. It depends on turnover, the state and what you sell. Some online sellers must register earlier, so check the GST portal.</p>
+      <p style="margin-top:8px"><b>Is the GST rate the same for all goods?</b> No. Find the HSN code of your product and confirm its rate before you print a price list.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Guides on this topic</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><a href="/blog/gst-calculator-guide-india-2025">GST Calculator Guide: How to Calculate GST in India (2025)</a>: Learn GST rates, inclusive vs exclusive pricing, CGST/SGST vs IGST, and how to calculate GST for any item or service in India.</li>
+        <li><a href="/blog/how-to-calculate-percentage-increase-and-decrease">How to calculate percentage increase and decrease</a>: One formula, both directions — salary raise, stock price drop, stacked discounts, and why a 50% loss always needs a 100% gain to recover.</li>
+        <li><a href="/blog/how-to-calculate-loan-interest">How to calculate how much interest you'll pay on a loan</a>: The PMT formula, a full $35,000 car-loan worked example, amortization explained month by month, and how one extra payment saves hundreds in interest.</li>
+      </ul>
+    </section>
+    <!-- guide:end -->
   </main>
   <noscript><p style="max-width:720px;margin:40px auto;padding:0 20px">The Business Tools tool list needs JavaScript. All calculators also run 100% in your browser.</p></noscript>
   <script src="/assets/js/core.js?v=20260911-1"></script>

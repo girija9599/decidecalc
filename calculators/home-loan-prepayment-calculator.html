@@ -1,0 +1,178 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Home Loan Prepayment Calculator: Interest & Years Saved | DecideCalc</title>
+  <meta name="description" content="See how much interest a home loan prepayment saves. Compare a lump sum, extra monthly or yearly payments, and lower EMI against a shorter loan.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/home-loan-prepayment-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/home-loan-prepayment-calculator">
+  <meta property="og:title" content="Home Loan Prepayment Calculator: Interest & Years Saved | DecideCalc">
+  <meta property="og:description" content="See how much interest a home loan prepayment saves. Compare a lump sum, extra monthly or yearly payments, and lower EMI against a shorter loan.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Home Loan Prepayment Calculator: Interest & Years Saved | DecideCalc">
+  <meta name="twitter:description" content="See how much interest a home loan prepayment saves. Compare a lump sum, extra monthly or yearly payments, and lower EMI against a shorter loan.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
+  <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/home-loan-prepayment-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/home-loan-prepayment-calculator">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X2R2ZXN4Z');
+  </script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Home Loan Prepayment Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Home Loan Prepayment Calculator</h1><div class="sub">Interest saved: lower EMI or shorter loan</div></div></div>
+        <div class="calc-body">
+          <div class="field"><label for="balance">Loan amount still to be paid</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="balance" type="number" inputmode="decimal" min="0" step="10000" value="5000000" aria-describedby="h-balance"></div><div class="hint" id="h-balance">Outstanding principal from your loan statement.</div></div>
+          <div class="field"><label for="rate">Interest rate per year (%)</label>
+            <div class="input-wrap"><input class="input" id="rate" type="number" inputmode="decimal" min="0" step="any" value="8.5"></div></div>
+          <div class="field"><label for="yrs">Years left</label>
+            <div class="input-wrap"><input class="input" id="yrs" type="number" inputmode="decimal" min="0" step="1" value="20"></div></div>
+          <div class="field"><label for="mos">Extra months left</label>
+            <div class="input-wrap"><input class="input" id="mos" type="number" inputmode="decimal" min="0" step="1" value="0" aria-describedby="h-mos"></div><div class="hint" id="h-mos">For 12 years 6 months, enter 12 and 6.</div></div>
+          <h3 style="margin:22px 0 10px;font-size:1.1rem">Your prepayment</h3>
+          <div class="field"><label for="lump">One-time amount</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="lump" type="number" inputmode="decimal" min="0" step="10000" value="500000"></div></div>
+          <div class="field"><label for="lumpMonth">Pay it after how many months?</label>
+            <div class="input-wrap"><input class="input" id="lumpMonth" type="number" inputmode="decimal" min="0" step="1" value="12" aria-describedby="h-lumpMonth"></div><div class="hint" id="h-lumpMonth">Enter 1 for the next EMI.</div></div>
+          <div class="field"><label for="monthlyExtra">Extra every month</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="monthlyExtra" type="number" inputmode="decimal" min="0" step="1000" value="0"></div></div>
+          <div class="field"><label for="yearlyExtra">Extra once every year</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="yearlyExtra" type="number" inputmode="decimal" min="0" step="1000" value="0" aria-describedby="h-yearlyExtra"></div><div class="hint" id="h-yearlyExtra">A bonus, for example. Paid after every 12th EMI.</div></div>
+          <div class="field"><label for="mode">What should change?</label>
+            <select class="input" id="mode"><option value="tenure" selected>Keep the EMI, finish sooner</option><option value="emi">Lower the EMI, keep the end date</option></select></div>
+          <div class="field"><label for="charge">Prepayment charge (%)</label>
+            <div class="input-wrap"><input class="input" id="charge" type="number" inputmode="decimal" min="0" step="any" value="0" aria-describedby="h-charge"></div><div class="hint" id="h-charge">Usually 0 on floating-rate home loans to individuals.</div></div>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="button">Calculate savings</button>
+        </div>
+      </div>
+      <div class="result-panel reveal d2">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rMain">—</div><div class="lbl" id="rLbl">Interest saved</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rTime">—</div><div class="k">Loan ends sooner by</div></div>
+          <div class="result-stat"><div class="v" id="rEmi">—</div><div class="k">EMI now</div></div>
+          <div class="result-stat"><div class="v" id="rEmi2">—</div><div class="k">EMI after prepayment</div></div>
+          <div class="result-stat"><div class="v" id="rExtra">—</div><div class="k">Total prepaid</div></div>
+        </div>
+        <div class="result-actions"><button class="btn btn-accent btn-sm" id="shareBtn" type="button">Share on WhatsApp</button><button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy result</button></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">—</h4><p id="recoText"></p></div></div>
+        <div style="overflow-x:auto;margin-top:16px"><table class="breakdown"><thead><tr><th>Compare</th><th class="num" style="text-align:right">No prepayment</th><th class="num" style="text-align:right">Finish sooner</th><th class="num" style="text-align:right">Lower EMI</th></tr></thead><tbody id="steps"></tbody></table></div>
+        <p id="stepNote" style="margin-top:10px;font-size:.85rem;color:var(--muted)"></p>
+      </div>
+    </div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Worked example: ₹50 lakh at 8.5% for 20 years</h2>
+      <p style="margin-top:8px">The EMI is ₹43,391, and the total interest without any prepayment is ₹54,13,879. That is more than the loan itself. Here is what different prepayments do when the EMI stays the same:</p>
+      <div style="overflow-x:auto;margin-top:10px"><table class="breakdown"><thead><tr><th>Prepayment</th><th class="num" style="text-align:right">Interest saved</th><th class="num" style="text-align:right">Loan ends sooner by</th></tr></thead><tbody><tr><td>₹5 lakh after 1 year</td><td class="num">₹16,03,691</td><td class="num">4 years</td></tr><tr><td>₹5 lakh after 10 years</td><td class="num">₹5,71,382</td><td class="num">2 years</td></tr><tr><td>₹5,000 extra every month</td><td class="num">₹13,89,250</td><td class="num">4 years 5 months</td></tr><tr><td>One extra EMI every year</td><td class="num">₹10,29,139</td><td class="num">3 years 3 months</td></tr></tbody></table></div>
+      <p style="margin-top:8px">The same ₹5 lakh saves far more in year 1 than in year 10. Early in the loan, most of each EMI goes to interest, so every rupee of principal you clear stops many years of interest.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Lower EMI or shorter loan?</h2>
+      <p style="margin-top:8px">Take the ₹5 lakh paid after one year. If you keep the EMI at ₹43,391, the loan ends 4 years sooner and you save ₹16,03,691. If you ask the bank to cut the EMI instead, it falls to ₹38,964, but you save only ₹5,09,408.</p>
+      <ul style="margin-top:8px;padding-left:20px;line-height:1.75"><li><b>Finish sooner</b> if you can comfortably pay the current EMI. It saves the most.</li><li><b>Lower the EMI</b> if your income is uncertain, you have other loans, or your monthly budget is tight.</li><li><b>Middle path:</b> lower the EMI for safety, but keep paying the old amount in months when you can. The result is close to finishing sooner.</li></ul>
+      <p style="margin-top:8px">Tell the bank in writing which option you want, and check the new schedule. Do not assume it will pick the one that saves you more.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Prepayment charges: the RBI rule</h2>
+      <p style="margin-top:8px">For loans sanctioned or renewed on or after 1 January 2026, RBI does not allow banks and housing finance companies to charge individuals for prepaying a floating-rate loan taken for non-business use. This covers part and full prepayment, from any source of money, with no lock-in period.</p>
+      <p style="margin-top:8px">A fixed-rate loan can still have a charge. On loans that switch from fixed to floating, what matters is the rate type on the day you prepay. The charge must be written in your sanction letter and loan agreement, so check there first. If yours has one, enter it above to see the net saving.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Before you prepay</h2>
+      <ul style="margin-top:8px;padding-left:20px;line-height:1.75"><li><b>Clear costlier debt first.</b> Credit cards and personal loans usually charge much more than a home loan.</li><li><b>Keep an emergency fund.</b> Money paid into the loan is hard to take out again. Three to six months of expenses is a common target.</li><li><b>Compare with investing.</b> Prepaying an 8.5% loan is like earning a certain 8.5%. An investment must beat that after tax, and nothing is certain. Our <a href="/calculators/loan-vs-investment">loan vs investment tool</a> compares the two.</li><li><b>Check your tax benefit.</b> In the old regime, home loan interest and principal can reduce tax, so the true cost of the loan may be lower than the rate. In the new regime there is no such deduction for a home you live in.</li><li><b>Ask for proof.</b> Get a receipt and an updated repayment schedule after each prepayment.</li></ul>
+      <p style="margin-top:8px">Thinking of moving the loan for a lower rate? Compare both offers with the <a href="/calculators/home-loan-comparison">home loan comparison tool</a>, and see <a href="/blog/how-to-reduce-home-loan-emi">other ways to reduce your EMI</a>.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Method and sources</h2>
+      <p style="margin-top:8px">Checked on 29 December 2026.</p>
+      <ul style="margin-top:8px;padding-left:20px;line-height:1.75"><li>Interest is worked out monthly on the reducing balance. Extra payments are applied just after that month’s EMI, and the interest rate is assumed to stay the same.</li><li>Prepayment charge rule: <a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12878" target="_blank" rel="noopener">RBI (Pre-payment Charges on Loans) Directions, 2025</a>, reference RBI/2025-26/64, on the RBI site</li></ul>
+    </section>
+
+    <div class="note mt-4"><span id="fIcon"></span><div><b>Estimate only:</b> your lender may calculate interest daily and round the EMI, so its figures can differ slightly. A change in a floating rate will also change the result.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini" id="relatedTools"></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>Is it better to prepay early or late?</summary><div class="faq-a"><p>Early. Interest is charged on what you still owe, so a prepayment in the first few years removes interest for the whole remaining period.</p></div></details>
+      <details class="faq-static"><summary>Can the bank charge me for prepaying a home loan?</summary><div class="faq-a"><p>Not on a floating-rate loan to an individual for non-business use, if it was sanctioned or renewed on or after 1 January 2026. For older or fixed-rate loans, check your sanction letter.</p></div></details>
+      <details class="faq-static"><summary>Does one extra EMI a year really help?</summary><div class="faq-a"><p>Yes. On ₹50 lakh at 8.5% for 20 years, it ends the loan 3 years 3 months sooner and saves about ₹10,29,139.</p></div></details>
+      <details class="faq-static"><summary>Will prepayment affect my credit score?</summary><div class="faq-a"><p>Part prepayment on time does not harm it. After closing a loan, make sure the lender reports it as closed and collect your property papers and no-dues letter.</p></div></details>
+      <details class="faq-static"><summary>Should I prepay or start a SIP?</summary><div class="faq-a"><p>Prepaying gives a certain saving equal to your loan rate. A SIP may earn more over many years but can also earn less. Doing some of both is reasonable if you have an emergency fund.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20260911-1"></script>
+  <script src="/assets/js/layout.js?v=20260911-1"></script>
+  <script src="/assets/js/tools.js?v=20261229-1"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script src="/assets/js/plan-tools.js?v=20261229-1"></script>
+  <script>
+    DC.page = { slug: 'home-loan-prepayment-calculator' };
+    DC.initCalcPage();
+    const $ = function (id) { return document.getElementById(id); };
+    $('ic').innerHTML = DC.icon('home');
+    $('recoIc').innerHTML = DC.icon('target');
+    $('fIcon').innerHTML = DC.icon('shield');
+    const val = function (id) { return Math.max(0, DC.fnum($(id).value)); };
+    const set = function (id, text) { $(id).textContent = text; };
+    const row = function (cells) { return '<tr>' + cells.map(function (c, i) { return '<td' + (i ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; };
+
+    function span(m) {
+      const y = Math.floor(m / 12), k = m % 12;
+      return [y ? y + (y > 1 ? ' years' : ' year') : '', k ? k + (k > 1 ? ' months' : ' month') : ''].filter(Boolean).join(' ') || '0 months';
+    }
+    function compute() {
+      const months = Math.min(480, Math.round(val('yrs') * 12 + val('mos')));
+      if (!val('balance') || !months) {
+        ['rMain', 'rTime', 'rEmi', 'rEmi2', 'rExtra'].forEach(function (id) { set(id, '—'); });
+        $('steps').innerHTML = ''; set('stepNote', ''); set('recoTitle', 'Enter the loan amount and time left'); set('recoText', 'Both are on your loan statement or lender’s app.');
+        return;
+      }
+      const o = { balance: val('balance'), rate: Math.min(40, val('rate')), months: months, lump: val('lump'), lumpMonth: Math.max(1, Math.round(val('lumpMonth'))), monthlyExtra: val('monthlyExtra'), yearlyExtra: val('yearlyExtra'), chargePct: val('charge') };
+      const run = function (x) { return DC.planTools.prepay(Object.assign({}, o, x)); };
+      const none = run({ lump: 0, monthlyExtra: 0, yearlyExtra: 0, mode: 'tenure' }), t = run({ mode: 'tenure' }), e = run({ mode: 'emi' });
+      const pick = $('mode').value === 'emi' ? e : t;
+      const saved = Math.max(0, none.interest - pick.interest);
+      set('rMain', DC.inr(saved));
+      set('rTime', span(none.months - pick.months));
+      set('rEmi', DC.inr(none.emi));
+      set('rEmi2', DC.inr(pick.lastEmi));
+      set('rExtra', DC.inr(pick.extra));
+      const line = function (label, f) { return row([label, f(none), f(t), f(e)]); };
+      $('steps').innerHTML = line('Total interest', function (x) { return DC.inr(x.interest); }) + line('Loan ends in', function (x) { return span(x.months); }) +
+        line('Last EMI amount', function (x) { return DC.inr(x.lastEmi); }) + (val('charge') ? line('Prepayment charge', function (x) { return DC.inr(x.charge); }) : '');
+      const diff = e.interest - t.interest;
+      set('recoTitle', !pick.extra ? 'Add a prepayment to see the savings' : diff > 1 ? 'Finishing sooner saves ' + DC.inr(diff) + ' more interest' : 'Both options cost about the same');
+      set('recoText', !pick.extra ? 'Even one extra EMI a year makes a clear difference.' : 'Lowering the EMI frees up cash every month but keeps the loan running longer. Choose it only if your monthly budget needs the relief.');
+      const notes = [];
+      if (pick.charge > 0) notes.push('After the ' + DC.inr(pick.charge) + ' charge, your net saving is ' + (saved < pick.charge ? '−' : '') + DC.inr(Math.abs(saved - pick.charge)) + '.');
+      if (val('lump') && o.lumpMonth > pick.months) notes.push('The loan ends before the month you chose for the one-time amount, so that amount is not used.');
+      if (val('yrs') * 12 + val('mos') > 480) notes.push('The calculator allows up to 40 years.');
+      set('stepNote', notes.join(' '));
+    }
+    $('calcBtn').addEventListener('click', compute);
+    document.querySelectorAll('.calc-body input, .calc-body select').forEach(function (el) { el.addEventListener('input', compute); });
+    compute();
+    const summary = function () { return 'Home Loan Prepayment Calculator\n' + $('rLbl').textContent + ': ' + $('rMain').textContent + '\n' + $('recoTitle').textContent; };
+    $('shareBtn').addEventListener('click', function () { DC.shareWhatsApp(summary()); });
+    $('copyBtn').addEventListener('click', function () { DC.copyResult(summary()); });
+  </script>
+</body>
+</html>

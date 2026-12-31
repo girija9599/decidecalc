@@ -41,8 +41,54 @@
     <div class="search-box reveal d3" style="max-width:460px">
       <input id="toolSearch" class="input" type="search" placeholder="Search developer tools tools…" autocomplete="off" aria-label="Search Developer Tools tools">
     </div>
-    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px"></div>
+    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px">
+      <!-- list:start -->
+      <a class="tool-card" href="/calculators/json-formatter"><h3>JSON Formatter</h3><p>Beautify, minify &amp; validate JSON with exact error lines.</p></a>
+      <a class="tool-card" href="/calculators/base64-tool"><h3>Base64 &amp; URL Tool</h3><p>Unicode-safe Base64 + URL encoder/decoder — offline.</p></a>
+      <a class="tool-card" href="/calculators/markdown-to-html"><h3>Markdown → HTML</h3><p>GitHub-flavoured Markdown to HTML with live preview.</p></a>
+      <a class="tool-card" href="/calculators/jwt-decoder"><h3>JWT Decoder</h3><p>Decode JWT header &amp; payload — claims, expiration, issuer.</p></a>
+      <a class="tool-card" href="/calculators/hash-generator"><h3>Hash Generator</h3><p>MD5, SHA-1, SHA-256, SHA-384, SHA-512 — fully offline.</p></a>
+      <!-- list:end -->
+    </div>
     <p id="noResults" hidden style="color:var(--muted);margin-top:18px">No tools match your search. Try a different term or <a href="/">browse all categories</a>.</p>
+    <!-- guide:start -->
+    <section class="mt-4 card" style="max-width:none">
+      <h2>Small tools for daily web work</h2>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Task</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Tool</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Read an API reply or find a JSON error</td><td style="padding:8px 12px 8px 0"><a href="/calculators/json-formatter">JSON Formatter</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Encode text for a link or an API</td><td style="padding:8px 12px 8px 0"><a href="/calculators/base64-tool">Base64 and URL tool</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Turn a README or note into HTML</td><td style="padding:8px 12px 8px 0"><a href="/calculators/markdown-to-html">Markdown to HTML</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">See what is inside a login token</td><td style="padding:8px 12px 8px 0"><a href="/calculators/jwt-decoder">JWT Decoder</a></td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Check a download or compare files</td><td style="padding:8px 12px 8px 0"><a href="/calculators/hash-generator">Hash Generator</a></td></tr>
+      </tbody></table></div>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: find out why a payment call fails</h3>
+      <p style="margin-top:8px">Your shop's website calls a payment service and gets an error. Put the reply in the JSON formatter. It shows <code>"code": "invalid_token"</code>. Now decode the token. The expiry time was ten minutes ago, so the server did not refresh it. You found the cause without installing anything. Use a test token for this, not a live one.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Encoding, hashing and encryption</h3>
+      <p style="margin-top:8px">People often mix up these three words.</p>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b>Encoding</b> changes the form, and anyone can change it back. Base64 is an example. It gives no secrecy.</li>
+        <li><b>Hashing</b> makes a fixed-length fingerprint, and nobody can turn it back. It is used to check that a file has not changed.</li>
+        <li><b>Encryption</b> locks the data with a key. Only a person with the right key can read it.</li>
+      </ul>
+      <p style="margin-top:8px">Choosing the wrong one causes real leaks. A password in Base64 is an open password.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Work safely with online tools</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>These pages process text in your browser and do not send it to a server.</li>
+        <li>Even so, do not paste live keys, customer data or production tokens in any website.</li>
+        <li>Replace real names and numbers with test values before you share a sample.</li>
+        <li>If a secret was shown to others, change it. Deleting the message is not enough.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">For people who are learning</h3>
+      <p style="margin-top:8px">Take a public API, format its reply and try to name each value: string, number, list or object. Then write a short note in Markdown and convert it. These two exercises teach a lot about how websites exchange data.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Common questions</h3>
+      <p style="margin-top:8px"><b>Can the JWT decoder check the signature?</b> No. It shows the contents. Only your server, which has the key, should verify the token.</p>
+      <p style="margin-top:8px"><b>Is MD5 safe?</b> Not for passwords or signatures. It is fine for finding duplicate files. Use SHA-256 for new work.</p>
+      <p style="margin-top:8px"><b>Which hash should I store for a file check?</b> SHA-256. Save the file name, the size, the date and the hash together, so that you can check it again after a year.</p>
+      <p style="margin-top:8px"><b>Why does decoded text show strange letters?</b> The original is probably an image, a PDF or compressed data, not text.</p>
+      <p style="margin-top:8px"><b>Why does my JSON fail?</b> The usual reasons are a comma after the last item, single quotes in place of double quotes, or a missing bracket.</p>
+    </section>
+    <!-- guide:end -->
   </main>
   <noscript><p style="max-width:720px;margin:40px auto;padding:0 20px">The Developer Tools tool list needs JavaScript. All calculators also run 100% in your browser.</p></noscript>
   <script src="/assets/js/core.js?v=20260911-1"></script>

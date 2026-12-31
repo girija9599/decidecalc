@@ -57,7 +57,7 @@
   <script type="application/ld+json">
   {
     "@context": "https://schema.org",
-    "@type": "WebApplication",
+    "@type": "WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},
     "name": "Nepali Date Difference Calculator (BS)",
     "url": "https://www.decidecalc.com/calculators/nepali-date-difference-calculator",
     "applicationCategory": "UtilitiesApplication",
@@ -96,6 +96,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/datetime">Date &amp; Time</a><span class="sep">/</span><span>Nepali Date Difference Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -262,12 +263,12 @@
 
     /* ---------- BS helpers (engine: nepali-date-converter) ---------- */
     function pad(n) { return (n < 10 ? '0' : '') + n; }
-    function bsToAD(y, m, d) { return new ND(y, m, d).getAD(); } // m 0-based
+    // getAD() gives { year, month (0-based), date }, so turn it into a real Date
+    function bsToAD(y, m, d) { const a = new ND(y, m, d).getAD(); return new Date(a.year, a.month, a.date); } // m 0-based
     function adToBS(ad) { return new ND(ad).getBS(); } // {year, month(0-based), date}
     function bsDaysInMonth(y, m) {
-      const a = new ND(y, m, 1).getAD();
-      const next = (m === 11) ? new ND(y + 1, 0, 1) : new ND(y, m + 1, 1);
-      return Math.round((next.getAD() - a) / 86400000);
+      const next = (m === 11) ? bsToAD(y + 1, 0, 1) : bsToAD(y, m + 1, 1);
+      return Math.round((next - bsToAD(y, m, 1)) / 86400000);
     }
     function bsStr(y, m, d) { return d + ' ' + BS_MONTHS[m] + ' ' + y; }
     function adStr(ad) { return ad.toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
@@ -280,8 +281,9 @@ function buildDayOptions(prefix) {
       const y = parseInt($(prefix + 'Year').value) || 2080;
       const m = parseInt($(prefix + 'Month').value) || 0;
       const ds = $(prefix + 'Day');
+      const keep = parseInt(ds.value) || 1;
       let days = 31;
-      try { days = bsDaysInMonth(y, m); } catch (e) { days = 31; }
+      try { days = bsDaysInMonth(y, m); } catch (e) { days = 30; }
       ds.innerHTML = '';
       for (let i = 1; i <= days; i++) { 
         const o = document.createElement('option'); 
@@ -289,32 +291,25 @@ function buildDayOptions(prefix) {
         o.textContent = String(i); 
         ds.appendChild(o); 
       }
+      ds.value = String(Math.min(keep, days));
     }
 
     /* ---------- populate selects ---------- */
     (function init() {
       const nowBS = new ND(new Date()).getBS();
       ['s', 'e'].forEach(function (p) {
-        const ys = $(p + 'Year'), ms = $(p + 'Month'), ds = $(p + 'Day');
+        const ys = $(p + 'Year'), ms = $(p + 'Month');
         // Populate Years
         BS_YEARS.forEach(function (y) { const o = document.createElement('option'); o.value = String(y); o.textContent = String(y); ys.appendChild(o); });
         // Populate Months
         BS_MONTHS.forEach(function (name, idx) { const o = document.createElement('option'); o.value = String(idx); o.textContent = name; ms.appendChild(o); });
-        // Populate Days 1-31 (will rebuild on month change)
-        for (let i = 1; i <= 31; i++) { const o = document.createElement('option'); o.value = String(i); o.textContent = String(i); ds.appendChild(o); }
       });
       // defaults: start 15 Baisakh 2080, end today
-      $('sYear').value = '2080'; $('sMonth').value = '0';
+      $('sYear').value = '2080'; $('sMonth').value = '0'; buildDayOptions('s');
       $('sDay').value = '15';
-      $('eYear').value = String(nowBS.year); $('eMonth').value = String(nowBS.month);
+      $('eYear').value = String(nowBS.year); $('eMonth').value = String(nowBS.month); buildDayOptions('e');
       $('eDay').value = String(nowBS.date);
     })();
-
-    // Rebuild days when month changes
-    ['s', 'e'].forEach(function (p) {
-      $(p + 'Year').addEventListener('change', function () { buildDayOptions(p); });
-      $(p + 'Month').addEventListener('change', function () { buildDayOptions(p); });
-    });
 
     /* ---------- read current dates ---------- */
     function readDate(prefix) {
@@ -434,19 +429,22 @@ function buildDayOptions(prefix) {
         const origMonths = Math.max(1, Math.round(fnumv('tenureVal') * (document.getElementById('tenureUnit').value === 'years' ? 12 : 1)));
         const origLabel = document.getElementById('tenureUnit').value === 'years' ? (origMonths / 12) + ' Years' : origMonths + ' Months';
         const loanEndAD = addMonthsAD(startAD, origMonths);
-        const loanEndBS = adToBS(loanEndAD);
-        const rem = diffBS({ year: e.bs.year, month: e.bs.month, date: e.bs.date }, { year: loanEndBS.year, month: loanEndBS.month, date: loanEndBS.date });
+        // The BS calendar data ends at BS 2090, so longer loans show the end date in AD only.
+        let loanEndBS = null;
+        try { loanEndBS = adToBS(loanEndAD); } catch (err) { loanEndBS = null; }
+        const loanEndBSText = loanEndBS ? fmtBS(loanEndBS) : 'After BS 2090 (see AD date)';
+        const rem = loanEndBS ? diffBS({ year: e.bs.year, month: e.bs.month, date: e.bs.date }, { year: loanEndBS.year, month: loanEndBS.month, date: loanEndBS.date }) : diffAD(endAD, loanEndAD);
         const remNegative = loanEndAD < endAD;
         $('rOrig').textContent = origLabel;
         $('rElapsed').textContent = diff.y + 'y ' + diff.m + 'm ' + diff.d + 'd';
         $('rRemain').textContent = remNegative ? 'Completed' : rem.y + 'y ' + rem.m + 'm ' + rem.d + 'd';
-        $('rLoanEnd').textContent = remNegative ? '—' : fmtBS(loanEndBS);
-        $('cLoanEndBS').textContent = remNegative ? '—' : fmtBS(loanEndBS);
+        $('rLoanEnd').textContent = remNegative ? '—' : loanEndBS ? fmtBS(loanEndBS) : fmtAD(loanEndAD);
+        $('cLoanEndBS').textContent = remNegative ? '—' : loanEndBSText;
         $('cLoanEndAD').textContent = remNegative ? '—' : fmtAD(loanEndAD);
         result.originalTenure = origLabel;
         result.elapsed = diff.y + 'y ' + diff.m + 'm ' + diff.d + 'd';
         result.remaining = remNegative ? 'Completed' : rem.y + 'y ' + rem.m + 'm ' + rem.d + 'd';
-        result.loanEndBS = remNegative ? '—' : fmtBS(loanEndBS);
+        result.loanEndBS = remNegative ? '—' : loanEndBSText;
         result.loanEndAD = remNegative ? '—' : fmtAD(loanEndAD);
       }
       calc = result;
@@ -491,9 +489,11 @@ function buildDayOptions(prefix) {
       const bsMode = document.querySelector('[name="calSystem"]').value === 'bs';
       if (bsMode) {
         const y = $('sYear').value, m = $('sMonth').value, d = $('sDay').value;
-        $('sYear').value = $('eYear').value; $('sMonth').value = $('eMonth').value; $('sDay').value = $('eDay').value;
-        $('eYear').value = y; $('eMonth').value = m; $('eDay').value = d;
+        const ed = $('eDay').value;
+        $('sYear').value = $('eYear').value; $('sMonth').value = $('eMonth').value;
+        $('eYear').value = y; $('eMonth').value = m;
         buildDayOptions('s'); buildDayOptions('e');
+        $('sDay').value = ed; $('eDay').value = d;
       } else {
         const v = $('sDateAD').value; $('sDateAD').value = $('eDateAD').value; $('eDateAD').value = v;
       }

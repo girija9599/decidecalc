@@ -37,6 +37,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Laptop EMI Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -105,6 +106,13 @@
       <details class="faq-static"><summary>Can students get laptops on EMI without a credit card?</summary><div class="faq-a"><p>Yes. Bajaj Finserv's EMI Network Card, HomeCredit and store-financing desks approve students and first earners with Aadhaar + PAN + bank details, usually with a co-applicant if income is low. Education-focused NBFCs and some college tie-ups also offer deferred-payment schemes where repayment starts after course completion — check if your institution partners with one.</p></div></details>
       <details class="faq-static"><summary>What tenure is best for a laptop EMI?</summary><div class="faq-a"><p>6–12 months if the offer is no-cost; 12 months at most if you're paying regular interest. Laptops lose value fast (about 30–40% in year one), and a 24–36 month plan means paying interest on a machine that's already outdated. The only exception: a high-end gaming or creator laptop you genuinely plan to use 4+ years.</p></div></details>
       <details class="faq-static"><summary>Does laptop EMI affect my credit score?</summary><div class="faq-a"><p>Yes — consumer-durable loans and card EMIs are reported to CIBIL. Timely EMIs build a positive history; missed ones cut the score and can block future loan approvals. Also note that a running laptop EMI counts in your monthly obligations when a bank assesses your next big loan application (FOIR check).</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.rbi.org.in/Scripts/BS_ViewMasDirections.aspx?id=13155" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Credit Card Directions, 2025</a>: rules on minimum amount due, interest, late charges and card EMIs.</li>
+        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
@@ -210,6 +218,7 @@
     });
 
     compute();
+    if (!window.Chart) window.addEventListener('load', compute); // chart library loads deferred
   </script>
 </body>
 </html>

@@ -4,20 +4,20 @@
   <meta charset="UTF-8">
   <meta name="google-adsense-account" content="ca-pub-3027138458482943">
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>HRA Calculator — House Rent Allowance Exemption (Section 10(13A)) | DecideCalc</title>
-  <meta name="description" content="Free HRA exemption calculator using the actual Section 10(13A) three-rule minimum. Old regime only — tells you which of the three rules applies and the exact exemption.">
+  <title>HRA Calculator — House Rent Allowance Exemption FY 2026-27 | DecideCalc</title>
+  <meta name="description" content="Free HRA exemption calculator with the three-rule minimum and the new 8-city 50% list from 1 April 2026. Old regime only: see which rule applies and the exact exemption.">
   <meta property="og:type" content="website">
   <meta property="og:site_name" content="DecideCalc">
-  <meta property="og:title" content="HRA Calculator — House Rent Allowance Exemption (Section 10(13A)) | DecideCalc">
-  <meta property="og:description" content="Free HRA exemption calculator using the actual Section 10(13A) three-rule minimum. Old regime only — tells you which of the three rules applies and the exact exemption.">
+  <meta property="og:title" content="HRA Calculator — House Rent Allowance Exemption FY 2026-27 | DecideCalc">
+  <meta property="og:description" content="Free HRA exemption calculator with the three-rule minimum and the new 8-city 50% list from 1 April 2026. Old regime only: see which rule applies and the exact exemption.">
   <meta property="og:url" content="https://www.decidecalc.com/calculators/hra-calculator">
   <meta property="og:image" content="https://www.decidecalc.com/assets/img/og.png">
   <meta property="og:image:width" content="1200">
   <meta property="og:image:height" content="630">
   <meta property="og:locale" content="en_IN">
   <meta name="twitter:card" content="summary_large_image">
-  <meta name="twitter:title" content="HRA Calculator — House Rent Allowance Exemption (Section 10(13A)) | DecideCalc">
-  <meta name="twitter:description" content="Free HRA exemption calculator using the actual Section 10(13A) three-rule minimum. Old regime only — tells you which of the three rules applies and the exact exemption.">
+  <meta name="twitter:title" content="HRA Calculator — House Rent Allowance Exemption FY 2026-27 | DecideCalc">
+  <meta name="twitter:description" content="Free HRA exemption calculator with the three-rule minimum and the new 8-city 50% list from 1 April 2026. Old regime only: see which rule applies and the exact exemption.">
   <meta name="twitter:image" content="https://www.decidecalc.com/assets/img/og.png">
 
   <link rel="canonical" href="https://www.decidecalc.com/calculators/hra-calculator">
@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"HRA Calculator — House Rent Allowance Exemption (Section 10(13A)) | DecideCalc","url":"https://www.decidecalc.com/calculators/hra-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free HRA exemption calculator using the actual Section 10(13A) three-rule minimum. Old regime only — tells you which of the three rules applies and the exact exemption.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"HRA Calculator — House Rent Allowance Exemption FY 2026-27 | DecideCalc","url":"https://www.decidecalc.com/calculators/hra-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free HRA exemption calculator with the three-rule minimum and the new 8-city 50% list from 1 April 2026. Old regime only: see which rule applies and the exact exemption.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/hra-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/hra-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,10 +46,11 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>HRA Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
-        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>HRA Exemption Calculator</h1><div class="sub">Section 10(13A) — old tax regime only</div></div></div>
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>HRA Exemption Calculator</h1><div class="sub">FY 2026-27 rules (earlier Section 10(13A)) — old tax regime only</div></div></div>
         <div class="calc-body">
           <div class="field"><label>Basic salary (monthly, ₹)</label>
             <div class="range-out"><span class="range-val" id="out-basic">₹50,000</span></div>
@@ -66,10 +67,10 @@
           </div>
           <input type="hidden" name="metro" value="no">
           <div class="segmented" id="metro" data-target="metro">
-            <button type="button" data-value="yes" title="Delhi, Mumbai, Chennai, Kolkata">Metro city (50%)</button>
-            <button type="button" data-value="no" class="active" title="Other cities">Non-metro (40%)</button>
+            <button type="button" data-value="yes" title="Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune, Ahmedabad">50% city (8 cities)</button>
+            <button type="button" data-value="no" class="active" title="All other places, including Gurugram and Noida">Other city (40%)</button>
           </div>
-          <div style="height:8px"></div>
+          <p style="margin:8px 0;font-size:.82rem;color:var(--muted)">50% cities from 1 April 2026: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. For rent paid up to March 2026, only the first four count as 50% cities.</p>
           <button class="btn btn-primary btn-block" id="calcBtn">Calculate Exemption</button>
         </div>
       </div>
@@ -94,20 +95,40 @@
     <section class="mt-4 card reveal" style="max-width:none">
       <h2>Key reminders for HRA</h2>
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
-        <li><b>Old regime only:</b> HRA exemption isn't available under the new tax regime (post FY2023-24)</li>
+        <li><b>Old regime only:</b> HRA exemption isn't available under the new tax regime</li>
         <li><b>Landlord PAN mandatory:</b> if annual rent > ₹1 lakh</li>
         <li><b>Rent through bank/UPI:</b> never cash — IT department actively queries cash rentals</li>
         <li><b>Living with parents:</b> legally rent to parents, get rent receipts, parents declare the income — works if they're in a lower tax slab</li>
       </ul>
       <div class="note mt-2"><span id="fIcon"></span><div><b>The three-rule formula:</b> exemption = min(actual HRA, 50/40% of basic+DA, rent−10% of basic+DA). Most people don't know which rule bites them. If Rule 3 is lowest, your rent is too cheap relative to your salary.</div></div>
     </section>
+    <!-- guide:start -->
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Example: which of the three limits applies?</h2>
+      <p style="margin-top:8px">Basic + DA is ₹50,000, HRA is ₹22,000 and rent is ₹20,000 a month in Pune.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Limit</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Per month</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">HRA received</td><td style="padding:8px 12px 8px 0">₹22,000</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Rent minus 10% of basic + DA</td><td style="padding:8px 12px 8px 0">₹15,000</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">50% of basic + DA</td><td style="padding:8px 12px 8px 0">₹25,000</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">The smallest is ₹15,000, so ₹15,000 is exempt and ₹7,000 is taxed. Over a year that is ₹1,80,000 exempt. If the rent rises to ₹27,000, the second limit becomes ₹22,000 and the full HRA is exempt. Rent above that gives no more tax benefit.</p>
+    </section>
+    <!-- guide:end -->
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
-      <details class="faq-static"><summary>Can I claim HRA if I work from home (parents' house)?</summary><div class="faq-a"><p>Yes — pay rent to your parents via bank/UPI, get signed rent receipts, and they declare it as rental income under "Income from House Property". They get 30% standard deduction, and if their total income is below ₹2.5L, effectively zero tax on the whole scheme.</p></div></details>
-      <details class="faq-static"><summary>What is the metro list?</summary><div class="faq-a"><p>Only 4 cities qualify for 50%: Delhi, Mumbai, Chennai, Kolkata. Everywhere else (Bengaluru, Hyderabad, Pune, Gurugram, Noida, NCR satellites) is treated as non-metro at 40%. NCR municipalities do NOT get metro status.</p></div></details>
+      <details class="faq-static"><summary>Can I claim HRA if I work from home (parents' house)?</summary><div class="faq-a"><p>Yes, if you really pay the rent. Pay your parents via bank/UPI, get signed rent receipts, and they declare it as rental income. They get a 30% standard deduction on it. From FY 2026-27 employees also have to tell the employer their relationship with the landlord.</p></div></details>
+      <details class="faq-static"><summary>Which cities get the 50% HRA limit?</summary><div class="faq-a"><p>From 1 April 2026 (Tax Year 2026-27), eight cities get the 50% limit: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. All other places, including Gurugram, Noida and other NCR towns, stay at 40%. For FY 2025-26 and earlier only Delhi, Mumbai, Kolkata and Chennai had the 50% limit.</p></div></details>
       <details class="faq-static"><summary>I pay rent but my company doesn't give HRA — can I still claim?</summary><div class="faq-a"><p>No HRA exemption without HRA component in salary. But Section 80GG allows a deduction up to ₹60,000/yr (₹5,000/mo) for rent paid — available to both salaried-without-HRA and self-employed people. Conditions: no house owned in the same city, no HRA in salary, and you/spouse/minor child doesn't own property where you work.</p></div></details>
       <details class="faq-static"><summary>What if rent changes mid-year?</summary><div class="faq-a"><p>Compute the exemption rule-by-rule for each period HRA rules changed, then sum. Most payroll software handles this automatically when you update rent declarations; manual computation is needed only if the employer missed an update.</p></div></details>
-      <details class="faq-static"><summary>Which HRA rule gives the exemption?</summary><div class="faq-a"><p>The exemption is the LEAST of three numbers: actual HRA received, rent paid minus 10% of basic+DA, or 50%/40% of basic+DA (metro/non-metro). Payroll applies all three and exempts the smallest - which is why raises in rent receipts stop helping once another rule caps out.</p></div></details>
+      <details class="faq-static"><summary>Which HRA rule gives the exemption?</summary><div class="faq-a"><p>The exemption is the LEAST of three numbers: actual HRA received, rent paid minus 10% of basic+DA, or 50%/40% of basic+DA (eight listed cities / all others). Payroll applies all three and exempts the smallest, which is why higher rent receipts stop helping once another rule caps out.</p></div></details>
       <details class="faq-static"><summary>Do I need the landlord PAN?</summary><div class="faq-a"><p>Yes, if annual rent exceeds ₹1,00,000. Many employers also ask for rent receipts and, increasingly, the landlord declaration during proof submission. Fake receipts are a tax-notice risk: landlords must declare the rent as income, and mismatches show up in AIS data.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%201_Validation%20Rules_AY%202026-27.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Income Tax Department: ITR-1 validation rules, AY 2026-27 (PDF)</a>: the three-limit HRA formula and the standard deduction. It covers the year up to March 2026, so its 50% city list is the older one.</li>
+        <li><a href="https://www.newsonair.gov.in/bulletins-detail/aaj-savere-669/" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">News On AIR, 12 February 2026</a>: the draft Income-tax Rules 2026 that proposed the 50% limit for more cities, including Bengaluru, Hyderabad and Pune. We could not open the final rule (Rule 279) on the department’s site, so check it before you file.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
@@ -117,8 +138,8 @@
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'hra-calculator', faqs: [
-      { q: 'Can I claim HRA if I work from home (parents\' house)?', a: 'Yes — pay rent to your parents via bank/UPI, get signed rent receipts, and they declare it as rental income under \"Income from House Property\". They get 30% standard deduction, and if their total income is below ₹2.5L, effectively zero tax on the whole scheme.' },
-      { q: 'What is the metro list?', a: 'Only 4 cities qualify for 50%: Delhi, Mumbai, Chennai, Kolkata. Everywhere else (Bengaluru, Hyderabad, Pune, Gurugram, Noida, NCR satellites) is treated as non-metro at 40%. NCR municipalities do NOT get metro status.' },
+      { q: 'Can I claim HRA if I work from home (parents\' house)?', a: 'Yes, if you really pay the rent. Pay your parents via bank/UPI, get signed rent receipts, and they declare it as rental income. They get a 30% standard deduction on it. From FY 2026-27 employees also have to tell the employer their relationship with the landlord.' },
+      { q: 'Which cities get the 50% HRA limit?', a: 'From 1 April 2026 (Tax Year 2026-27), eight cities get the 50% limit: Mumbai, Delhi, Kolkata, Chennai, Bengaluru, Hyderabad, Pune and Ahmedabad. All other places, including Gurugram, Noida and other NCR towns, stay at 40%. For FY 2025-26 and earlier only Delhi, Mumbai, Kolkata and Chennai had the 50% limit.' },
       { q: 'I pay rent but my company doesn\'t give HRA — can I still claim?', a: 'No HRA exemption without HRA component in salary. But Section 80GG allows a deduction up to ₹60,000/yr (₹5,000/mo) for rent paid — available to both salaried-without-HRA and self-employed people. Conditions: no house owned in the same city, no HRA in salary, and you/spouse/minor child doesn\'t own property where you work.' },
       { q: 'What if rent changes mid-year?', a: 'Compute the exemption rule-by-rule for each period HRA rules changed, then sum. Most payroll software handles this automatically when you update rent declarations; manual computation is needed only if the employer missed an update.' }
     ]};
@@ -169,7 +190,7 @@
         text = 'Rent minus 10% of basic is ' + DC.compact(Math.max(0, rent*12 - base*0.10)) + '. Either increase rent or negotiate a higher HRA in your salary structure.';
       } else if (exemption === r3) {
         title = 'Rule 3 bites — your rent is the bottleneck';
-        text = 'You receive ' + DC.compact(r1) + ' HRA, but only ' + DC.compact(r3) + ' is exempt because rent is the smallest of the three. Paying more rent (or shifting to a metro for the 50% rule) would increase the exemption.';
+        text = 'You receive ' + DC.compact(r1) + ' HRA, but only ' + DC.compact(r3) + ' is exempt because rent is the smallest of the three. Paying more rent would increase the exemption.';
       } else if (exemption === r2) {
         title = 'Rule 2 caps you — the ' + (isMetro?'50':'40') + '% ceiling';
         text = 'HRA exemption is stuck at ' + DC.compact(r2) + ' regardless of higher rent. This usually happens for very high basic salaries with moderate rents.';

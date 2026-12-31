@@ -41,8 +41,53 @@
     <div class="search-box reveal d3" style="max-width:460px">
       <input id="toolSearch" class="input" type="search" placeholder="Search education tools tools…" autocomplete="off" aria-label="Search Education Tools tools">
     </div>
-    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px"></div>
+    <div class="grid grid-3" id="toolsGrid" style="margin-top:26px">
+      <!-- list:start -->
+      <a class="tool-card" href="/calculators/percentage-calculator"><h3>Percentage Calculator</h3><p>X% of Y, what %, % change &amp; discounts — four modes in one.</p></a>
+      <a class="tool-card" href="/calculators/cgpa-calculator"><h3>CGPA Calculator</h3><p>Credit-weighted CGPA + % conversion for Indian universities.</p></a>
+      <a class="tool-card" href="/calculators/marks-percentage-calculator"><h3>Marks to Percentage</h3><p>Simple total or subject-wise marks-to-percentage conversion.</p></a>
+      <!-- list:end -->
+    </div>
     <p id="noResults" hidden style="color:var(--muted);margin-top:18px">No tools match your search. Try a different term or <a href="/">browse all categories</a>.</p>
+    <!-- guide:start -->
+    <section class="mt-4 card" style="max-width:none">
+      <h2>Tools for marks, grades and forms</h2>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><b><a href="/calculators/percentage-calculator">Percentage Calculator</a></b> finds a percentage, a change between two numbers or a price after a discount.</li>
+        <li><b><a href="/calculators/marks-percentage-calculator">Marks to Percentage</a></b> changes total marks into a percentage and grade.</li>
+        <li><b><a href="/calculators/cgpa-calculator">CGPA Calculator</a></b> joins semester grades with their credits and converts CGPA into a percentage.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Example: a student applying to college</h3>
+      <p style="margin-top:8px">Riya scored 451 out of 500 in Class 12. That is 90.2%. One college uses the best four subjects, where she has 372 out of 400, or 93%. Both numbers are correct, but each belongs in a different form. She writes down the rule of every college next to the percentage that it asks for.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Percentage, percentile and CGPA</h3>
+      <div style="overflow-x:auto;margin-top:10px"><table style="width:100%;border-collapse:collapse;font-size:.92rem;color:var(--text-soft)">
+      <thead><tr style="color:var(--text);border-bottom:2px solid var(--border)"><th scope="col" style="padding:8px 12px 8px 0;text-align:left">Term</th><th scope="col" style="padding:8px 12px 8px 0;text-align:left">What it means</th></tr></thead><tbody>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Percentage</td><td style="padding:8px 12px 8px 0">Your marks out of the total</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">Percentile</td><td style="padding:8px 12px 8px 0">The share of students who scored below you or the same as you</td></tr>
+      <tr style="border-bottom:1px solid var(--border)"><td style="padding:8px 12px 8px 0">CGPA</td><td style="padding:8px 12px 8px 0">The average of your grade points, weighted by credits</td></tr>
+      </tbody></table></div>
+      <p style="margin-top:8px">A 95 percentile does not mean 95% marks. In a hard exam, 60% marks can bring a very high percentile. Never convert one into the other.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Plan the cost of studying</h3>
+      <p style="margin-top:8px">Marks are one part of the plan, and money is the other. Add fees, hostel, books and travel for the full course, not only for the first year. If the total is ₹8 lakh and the family has ₹5 lakh, the gap is ₹3 lakh. Look for scholarships first. Then see the EMI in the <a href="/calculators/student-loan-calculator">student loan calculator</a>. A family with a few years left can use the <a href="/calculators/savings-goal-calculator">savings goal calculator</a>.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Avoid errors in forms</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li>Use the conversion rule that is printed by your board or university.</li>
+        <li>Give two decimals and do not round up to pass a cutoff.</li>
+        <li>Check if the form wants all subjects or the best of five.</li>
+        <li>Keep a photo of the marksheet with the form.</li>
+      </ul>
+      <h3 class="mt-3" style="font-size:1.2rem">Common questions</h3>
+      <p style="margin-top:8px"><b>Is CGPA × 9.5 correct for every university?</b> No. It was used by CBSE for its old grade system. Many universities have their own formula.</p>
+      <p style="margin-top:8px"><b>Do practical marks count?</b> Yes, if they are part of the subject total on your marksheet.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Guides on this topic</h3>
+      <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft);list-style:disc">
+        <li><a href="/blog/how-to-calculate-percentage-increase-and-decrease">How to calculate percentage increase and decrease</a>: One formula, both directions — salary raise, stock price drop, stacked discounts, and why a 50% loss always needs a 100% gain to recover.</li>
+        <li><a href="/blog/how-to-calculate-student-loan-interest">How to calculate student loan interest (daily accrual)</a>: The daily accrual formula, why unsubsidized loans grow during school, IDR plan caps, and the true 10-year cost of $30,000 at 5.5%.</li>
+        <li><a href="/blog/how-to-calculate-a-discount">How to calculate a discount: sale price, savings &amp; original price</a>: Three formulas: find the final price after any percent-off tag, calculate exactly what you saved, or reverse-engineer the original price from a sale sticker.</li>
+        <li><a href="/blog/how-to-calculate-savings-rate">How to calculate your savings rate (and hit FIRE targets)</a>: Gross vs net income, what counts as savings, the employer match, and the FIRE benchmarks: 15% → 43 yrs, 50% → 17 yrs, 75% → 7 yrs.</li>
+      </ul>
+    </section>
+    <!-- guide:end -->
   </main>
   <noscript><p style="max-width:720px;margin:40px auto;padding:0 20px">The Education Tools tool list needs JavaScript. All calculators also run 100% in your browser.</p></noscript>
   <script src="/assets/js/core.js?v=20260911-1"></script>

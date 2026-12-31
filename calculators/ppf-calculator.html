@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"PPF Calculator — 15-Year PPF Maturity & Returns | DecideCalc","url":"https://www.decidecalc.com/calculators/ppf-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"India PPF calculator. ₹1.5L yearly, 7.1% interest, EEE tax status — see maturity value, year-wise balance and withdrawal rules at year 7 and 15.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"PPF Calculator — 15-Year PPF Maturity & Returns | DecideCalc","url":"https://www.decidecalc.com/calculators/ppf-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"India PPF calculator. ₹1.5L yearly, 7.1% interest, EEE tax status — see maturity value, year-wise balance and withdrawal rules at year 7 and 15.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/ppf-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/ppf-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>PPF Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -69,7 +70,7 @@
           <div class="result-stat"><div class="v" id="rInv">₹0</div><div class="k">Total invested</div></div>
           <div class="result-stat"><div class="v" id="rInt" style="color:var(--accent-600)">₹0</div><div class="k">Interest earned</div></div>
           <div class="result-stat"><div class="v" id="rYrs">15 yrs</div><div class="k">Locked horizon</div></div>
-          <div class="result-stat"><div class="v" id="rTax">₹0</div><div class="k">Est. tax saved (30% slab)</div></div>
+          <div class="result-stat"><div class="v" id="rTax">₹0</div><div class="k">Est. tax saved (old regime, 30% slab)</div></div>
         </div>
         <div class="chart-wrap"><canvas id="ppfChart"></canvas></div>
         <div class="result-actions"><button class="btn btn-accent btn-sm" id="shareBtn">Share on WhatsApp</button><button class="btn btn-ghost btn-sm" id="copyBtn">Copy result</button></div>
@@ -131,6 +132,13 @@
       <details class="faq-static"><summary>What happens at year 15 if I need money?</summary><div class="faq-a"><p>You can withdraw 100% of the balance including interest, or extend (with/without further deposits) in 5-year blocks. Withdrawal ability of 60% can be exercised during extension.</p></div></details>
       <details class="faq-static"><summary>Is an NRI allowed to keep a PPF account?</summary><div class="faq-a"><p>An NRI cannot open a new PPF account. Existing accounts continue until maturity — but cannot be extended once you become an NRI.</p></div></details>
     </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=169" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">National Savings Institute: Public Provident Fund Scheme, 2019</a>: deposit limits, the 15-year term, extensions, loans and withdrawals.</li>
+        <li><a href="https://www.nsiindia.gov.in/InternalPage.aspx?Id_Pk=132" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">National Savings Institute, Ministry of Finance</a>: current and past interest rates for PPF, NSC, KVP, Sukanya Samriddhi, SCSS, recurring and time deposits.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
+    </section>
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
@@ -162,7 +170,7 @@
       const interest = bal - invested;
       // Tax saved depends on your marginal slab (10%/20%/30%) AND on tenure (deduction caps at ₹1.5L/yr under 80C).
       // Conservative: assume 30% on ₹1.5L of annual deduction = ₹45,000/yr.
-      const simpleTax = Math.min(45000, annual * 0.30) * 15; // 15 yr old-regime assumption
+      const simpleTax = Math.min(45000, annual * 0.30) * yrs; // old regime only, 30% slab, before cess
 
       document.getElementById('rMat').textContent = DC.compact(bal);
       document.getElementById('rInv').textContent = DC.compact(invested);
@@ -172,7 +180,7 @@
 
       const title = document.getElementById('recoTitle'), txt = document.getElementById('recoText');
       title.textContent = 'EEE — tax-free maturity';
-      txt.textContent = yrs > 15 ? 'After 15 yrs extend in 5-yr blocks; you can also stop contributing and still earn interest. Run with 20-yr horizon to see the power of tax-free compounding.' : '15 years EEE locks in tax-free compounding. Maximise ₹1.5L/yr (esp Apr-early) — the 7.1% interest + ₹3.6+L tax saved add up to a debt-beating guaranteed return.';
+      txt.textContent = yrs > 15 ? 'After 15 yrs extend in 5-yr blocks; you can also stop contributing and still earn interest. Run with 20-yr horizon to see the power of tax-free compounding.' : '15 years EEE locks in tax-free compounding. Maximise ₹1.5L/yr (esp Apr-early) — interest is tax-free in both regimes, and the deposit deduction works only in the old tax regime.';
 
       DC.makeChart('ppfChart', {
         type: 'line',
@@ -185,7 +193,7 @@
     compute();
 
     document.getElementById('shareBtn').addEventListener('click', function () { DC.shareWhatsApp('PPF calc: maturity ' + document.getElementById('rMat').textContent + ', interest ' + document.getElementById('rInt').textContent + ' — try DecideCalc!'); });
-    document.getElementById('copyBtn').addEventListener('click', function () { DC.copyResult('PPF Results\nInvested: ' + document.getElementById('rInv').textContent + '\nInterest: ' + document.getElementById('rInt').textContent + '\nMaturity: ' + document.getElementById('rMat').textContent + '\nEstimated 30% tax saved (15 yrs): ' + document.getElementById('rTax').textContent); });
+    document.getElementById('copyBtn').addEventListener('click', function () { DC.copyResult('PPF Results\nInvested: ' + document.getElementById('rInv').textContent + '\nInterest: ' + document.getElementById('rInt').textContent + '\nMaturity: ' + document.getElementById('rMat').textContent + '\nEstimated tax saved (old regime, 30% slab): ' + document.getElementById('rTax').textContent); });
   </script>
 </body>
 </html>

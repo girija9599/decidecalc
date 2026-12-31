@@ -32,7 +32,7 @@
 <link rel="stylesheet" href="/assets/css/main.css?v=20260913-7">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Brokerage Calculator — Zerodha, Groww, Angel One, Upstox Trade Cost | DecideCalc","url":"https://www.decidecalc.com/calculators/brokerage-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free brokerage calculator for Indian stock traders. Equity delivery, intraday, F&O — full cost breakdown: brokerage, STT, GST, stamp duty, SEBI charges, exchange txn fees.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Brokerage Calculator — Zerodha, Groww, Angel One, Upstox Trade Cost | DecideCalc","url":"https://www.decidecalc.com/calculators/brokerage-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free brokerage calculator for Indian stock traders. Equity delivery, intraday, F&O — full cost breakdown: brokerage, STT, GST, stamp duty, SEBI charges, exchange txn fees.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
 <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/brokerage-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/brokerage-calculator">
     <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -46,6 +46,7 @@
 <body>
   <main class="container" style="padding-top:30px;padding-bottom:60px">
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance & Tax</a><span class="sep">/</span><span>Brokerage Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Written by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
 
     <div class="calc-layout">
       <div class="calc-shell reveal">
@@ -55,15 +56,16 @@
           <div class="segmented" id="segment" data-target="segment">
             <button type="button" data-value="delivery" class="active">Delivery</button>
             <button type="button" data-value="intraday">Intraday</button>
-            <button type="button" data-value="fo">Futures/Options</button>
+            <button type="button" data-value="futures">Futures</button>
+            <button type="button" data-value="options">Options</button>
           </div>
-          <div class="field" style="margin-top:14px"><label>Buy price (₹)</label>
+          <div class="field" style="margin-top:14px"><label>Buy price (₹) — premium for options</label>
             <input class="input" id="buy" type="number" min="0.05" step="0.05" value="1000">
           </div>
-          <div class="field"><label>Sell price (₹)</label>
+          <div class="field"><label>Sell price (₹) — premium for options</label>
             <input class="input" id="sell" type="number" min="0.05" step="0.05" value="1050">
           </div>
-          <div class="field"><label>Quantity (shares / lots)</label>
+          <div class="field"><label>Quantity (shares, or lots × lot size)</label>
             <input class="input" id="qty" type="number" min="1" step="1" value="50">
           </div>
           <input type="hidden" name="broker" value="zerodha">
@@ -71,7 +73,11 @@
             <button type="button" data-value="zerodha" class="active">Zerodha</button>
             <button type="button" data-value="groww">Groww</button>
             <button type="button" data-value="upstox">Upstox</button>
-            <button type="button" data-value="full">Full-service (0.5%)</button>
+            <button type="button" data-value="other">Other broker</button>
+          </div>
+          <div id="otherWrap" style="display:none;margin-top:12px">
+            <div class="field"><label>Your broker's rate (% of order value)</label><input class="input" id="oPct" type="number" min="0" max="5" step="0.005" value="0.5"></div>
+            <div class="field"><label>Maximum brokerage per order (₹) — 0 if there is no cap</label><input class="input" id="oCap" type="number" min="0" step="1" value="0"></div>
           </div>
           <div style="height:8px"></div>
           <button class="btn btn-primary btn-block" id="calcBtn">Calculate True Cost</button>
@@ -84,7 +90,7 @@
           <div class="result-stat"><div class="v" id="rGross">—</div><div class="k">Gross profit</div></div>
           <div class="result-stat"><div class="v" id="rBrokerage">—</div><div class="k">Brokerage</div></div>
           <div class="result-stat"><div class="v" id="rSTT">—</div><div class="k">STT</div></div>
-          <div class="result-stat"><div class="v" id="rOther">—</div><div class="k">GST + stamp + SEBI + txn</div></div>
+          <div class="result-stat"><div class="v" id="rOther">—</div><div class="k">GST, stamp, SEBI, txn, DP</div></div>
           <div class="result-stat"><div class="v" id="rCharges">—</div><div class="k">Total charges</div></div>
           <div class="result-stat"><div class="v" id="rBE">—</div><div class="k">Break-even price</div></div>
         </div>
@@ -92,49 +98,53 @@
           <button class="btn btn-accent btn-sm" id="shareBtn">Share on WhatsApp</button>
           <button class="btn btn-ghost btn-sm" id="copyBtn">Copy result</button>
         </div>
-        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">Charges eat 5-10% on typical intraday trades</h4><p id="recoText">On a ₹50K intraday trade with ₹400 profit, you'll typically pay ₹80-150 in total charges (₹40 STT + ₹40 brokerage + ₹30 exchange + GST + stamp). Frequent small trades compound this quickly.</p></div></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">Charges matter most on small trades</h4><p id="recoText">Enter your trade to see how much of the profit goes to charges.</p></div></div>
       </div>
     </div>
 
     <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini" id="relatedTools"></div></section>
     <section class="mt-4 card reveal" style="max-width:none">
-      <h2>2025 statutory rates snapshot</h2>
+      <h2>Statutory rates from 1 April 2026</h2>
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
-        <li><b>STT:</b> Delivery 0.1% each side · Intraday 0.025% only on sell · F no STT on buy, 0.0125% on sell · Options 0.0625% on sell (premium value)</li>
-        <li><b>Exchange txn:</b> NSE 0.00345% (equity) / 0.05% (options premium); BSE similar</li>
-        <li><b>GST:</b> 18% on (brokerage + txn + SEBI)</li>
+        <li><b>STT:</b> Delivery 0.1% on both sides · Intraday 0.025% on sell · Futures 0.05% on sell · Options 0.15% of premium on sell (and 0.15% of intrinsic value if exercised)</li>
+        <li><b>Exchange txn (NSE):</b> 0.00307% equity · 0.00183% futures · 0.03553% of premium for options</li>
+        <li><b>GST:</b> 18% on (brokerage + txn + SEBI), and on DP charges</li>
         <li><b>SEBI:</b> ₹10 per ₹1 crore turnover (0.0001%)</li>
         <li><b>Stamp:</b> buy-side only: delivery 0.015%, intraday 0.003%, F 0.002%, O 0.003%</li>
       </ul>
-      <h3 class="mt-3" style="font-size:1.2rem">Broker-wise brokerage: Zerodha vs Upstox vs Angel One vs Groww vs Kotak</h3>
+      <h3 class="mt-3" style="font-size:1.2rem">Broker-wise brokerage: Zerodha vs Upstox vs Angel One vs Groww</h3>
           <div style="overflow-x:auto;margin-top:10px">
           <table class="breakdown">
-            <thead><tr><th>Broker</th><th>Equity delivery</th><th>Intraday &amp; F&amp;O</th></tr></thead>
+            <thead><tr><th>Broker</th><th>Equity delivery</th><th>Intraday</th><th>Futures</th><th>Options</th></tr></thead>
             <tbody>
-              <tr><td>Zerodha</td><td>₹0</td><td>₹20/order or 0.03% (lower)</td></tr>
-              <tr><td>Groww</td><td>₹0</td><td>₹20/order or 0.05% (lower)</td></tr>
-              <tr><td>Upstox</td><td>₹0</td><td>₹20/order or 0.05% (lower)</td></tr>
-              <tr><td>Angel One</td><td>₹0</td><td>₹20/order or 0.25% (lower)</td></tr>
-              <tr><td>Kotak Securities (Trade Free)</td><td>₹0</td><td>₹20/order (NLST)</td></tr>
-              <tr><td>ICICI Direct (full-service)</td><td>0.55%</td><td>0.275% (min ₹25-35)</td></tr>
+              <tr><td>Zerodha</td><td>₹0</td><td>₹20 or 0.03%</td><td>₹20 or 0.03%</td><td>₹20</td></tr>
+              <tr><td>Groww</td><td>₹20 or 0.1% (min ₹5)</td><td>₹20 or 0.1% (min ₹5)</td><td>₹20</td><td>₹20</td></tr>
+              <tr><td>Upstox</td><td>₹20</td><td>₹20 or 0.1%</td><td>₹20 or 0.05%</td><td>₹20</td></tr>
+              <tr><td>Angel One</td><td>₹20 or 0.1% (min ₹5)</td><td>₹20 or 0.1% (min ₹5)</td><td>₹20</td><td>₹20</td></tr>
             </tbody>
           </table>
           </div>
-          <p style="margin-top:6px;font-size:.85rem;color:var(--muted)">Indicative retail plans as of 2026 — brokers revise plans often; statutory charges (STT, exchange txn, SEBI, stamp, GST) are identical across brokers and form the bulk of small-trade costs. Use the calculator above with your broker's per-order fee to get the exact all-in cost of your trade.</p>
+          <p style="margin-top:6px;font-size:.85rem;color:var(--muted)">Per executed order, whichever is lower, from the brokers' own pricing pages in December 2026. New-account offers are not included. Brokers revise plans often, so check before you trade. For any other broker, choose "Other broker" and enter its rate.</p>
           <h3 class="mt-3" style="font-size:1.2rem">Worked example: ₹50,000 delivery trade on Zerodha</h3>
-          <p style="margin-top:8px">Brokerage ₹0; STT 0.1% buy + 0.1% sell = ₹100 total for a round trip; exchange txn ≈ ₹1.73 each side; SEBI ≈ ₹0.05; stamp 0.015% on buy = ₹7.50; GST 18% on (brokerage + txn + SEBI) ≈ ₹0.65. All-in ≈ <strong>₹112 for the round trip</strong> — about 0.22% of trade value, most of it STT. On a ₹1 lakh intraday trade the statutory load drops to roughly 0.05%, which is why turnover cost falls as size grows.</p>
+          <p style="margin-top:8px">Buy ₹50,000 of shares and sell them at the same price. Brokerage ₹0; STT 0.1% on each side = ₹100; exchange charge ₹1.54 on each side = ₹3.07; SEBI ₹0.10; stamp duty 0.015% on buy = ₹7.50; GST 18% on (txn + SEBI) = ₹0.57; DP charge ₹15.34 on the sell. The total is about <strong>₹127 for the round trip</strong>, most of it STT.</p>
           <h3 class="mt-3" style="font-size:1.2rem">How this calculator works</h3>
-          <p style="margin-top:8px;color:var(--text-soft)">The tool applies current statutory rates (STT, exchange transaction charges, SEBI turnover fees, stamp duty by state-aggregated averages, 18% GST) plus your broker's per-order fee for delivery, intraday, F&amp;O futures and options. All maths runs in your browser; nothing is stored. Rates reviewed and updated for 2026.</p>
-          <div class="note mt-2"><span id="fIcon"></span><div><b>Zerodha model:</b> ₹0 brokerage on delivery, ₹20/order or 0.03% (whichever lower) on intraday/F&O. Groww same. Full-service brokers like ICICI Direct charge 0.55% for delivery, 0.275% for intraday — 10-50x higher than discount brokers.</div></div>
+          <p style="margin-top:8px;color:var(--text-soft)">The tool applies current statutory rates (STT, exchange transaction charges, SEBI turnover fees, stamp duty, 18% GST) plus your broker's per-order fee for delivery, intraday, futures and options. It assumes one buy order and one sell order. All maths runs in your browser; nothing is stored. Rates checked in December 2026.</p>
+          <div class="note mt-2"><span id="fIcon"></span><div><b>Delivery is not free everywhere:</b> Zerodha charges ₹0 on delivery, but Groww, Upstox and Angel One now charge up to ₹20 per order. Full-service brokers usually charge a percentage with no cap, which costs much more on large orders.</div></div>
     </section>
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
-      <details class="faq-static"><summary>How is Zerodha brokerage calculated?</summary><div class="faq-a"><p>Zerodha charges ₹0 on equity delivery. For intraday and F&amp;O it is ₹20 per executed order or 0.03% of turnover, whichever is lower — so a ₹50,000 intraday order pays ₹15 (0.03%), while a ₹2 lakh order caps at ₹20. Statutory charges (STT, txn, GST, stamp) apply on top; the calculator above computes the full breakup.</p></div></details>
-      <details class="faq-static"><summary>How much are Upstox and Groww brokerage charges?</summary><div class="faq-a"><p>Both are ₹0 on delivery and ₹20/order or 0.05% (whichever is lower) on intraday and F&amp;O. Angel One is ₹20 or 0.25% (lower), and Kotak's Trade Free plan is ₹20/order. Statutory charges are identical across all brokers.</p></div></details>
-      <details class="faq-static"><summary>What is STT and who charges it?</summary><div class="faq-a"><p>Securities Transaction Tax is a government levy collected by your broker on every exchange trade: 0.1% each side on delivery equity, 0.025% on the sell side for intraday, 0.0625% on options premium sells and 0.0125% on futures sells. It is the same regardless of broker.</p></div></details>
+      <details class="faq-static"><summary>How is Zerodha brokerage calculated?</summary><div class="faq-a"><p>Zerodha charges ₹0 on equity delivery. For intraday and futures it is ₹20 per executed order or 0.03% of the order value, whichever is lower, so a ₹50,000 intraday order pays ₹15 while a ₹2 lakh order is capped at ₹20. Options are a flat ₹20 per order. Statutory charges (STT, txn, GST, stamp) apply on top.</p></div></details>
+      <details class="faq-static"><summary>How much are Upstox and Groww brokerage charges?</summary><div class="faq-a"><p>Groww charges ₹20 or 0.1% per order (whichever is lower, minimum ₹5) on delivery and intraday, and ₹20 per order on F&amp;O. Upstox charges ₹20 per delivery order, ₹20 or 0.1% on intraday, ₹20 or 0.05% on futures and ₹20 on options. Angel One is ₹20 or 0.1% (minimum ₹5) on equity and ₹20 on F&amp;O. Plans change, so confirm on the broker's pricing page.</p></div></details>
+      <details class="faq-static"><summary>What is STT and who charges it?</summary><div class="faq-a"><p>Securities Transaction Tax is a government levy collected by your broker on every exchange trade. From 1 April 2026 it is 0.1% on each side for delivery, 0.025% on the sell side for intraday, 0.05% on futures sells and 0.15% of premium on options sells. It is the same at every broker.</p></div></details>
       <details class="faq-static"><summary>Why does my broker show different numbers?</summary><div class="faq-a"><p>Rounding! Exchanges round txn charges per order (not per lakh). GST also rounds per invoice line. Most calculators average these; the real bill varies ±₹0.50 on small trades.</p></div></details>
-      <details class="faq-static"><summary>Is there a minimum brokerage?</summary><div class="faq-a"><p>Discount brokers (Zerodha, Groww, Upstox) have no minimum. Full-service brokers often have ₹20-30 minimum per order. Some banks like ICICI Direct enforce minimum brokerage on equity delivery.</p></div></details>
-      <details class="faq-static"><summary>What about DP charges?</summary><div class="faq-a"><p>Depository charges apply only on DELIVERY sells (₹15.93 per scrip per day, no matter quantity). Not shown here because it's a flat daily-ish fee, not a % trade cost.</p></div></details>
-      <details class="faq-static"><summary>Options have different STT — is that correct?</summary><div class="faq-a"><p>Yes. Options STT (0.0625% of premium on SELL) is 25x higher than intraday equity STT (0.025% of sell value). This is why F&amp;O is disproportionately expensive for small traders.</p></div></details>
+      <details class="faq-static"><summary>Is there a minimum brokerage?</summary><div class="faq-a"><p>Zerodha has no minimum. Groww and Angel One charge at least ₹5 per equity order. Full-service brokers often have a minimum per order too, so check your plan.</p></div></details>
+      <details class="faq-static"><summary>What about DP charges?</summary><div class="faq-a"><p>Depository charges apply only when you sell delivery shares: one flat fee per company per day, whatever the quantity. This calculator adds ₹15.34 for Zerodha and ₹23.60 (₹20 + GST) for Groww and Upstox. For "Other broker" it is not added.</p></div></details>
+      <details class="faq-static"><summary>Options have different STT — is that correct?</summary><div class="faq-a"><p>Yes. Options STT is 0.15% of the premium on the sell side from 1 April 2026 (it was 0.1% before that). That is six times the 0.025% intraday equity rate, but it is charged on the premium and not on the full contract value.</p></div></details>
+    </section>
+    <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
+      <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
+        <li><a href="https://www.nseindia.in/static/invest/first-time-investor-sebi-turnover-fees-stt-other-levies" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">National Stock Exchange: STT and SEBI turnover fees</a>: STT rates by segment, including the rates from 1 April 2026.</li>
+      </ul>
+      <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
   </main>
 
@@ -145,9 +155,9 @@
   <script>
     DC.page = { slug: 'brokerage-calculator', faqs: [
       { q: 'Why does my broker show different numbers?', a: 'Rounding! Exchanges round txn charges per order (not per lakh). GST also rounds per invoice line. Most calculators average these; the real bill varies ±₹0.50 on small trades.' },
-      { q: 'Is there a minimum brokerage?', a: 'Discount brokers (Zerodha, Groww, Upstox) have no minimum. Full-service brokers often have ₹20-30 minimum per order. Some banks like ICICI Direct enforce minimum brokerage on equity delivery.' },
-      { q: 'What about DP charges?', a: 'Depository charges apply only on DELIVERY sells (₹15.93 per scrip per day, no matter quantity). Not shown here because it\'s a flat daily-ish fee, not a % trade cost.' },
-      { q: 'Options have different STT — is that correct?', a: 'Yes. Options STT (0.0625% of premium on SELL) is 25x higher than intraday equity STT (0.025% of sell value). This is why F&O is disproportionately expensive for small traders.' }
+      { q: 'Is there a minimum brokerage?', a: 'Zerodha has no minimum. Groww and Angel One charge at least ₹5 per equity order. Full-service brokers often have a minimum per order too, so check your plan.' },
+      { q: 'What about DP charges?', a: 'Depository charges apply only when you sell delivery shares: one flat fee per company per day, whatever the quantity. This calculator adds ₹15.34 for Zerodha and ₹23.60 (₹20 + GST) for Groww and Upstox. For "Other broker" it is not added.' },
+      { q: 'Options have different STT — is that correct?', a: 'Yes. Options STT is 0.15% of the premium on the sell side from 1 April 2026 (it was 0.1% before that). That is six times the 0.025% intraday equity rate, but it is charged on the premium and not on the full contract value.' }
     ]};
     DC.initCalcPage();
     document.getElementById('ic').innerHTML = DC.icon('percent');
@@ -156,7 +166,38 @@
 
     let segment = 'delivery', broker = 'zerodha';
     document.getElementById('segment').addEventListener('segment:change', function(e){ segment = e.detail.value; compute(); });
-    document.getElementById('broker').addEventListener('segment:change', function(e){ broker = e.detail.value; compute(); });
+    document.getElementById('broker').addEventListener('segment:change', function(e){ broker = e.detail.value; document.getElementById('otherWrap').style.display = broker === 'other' ? '' : 'none'; compute(); });
+
+    // Statutory rates from 1 April 2026 (NSE). STT: buy side / sell side.
+    const RATES = {
+      delivery: { sttBuy: 0.001, sttSell: 0.001,   txn: 0.0000307, stamp: 0.00015 },
+      intraday: { sttBuy: 0,     sttSell: 0.00025, txn: 0.0000307, stamp: 0.00003 },
+      futures:  { sttBuy: 0,     sttSell: 0.0005,  txn: 0.0000183, stamp: 0.00002 },
+      options:  { sttBuy: 0,     sttSell: 0.0015,  txn: 0.0003553, stamp: 0.00003 }
+    };
+    // Brokerage for one order of value v (broker pricing pages, December 2026)
+    const PLANS = {
+      zerodha: { delivery: function () { return 0; }, intraday: pct(0.0003, 0), futures: pct(0.0003, 0), options: flat20, dp: 15.34 },
+      groww:   { delivery: pct(0.001, 5), intraday: pct(0.001, 5), futures: flat20, options: flat20, dp: 23.6 },
+      upstox:  { delivery: flat20, intraday: pct(0.001, 0), futures: pct(0.0005, 0), options: flat20, dp: 23.6 }
+    };
+    function flat20() { return 20; }
+    function pct(rate, min) { return function (v) { return Math.max(min, Math.min(20, v * rate)); }; }
+    function orderFee(v) {
+      if (broker !== 'other') return PLANS[broker][segment](v);
+      const fee = v * Math.max(0, DC.fnum(document.getElementById('oPct').value)) / 100;
+      const cap = Math.max(0, DC.fnum(document.getElementById('oCap').value));
+      return cap > 0 ? Math.min(cap, fee) : fee;
+    }
+    function charges(buy, sell, qty) {
+      const buyV = buy * qty, sellV = sell * qty, turn = buyV + sellV, r = RATES[segment];
+      const brokerage = orderFee(buyV) + orderFee(sellV);
+      const stt = buyV * r.sttBuy + sellV * r.sttSell;
+      const txn = turn * r.txn, sebi = turn * 0.000001, stamp = buyV * r.stamp;
+      const gst = 0.18 * (brokerage + txn + sebi);
+      const dp = segment === 'delivery' && broker !== 'other' ? PLANS[broker].dp : 0;
+      return { brokerage: brokerage, stt: stt, total: brokerage + stt + txn + sebi + stamp + gst + dp };
+    }
 
     function compute() {
       const buy = Math.max(0, DC.fnum(document.getElementById('buy').value));
@@ -167,44 +208,20 @@
         return;
       }
       const buyV = buy * qty, sellV = sell * qty, turn = buyV + sellV;
-      // Brokerage per segment & broker
-      let brokerage = 0;
-      if (segment === 'delivery') {
-        if (broker === 'full') brokerage = turn * 0.005;
-        // discount brokers: zero on delivery
-      } else if (segment === 'intraday') {
-        if (broker === 'full') brokerage = turn * 0.00275;
-        else brokerage = 2 * Math.min(20, turn/2 * 0.0003);   // 0.03% per side capped at ₹20
-      } else if (segment === 'fo') {
-        if (broker === 'full') brokerage = turn * 0.0005;
-        else brokerage = 40; // flat ₹20 per executed order × 2 (buy + sell)
-      }
-      // STT
-      let stt = 0;
-      if (segment === 'delivery') stt = turn * 0.001;
-      else if (segment === 'intraday') stt = sellV * 0.00025;
-      else if (segment === 'fo') stt = sellV * 0.000625;
-      // Exchange txn: NSE equity 0.00345% each side; F&O 0.05% on options premium
-      const txnPct = segment === 'fo' ? 0.0005 : 0.0000345;
-      const txn = turn * txnPct;
-      // GST 18% on (brokerage + txn + sebi)
-      const sebi = turn * 0.000001;
-      const gst = 0.18 * (brokerage + txn + sebi);
-      // Stamp on buy side only
-      const stampPct = segment === 'delivery' ? 0.00015 : (segment === 'intraday' ? 0.00003 : 0.00002);
-      const stamp = buyV * stampPct;
-
-      const total = brokerage + stt + txn + gst + sebi + stamp;
+      const c = charges(buy, sell, qty);
+      const brokerage = c.brokerage, stt = c.stt, total = c.total;
       const gross = (sell - buy) * qty;
       const net = gross - total;
-      const bePrice = buy + total / qty;
+      // Sell price at which profit is zero (charges move with the sell price)
+      let bePrice = buy;
+      for (let i = 0; i < 25; i++) bePrice = buy + charges(buy, bePrice, qty).total / qty;
 
       document.getElementById('rMain').textContent = (net >= 0 ? '+' : '−') + DC.inr(Math.abs(Math.round(net)));
       document.getElementById('rLbl').textContent = net >= 0 ? 'Net profit' : 'Net loss';
       document.getElementById('rGross').textContent = (gross>=0?'+':'−') + DC.inr(Math.abs(Math.round(gross)));
       document.getElementById('rBrokerage').textContent = DC.inr(Math.round(brokerage));
       document.getElementById('rSTT').textContent = DC.inr(Math.round(stt));
-      document.getElementById('rOther').textContent = DC.inr(Math.round(gst + txn + sebi + stamp));
+      document.getElementById('rOther').textContent = DC.inr(Math.round(total - brokerage - stt));
       document.getElementById('rCharges').textContent = DC.inr(Math.round(total)) + ' (' + (total/(turn || 1) * 100).toFixed(3) + '%)';
       document.getElementById('rBE').textContent = '₹' + bePrice.toFixed(2);
 
@@ -216,9 +233,6 @@
       } else if (chgPct > 30) {
         title = 'Charges eat ' + chgPct.toFixed(0) + '% of your profit';
         text = 'High relative cost — typical for small trades or options. Aim for trades where charges stay under 10% of expected gain.';
-      } else if (broker === 'full') {
-        title = 'Full-service brokerage is bleeding you';
-        text = 'At 0.5% delivery or 0.275% intraday, switching to a discount broker saves ₹' + Math.round((brokerage - (segment==='delivery'?0:2*Math.min(20, turn/2*0.0003)))).toLocaleString('en-IN') + ' per trade.';
       } else {
         title = 'Thin but efficient trade';
         text = 'Charges at ' + (total/(turn||1)*100).toFixed(3) + '% of turnover — typical for discount brokers on ' + segment + '.';
@@ -227,7 +241,7 @@
       document.getElementById('recoText').textContent = text;
     }
     document.getElementById('calcBtn').addEventListener('click', compute);
-    ['buy','sell','qty'].forEach(function(id){document.getElementById(id).addEventListener('input', compute);});
+    ['buy','sell','qty','oPct','oCap'].forEach(function(id){document.getElementById(id).addEventListener('input', compute);});
     compute();
 
     document.getElementById('shareBtn').addEventListener('click', function () { DC.shareWhatsApp('Trade P&L: ' + document.getElementById('rMain').textContent + ' after ₹' + document.getElementById('rCharges').textContent + ' charges — via DecideCalc'); });

@@ -39,7 +39,7 @@
     <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><span>All Tools</span></nav>
     <span class="badge reveal" id="toolCount"></span>
     <h1 class="reveal d1" style="margin-top:12px">All <span style="color:var(--primary)">Free Online Calculators &amp; Tools</span></h1>
-    <p class="lead reveal d2 mt-2" style="max-width:640px">Search by name or tap a category chip. Every tool here is live — instant results, real recommendations, no login. <strong>122 calculators</strong> across <strong>12 categories</strong>.</p>
+    <p class="lead reveal d2 mt-2" style="max-width:640px">Search by name or tap a category chip. Every tool here is live — instant results, real recommendations, no login. <strong>125 calculators</strong> across <strong>12 categories</strong>.</p>
     <div class="search-box reveal d3" style="max-width:480px">
       <input id="toolSearch" name="q" class="input" type="search" placeholder="Search: EMI, SIP, tax, BMI, age, password…" autocomplete="off" aria-label="Search all tools">
     </div>
@@ -55,13 +55,19 @@
     <!-- ====== SERVER-RENDERED TOOL DIRECTORY (crawlable by all search engines) ====== -->
     <div id="toolsGrid" style="margin-top:26px">
 
-      <!-- @section Finance & Tax (76 tools) -->
+      <!-- @section Finance & Tax (78 tools) -->
       <section class="tool-section" data-section="finance">
-        <h2 class="section-heading" style="font-size:1.3rem;margin:28px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--cat-finance, #3b82f6);color:var(--cat-finance, #3b82f6)">Finance &amp; Tax <span style="font-weight:400;font-size:.85rem;color:var(--muted)">(76 calculators)</span></h2>
+        <h2 class="section-heading" style="font-size:1.3rem;margin:28px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--cat-finance, #3b82f6);color:var(--cat-finance, #3b82f6)">Finance &amp; Tax <span style="font-weight:400;font-size:.85rem;color:var(--muted)">(78 calculators)</span></h2>
         <div class="grid grid-3">
           <a class="tool-card" href="/calculators/emi-calculator"><h3>EMI Calculator</h3><p>Loan EMI, total interest &amp; full amortization schedule.</p></a>
           <a class="tool-card" href="/calculators/sip-calculator"><h3>SIP Returns Calculator</h3><p>Monthly SIP corpus, returns &amp; maturity projection.</p></a>
           <a class="tool-card" href="/calculators/income-tax-calculator"><h3>Income Tax Calculator</h3><p>Old vs new regime — which saves you more tax?</p></a>
+          <a class="tool-card" href="/calculators/capital-gains-tax-calculator"><h3>Capital Gains Tax Calculator</h3><p>LTCG and STCG tax on shares, funds, property and gold, with indexation option.</p></a>
+          <a class="tool-card" href="/calculators/advance-tax-calculator"><h3>Advance Tax Calculator</h3><p>Advance tax due by each date, plus interest for late or short payment.</p></a>
+          <a class="tool-card" href="/calculators/swp-calculator"><h3>SWP Calculator</h3><p>How long your fund lasts with monthly withdrawals, with tax estimate.</p></a>
+          <a class="tool-card" href="/calculators/home-loan-prepayment-calculator"><h3>Home Loan Prepayment Calculator</h3><p>Interest saved by prepaying: compare lower EMI with a shorter loan.</p></a>
+          <a class="tool-card" href="/calculators/itr-form-finder"><h3>ITR Form Finder</h3><p>Find your ITR form, documents, last date and steps to file.</p></a>
+          <a class="tool-card" href="/calculators/in-hand-salary-calculator"><h3>In-Hand Salary Calculator</h3><p>CTC to monthly in-hand: tax regimes, PF, gratuity and professional tax.</p></a>
           <a class="tool-card" href="/calculators/rent-vs-buy"><h3>Rent vs Buy House</h3><p>Compare the financial impact of renting and buying.</p></a>
           <a class="tool-card" href="/calculators/loan-vs-investment"><h3>Loan vs Investment</h3><p>Repay the loan or invest the money? See which wins.</p></a>
           <a class="tool-card" href="/calculators/retirement-calculator"><h3>Retirement Calculator</h3><p>Plan a retirement corpus, pension and FIRE number.</p></a>
@@ -77,11 +83,11 @@
           <a class="tool-card" href="/calculators/rd-calculator"><h3>RD Calculator</h3><p>Recurring-deposit maturity with true quarterly compounding.</p></a>
           <a class="tool-card" href="/calculators/rule-of-72"><h3>Rule of 72 &amp; 114</h3><p>How fast does money double? Exact vs 72/114/144 shortcuts.</p></a>
           <a class="tool-card" href="/calculators/rent-affordability-calculator"><h3>Rent Affordability Calculator</h3><p>Safe monthly rent using the 25/30/35% rule + move-in costs.</p></a>
-          <a class="tool-card" href="/calculators/nps-calculator"><h3>NPS Calculator</h3><p>NPS corpus at 60 with mandatory 40% annuity + 60% tax-free lump.</p></a>
-          <a class="tool-card" href="/calculators/epf-calculator"><h3>EPF Calculator</h3><p>EPF corpus at 58 — real EPS carve-out, 8.33% to pension capped ₹1,250.</p></a>
+          <a class="tool-card" href="/calculators/nps-calculator"><h3>NPS Calculator</h3><p>NPS corpus at 60 with the current lump sum and annuity rules, plus a pension estimate.</p></a>
+          <a class="tool-card" href="/calculators/epf-calculator"><h3>EPF Calculator</h3><p>EPF corpus at 58 with the EPS pension share and the ₹25,000 wage ceiling.</p></a>
           <a class="tool-card" href="/calculators/ssy-calculator"><h3>Sukanya Samriddhi Calculator</h3><p>SSY: deposit 15 yrs, matures 21 yrs from opening — 8.2% tax-free.</p></a>
           <a class="tool-card" href="/calculators/apy-calculator"><h3>Atal Pension Yojana Calculator</h3><p>Indicative APY monthly contribution from joining age and chosen pension.</p></a>
-          <a class="tool-card" href="/calculators/hra-calculator"><h3>HRA Exemption Calculator</h3><p>Section 10(13A) three-rule minimum — metro 50% vs non-metro 40%.</p></a>
+          <a class="tool-card" href="/calculators/hra-calculator"><h3>HRA Exemption Calculator</h3><p>HRA exemption by the three-rule minimum: 50% in 8 cities, 40% elsewhere.</p></a>
           <a class="tool-card" href="/calculators/home-loan-comparison"><h3>Home Loan Comparison</h3><p>Two loans side-by-side: EMI, total cost incl fees, true winner.</p></a>
           <a class="tool-card" href="/calculators/brokerage-calculator"><h3>Brokerage Calculator</h3><p>True trade cost: brokerage + STT + GST + stamp duty + SEBI + txn.</p></a>
           <a class="tool-card" href="/calculators/stamp-duty-calculator"><h3>Stamp Duty Calculator</h3><p>State-wise stamp + registration for Indian property — gender rebates.</p></a>
@@ -99,10 +105,10 @@
           <a class="tool-card" href="/calculators/budget-50-30-20-calculator"><h3>50/30/20 Budget Calculator</h3><p>Split take-home into needs/wants/savings and grade your actual spending.</p></a>
           <a class="tool-card" href="/calculators/student-loan-calculator"><h3>Student Loan Calculator</h3><p>Student loan payment, payoff timeline, total interest and extra-payment impact.</p></a>
           <a class="tool-card" href="/calculators/401k-calculator"><h3>401(k) Calculator</h3><p>401(k) balance at retirement with match, Roth vs traditional and IRS caps.</p></a>
-          <a class="tool-card" href="/calculators/ira-calculator"><h3>IRA Calculator</h3><p>Roth vs traditional IRA projection with 2025 phase-outs and backdoor guidance.</p></a>
+          <a class="tool-card" href="/calculators/ira-calculator"><h3>IRA Calculator</h3><p>Roth vs traditional IRA projection with 2027 phase-outs and backdoor guidance.</p></a>
           <a class="tool-card" href="/calculators/paycheck-calculator"><h3>Paycheck Calculator</h3><p>Per-paycheck take-home: federal + state withholding, FICA and pre-tax deferrals.</p></a>
-          <a class="tool-card" href="/calculators/mssc-calculator"><h3>MSSC Calculator</h3><p>Mahila Samman Savings Certificate: 7.5% quarterly-compounded maturity over 2 years.</p></a>
-          <a class="tool-card" href="/calculators/pmay-clss-subsidy-calculator"><h3>PMAY CLSS Subsidy Calculator</h3><p>PMAY-Urban CLSS: upfront NPV interest subsidy, reduced EMI and total interest saved.</p></a>
+          <a class="tool-card" href="/calculators/mssc-calculator"><h3>MSSC Calculator</h3><p>Maturity value of an existing Mahila Samman certificate (closed to new deposits since April 2025).</p></a>
+          <a class="tool-card" href="/calculators/pmay-clss-subsidy-calculator"><h3>PMAY-U 2.0 Subsidy Calculator</h3><p>PMAY-U 2.0 home loan interest subsidy: eligibility and the five yearly instalments (up to ₹1.80 lakh).</p></a>
           <a class="tool-card" href="/calculators/debt-payoff-planner"><h3>Debt Payoff Planner</h3><p>Compare snowball and avalanche payoff plans, timeline and interest saved.</p></a>
           <a class="tool-card" href="/calculators/credit-card-payoff-calculator"><h3>Credit Card Payoff Calculator</h3><p>See your card payoff date, interest cost and extra-payment savings.</p></a>
           <a class="tool-card" href="/calculators/investment-fee-calculator"><h3>Investment Fee Calculator</h3><p>See how fund fees and expense ratios reduce long-term investment returns.</p></a>
@@ -190,7 +196,7 @@
 
       <!-- @section Date & Time (8 tools) -->
       <section class="tool-section" data-section="datetime">
-        <h2 class="section-heading" style="font-size:1.3rem;margin:28px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--cat-datetime, #06b6d4);color:var(--cat-datetime, #06b6d4)">Date &amp; Time <span style="font-weight:400;font-size:.85rem;color:var(--muted)">(8 calculators)</span></h2>
+        <h2 class="section-heading" style="font-size:1.3rem;margin:28px 0 14px;padding-bottom:8px;border-bottom:2px solid var(--cat-datetime, #06b6d4);color:var(--cat-datetime, #06b6d4)">Date &amp; Time <span style="font-weight:400;font-size:.85rem;color:var(--muted)">(9 calculators)</span></h2>
         <div class="grid grid-3">
           <a class="tool-card" href="/calculators/age-calculator"><h3>Age Calculator</h3><p>Exact age in years, months &amp; days from your date of birth.</p></a>
           <a class="tool-card" href="/calculators/date-difference-calculator"><h3>Date Difference</h3><p>Days, weeks, hours &amp; seconds between two dates.</p></a>
@@ -198,8 +204,9 @@
           <a class="tool-card" href="/calculators/leap-year-checker"><h3>Leap Year Checker</h3><p>Check any year with the exact Gregorian rules &amp; reasons.</p></a>
           <a class="tool-card" href="/calculators/time-duration-calculator"><h3>Time Duration Calculator</h3><p>Hours &amp; mins between two times — night shifts handled.</p></a>
           <a class="tool-card" href="/calculators/countdown-timer"><h3>Event Countdown</h3><p>Live countdown to any date — days, hours, minutes, seconds ticking.</p></a>
-          <a class="tool-card" href="/calculators/financial-year-calculator"><h3>Financial Year Finder</h3><p>Any date → its FY (Apr–Mar), AY, fiscal quarter, calendar year.</p></a>
+          <a class="tool-card" href="/calculators/financial-year-calculator"><h3>Financial Year Finder</h3><p>Any date → its FY (Apr–Mar), AY or Tax Year, fiscal quarter, calendar year.</p></a>
           <a class="tool-card" href="/calculators/week-number-calculator"><h3>Week Number Calculator</h3><p>ISO-8601 + US week numbers, day-of-year, total weeks in the year.</p></a>
+          <a class="tool-card" href="/calculators/nepali-date-difference-calculator"><h3>Nepali Date Difference</h3><p>Days between two BS dates, with BS to AD conversion and loan tenure.</p></a>
         </div>
       </section>
 
@@ -419,7 +426,7 @@
     "@context": "https://schema.org",
     "@type": "CollectionPage",
     "name": "All Free Online Calculators & Tools",
-    "description": "122 free online calculators across 12 categories: finance, tax, career, health, life planning, date & time, converters, text, developer, utility and education tools.",
+    "description": "125 free online calculators across 12 categories: finance, tax, career, health, life planning, date & time, converters, text, developer, utility and education tools.",
     "url": "https://www.decidecalc.com/tools",
     "isPartOf": {
       "@type": "WebSite",
