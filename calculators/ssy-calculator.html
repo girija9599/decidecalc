@@ -139,9 +139,9 @@
     </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'ssy-calculator', faqs: [
@@ -162,8 +162,10 @@
       document.getElementById('out-gage').textContent = gage + (gage===1?' year':' years');
       document.getElementById('out-dep').textContent = DC.compact(dep);
       document.getElementById('out-rate').textContent = (rate*100).toFixed(1) + '%';
-      if (dep < 250) {
+      if (dep < 250 || dep > 150000) {
         ['rMain','rInvest','rInterest','rMatureAge','rMultiple'].forEach(function(id){document.getElementById(id).textContent='—';});
+        document.getElementById('recoTitle').textContent = 'Check the annual deposit';
+        document.getElementById('recoText').textContent = 'SSY deposits must be between ₹250 and ₹1,50,000 per financial year. Enter an amount within this limit.';
         return;
       }
       // Annual compounding, deposits at start of year for 15 years, growth continues through 21

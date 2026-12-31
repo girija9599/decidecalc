@@ -144,9 +144,9 @@
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'career-switch-roi', faqs: [
@@ -170,6 +170,15 @@
       const months = DC.fnum(document.getElementById('months').value);
       const trIncome = DC.fnum(document.getElementById('transitionIncome').value) / 100;
       const disc = DC.fnum(document.getElementById('discount').value) / 100;
+      const required = ['curSal','newSal','curGrowth','newGrowth','cost','months','transitionIncome','discount'];
+      if (required.some(function (id) { return document.getElementById(id).value.trim() === ''; }) ||
+          curSal <= 0 || newSal <= 0 || cost < 0 || months < 0 || months >= 60 ||
+          curG <= -1 || newG <= -1 || disc <= -1 || trIncome < 0 || trIncome > 1) {
+        ['rBE','r5yr','rCost','rROI','rMult'].forEach(function (id) { document.getElementById(id).textContent = '—'; });
+        document.getElementById('recoTitle').textContent = 'Check your inputs';
+        document.getElementById('recoText').textContent = 'Enter both salaries and valid growth, cost, transition and discount values before comparing paths.';
+        return;
+      }
 
       const horizon = 60; // months
       const stayCum = [], switchCum = [];
@@ -198,7 +207,7 @@
       // discount 5-year gain
       const gain5 = (swAcc - stayAcc) / Math.pow(1 + disc, 5);
       const totalCost = cost + (curSal / 12) * months * (1 - trIncome);
-      const roi = gain5 > 0 ? (gain5 / totalCost * 100) : 0;
+      const roi = gain5 > 0 && totalCost > 0 ? (gain5 / totalCost * 100) : 0;
 
       document.getElementById('rBE').textContent = beMonth > 0 ? (beMonth / 12).toFixed(1) + ' years' : 'Never (5yr)';
       document.getElementById('r5yr').textContent = DC.compact(gain5);

@@ -157,9 +157,9 @@
 </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'pace-calculator', faqs: [
@@ -177,7 +177,7 @@
       totalSeconds = Math.round(totalSeconds);
       const h = Math.floor(totalSeconds / 3600);
       const m = Math.floor((totalSeconds % 3600) / 60);
-      const s = Math.round(totalSeconds % 60);
+      const s = totalSeconds % 60;
       return h > 0 ? h + ':' + String(m).padStart(2,'0') + ':' + String(s).padStart(2,'0')
                    : m + ':' + String(s).padStart(2,'0');
     }

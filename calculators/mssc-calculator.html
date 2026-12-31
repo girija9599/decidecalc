@@ -155,9 +155,9 @@
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = {
@@ -198,13 +198,14 @@
       var P = parseFloat(rawAmt);
       var rate = parseFloat(rawRate);
 
-      // Validate only that it's a real, non-negative number — the user decides
-      // the amount. Values outside the ₹1,000–₹2,00,000 scheme band still
-      // calculate; the recommendation notes the scheme limit instead of
-      // silently rejecting the input.
-      var amtBad = rawAmt === '' || !isFinite(P) || P < 0 || P < 1;
+      // Historical accounts could not exceed the ₹2,00,000 scheme limit.
+      var amtBad = rawAmt === '' || !isFinite(P) || P < 1000 || P > CAP;
       var rateBad = rawRate === '' || !isFinite(rate) || rate <= 0 || rate > 15;
-      if (amtBad || rateBad) { showPlaceholder(); return; }
+      if (amtBad || rateBad) {
+        showPlaceholder();
+        document.getElementById('recoText').textContent = amtBad ? 'For an existing MSSC account, enter a historical deposit from ₹1,000 to ₹2,00,000.' : 'Enter a valid historical interest rate above 0% and at most 15%.';
+        return;
+      }
       P = Math.round(P);
 
       var qr = rate / 100 / 4; // quarterly rate

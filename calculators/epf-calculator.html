@@ -98,7 +98,7 @@
         <li><b>On ₹25K basic:</b> EE ₹3,000 + ER-EPF ₹917 + EPS ₹2,083 = ₹6,000 total monthly</li>
         <li><b>On ₹1L basic:</b> EE ₹12,000 + ER-EPF ₹9,917 + EPS ₹2,083 (capped) = ₹24,000</li>
       </ul>
-      <div class="note mt-2"><span id="fIcon"></span><div><b>New wage ceiling:</b> from 17 September 2026 the EPF/EPS wage ceiling went up from ₹15,000 to ₹25,000. This calculator assumes PF on your full basic + DA. Some employers pay PF only on the ceiling amount, and people who first joined above the ceiling may not be EPS members, in which case the full 12% goes to EPF. Check your payslip and passbook.</div></div>
+      <div class="note mt-2"><span id="fIcon"></span><div><b>New wage ceiling:</b> from 17 September 2026 the EPF/EPS wage ceiling went up from ₹15,000 to ₹25,000. This calculator assumes PF on your full basic + DA. Some employers pay PF only on the ceiling amount, and people who first joined above the ceiling may not be EPS members, in which case the full 12% goes to EPF. Check your payslip and passbook. The 17 September commencement date is reported by a secondary source citing S.O. 5109(E); confirm the original Gazette notification for your contribution period.</div></div>
     </section>
     <!-- guide:start -->
     <section class="mt-4 card reveal" style="max-width:none">
@@ -125,9 +125,9 @@
     </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'epf-calculator', faqs: [
@@ -176,12 +176,14 @@
       const ee = basic * 0.12;
       const eps = Math.min(basic * 0.0833, EPS_CAP);
       const erEpf = basic * 0.12 - eps;
+      const displayEPS = Math.round(eps);
+      const displayEmployerEPF = Math.round(basic * 0.12) - displayEPS;
 
       document.getElementById('rMain').textContent = DC.compact(corpus);
       document.getElementById('rLbl').textContent = 'EPF corpus at age 58 (' + yrs + ' yrs)';
       document.getElementById('rEmpEE').textContent = DC.inr(Math.round(ee));
-      document.getElementById('rEmpER').textContent = DC.inr(Math.round(erEpf));
-      document.getElementById('rEPS').textContent = DC.inr(Math.round(eps));
+      document.getElementById('rEmpER').textContent = DC.inr(displayEmployerEPF);
+      document.getElementById('rEPS').textContent = DC.inr(displayEPS);
       document.getElementById('rInvest').textContent = DC.compact(invested);
 
       let title, text;

@@ -133,9 +133,9 @@
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20260911-1"></script>
-  <script src="/assets/js/layout.js?v=20260911-1"></script>
-  <script src="/assets/js/tools.js?v=20260911-1"></script>
+  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/layout.js?v=20261231-1"></script>
+  <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'rd-calculator', faqs: [
@@ -156,7 +156,7 @@
       const n = DC.fnum(document.getElementById('mo').value);
       document.getElementById('out-m').textContent = '₹' + P.toLocaleString('en-IN');
       document.getElementById('out-t').textContent = n + ' months (' + (n/12).toFixed(1) + ' yrs)';
-      if (P <= 0 || r <= 0 || r > 12 || n <= 0) {
+      if (P <= 0 || r < 0 || r > 12 || n <= 0) {
         ['rMain','rDeposited','rInt','rVsFD','rAvg'].forEach(function (id){document.getElementById(id).textContent='—';});
         return;
       }
