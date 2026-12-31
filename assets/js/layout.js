@@ -192,7 +192,7 @@
     // Load the cookie-notice once per page (self-guarded by dc_consent flag)
     if (!document.querySelector('script[data-dc-consent]')) {
       const cs = document.createElement('script');
-      cs.src = DC.base + 'assets/js/consent.js';
+      cs.src = DC.base + 'assets/js/consent.js?v=20270101-1';
       cs.defer = true;
       cs.setAttribute('data-dc-consent', '1');
       document.body.appendChild(cs);
