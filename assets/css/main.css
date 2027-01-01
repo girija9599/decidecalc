@@ -870,7 +870,7 @@ html:not(.js) .reveal { opacity:1; transform:none; transition:none; }
 }
 
 /* ---------- Ad slots (AdSense-ready) ---------- */
-.ad-slot { display:block; margin:0 auto; max-width:100%; }
+.ad-slot { display:none !important; margin:0 auto; max-width:100%; }
 .ad-slot:not(:empty) { border:1px solid var(--border); border-radius:var(--radius); min-height:110px; overflow:hidden; }
 .ad-slot[hidden], .calc-ad-layout[hidden], .ad-module[hidden] { display:none !important; }
 
@@ -879,11 +879,17 @@ html:not(.js) .reveal { opacity:1; transform:none; transition:none; }
 
 /* In-content + sidebar on calc pages */
 .calc-ad-layout { display:flex; gap:18px; align-items:flex-start; margin-top: 26px; }
-.calc-ad-layout .ad-slot[data-slot="sidebar"] { display:none; }
+.calc-ad-layout .ad-slot[data-slot="sidebar"] { display:none !important; }
 @media (min-width: 1180px){
   .calc-ad-layout { gap: 24px; }
-  .calc-ad-layout .ad-slot[data-slot="sidebar"] { display:flex; flex:0 0 160px; position:sticky; top: 90px; }
 }
+
+.dc-manual-ad { display:block; width:100%; max-width:970px; min-height:220px; margin:48px auto; padding:10px 16px 16px; background:var(--card); border:1px solid var(--border); border-radius:var(--radius); overflow:hidden; position:static; clear:both; }
+.dc-manual-ad[hidden] { display:none !important; }
+.dc-manual-ad-label { display:block; margin:0 0 10px; font-size:.7rem; color:var(--muted); letter-spacing:.04em; }
+.dc-manual-ad .adsbygoogle { min-height:160px; max-width:100%; }
+@media (max-width:560px) { .dc-manual-ad { min-height:180px; margin:48px auto; padding:10px 12px 14px; } .dc-manual-ad .adsbygoogle { min-height:125px; } }
+@media print { .dc-manual-ad { display:none !important; } }
 
 /* ---------- Chart data labels & accessible summaries ---------- */
 .chart-wrap { position:relative; }
