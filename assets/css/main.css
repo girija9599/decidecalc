@@ -244,6 +244,7 @@ p  { color: var(--text); }
 .nav-links a:hover { color: var(--text); background: var(--bg-soft); }
 @media (max-width: 860px){ .nav-links{ display:none; } }
 @media (max-width: 510px){
+  .site-header .container { padding-inline:24px; }
   .nav { gap:6px; padding:8px 0; }
   .brand { gap:7px; }
   .brand-mark { width:32px; height:32px; border-radius:9px; }

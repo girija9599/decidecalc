@@ -22,7 +22,7 @@
   <meta name="twitter:card" content="summary_large_image">
   <meta name="twitter:title" content="Advance Tax Calculator 2026-27: Dates & Interest | DecideCalc">
   <meta name="twitter:description" content="See if you must pay advance tax for 2026-27, how much is due by each date, and the interest under sections 424 and 425 if you paid late or too little.">
-  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-2">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
   <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/advance-tax-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/advance-tax-calculator">
   <!-- Google tag (gtag.js) -->
@@ -130,7 +130,7 @@
       <details class="faq-static"><summary>Can I change my estimate during the year?</summary><div class="faq-a"><p>Yes. Work out the tax again before each date and adjust the next payment. Only the totals paid by each date matter.</p></div></details>
     </section>
   </main>
-  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
   <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
@@ -147,6 +147,15 @@
     const row = function (cells) { return '<tr>' + cells.map(function (c, i) { return '<td' + (i ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; };
 
     function compute() {
+      const amountInputs = document.querySelectorAll('.calc-body input[type="number"]');
+      if (Array.from(amountInputs).some(function (el) { return el.value.trim() === '' || !Number.isFinite(Number(el.value)) || Number(el.value) < 0; })) {
+        ['rMain', 'rTax', 'rBal', 'r425', 'r424'].forEach(function (id) { set(id, '—'); });
+        $('steps').textContent = '';
+        set('recoTitle', 'Check the amount inputs');
+        set('recoText', 'Enter non-negative amounts in every field before calculating advance tax.');
+        set('stepNote', '');
+        return;
+      }
       const r = DC.indiaTax.advanceTax({
         regime: $('regime').value, type: $('type').value, income: val('income'), tds: val('tds'),
         gains: { st20: val('st20'), eq125: val('eq125'), lt125: val('lt125') }, gainFrom: Number($('gainFrom').value),
@@ -171,8 +180,8 @@
         if (n === -1) { set('recoTitle', r.balance > 0 ? 'Pay ' + DC.inr(r.balance) + ' before you file' : 'You are fully paid'); set('recoText', 'The last instalment date for 2026-27 has passed. Interest stops growing once the balance is paid.'); }
         else {
           const need = Math.max(0, r.rows[n].target - total);
-          set('recoTitle', need > 0 ? 'Next: pay ' + DC.inr(need) + ' by ' + r.rows[n].date : 'You are on track for ' + r.rows[n].date);
-          set('recoText', need > 0 ? 'This brings your total up to the required level. Interest on missed dates cannot be undone, but paying now stops more from adding up.' : 'You have already paid enough for the next instalment.');
+          set('recoTitle', need > 0 ? 'Next: pay ' + DC.inr(need) + ' by ' + r.rows[n].date : r.balance > 0 ? 'Balance still unpaid: ' + DC.inr(r.balance) : 'You are fully paid');
+          set('recoText', need > 0 ? 'This brings your total up to the required level. Interest on missed dates cannot be undone, but paying now stops more from adding up.' : r.balance > 0 ? 'The next instalment target may be zero because these gains arose later, but the remaining tax has not been paid. Review the gain date and pay the balance by the applicable deadline.' : 'Your estimated advance tax is fully paid.');
         }
       }
       set('stepNote', r.due ? 'The table treats each empty payment box as nothing paid, including for dates that have not come yet.' : '');

@@ -317,8 +317,8 @@
           manual.addEventListener('input', function () {
             if (manual.value === '' || !isFinite(Number(manual.value))) return;
             const typed = Number(manual.value);
-            // Negative amounts make no sense for money sliders; reject silently.
-            if (typed < 0) return;
+            // Reject negative manual values without leaving an invalid editor beside stale results.
+            if (typed < 0) { manual.value = range.value; return; }
             // Accept any typed value immediately — grow the slider bounds and
             // keep the exact number (no clamping, no step snapping) so nothing
             // is frozen or silently replaced while typing.
@@ -331,6 +331,7 @@
             if (!isFinite(Number(manual.value))) { DC.syncRange(range); return; }
             const typed = Number(manual.value);
             if (typed >= 0) { DC.applyTypedValue(range, typed); DC.syncRange(range); range.dispatchEvent(new Event('input', { bubbles: true })); }
+            else manual.value = range.value;
           });
           manual.addEventListener('blur', function () {
             if (manual.value === '') DC.syncRange(range);

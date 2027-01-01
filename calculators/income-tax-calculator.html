@@ -30,7 +30,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
     <link rel="mask-icon" href="/assets/img/decidecalc-favicon.svg" color="#0F1533">
     <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/main.css?v=20270101-2">
+<link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"Income Tax Calculator — Old vs New Regime FY 2026-27 | DecideCalc","url":"https://www.decidecalc.com/calculators/income-tax-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Free India income tax calculator. Compare old vs new tax regime for FY 2026-27 (Tax Year 2026-27): slabs, standard deduction, 87A rebate, surcharge and cess, with marginal relief.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
@@ -62,8 +62,8 @@
           <h3 style="margin:22px 0 10px;font-size:1.1rem">Deductions (old regime only)</h3>
           <div class="field"><label>80C (PF, ELSS, LIC) — max ₹1.5 L</label>
             <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="d80c" type="number" value="150000" min="0" max="150000"></div></div>
-          <div class="field"><label>80D Health Insurance (self+family)</label>
-            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="d80d" type="number" value="25000" min="0" max="100000"></div></div>
+          <div class="field"><label for="d80d">80D Health Insurance (self, spouse, dependent children; not parents)</label>
+            <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="d80d" type="number" value="25000" min="0" max="25000"></div><label for="seniorInsured" style="display:block;margin-top:8px"><input id="seniorInsured" type="checkbox"> Spouse or dependent child insured is a senior citizen</label><div class="hint">Up to ₹25,000, or ₹50,000 if any insured person in this self/family group is a senior citizen. Parents have a separate limit not modeled here.</div></div>
           <div class="field"><label>HRA + Home Loan Interest (Sec 24)</label>
             <div class="input-wrap"><span class="prefix">₹</span><input class="input with-prefix" id="dhra" type="number" value="60000" min="0" max="500000"></div></div>
           <div class="field"><label>Other deductions (80E, 80G, NPS 80CCD-1B)</label>
@@ -146,7 +146,7 @@
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script>
   <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
@@ -206,9 +206,13 @@
     function compute() {
       const gross = DC.fnum(document.getElementById('income').value);
       const age = document.getElementById('age').value;
+      const d80dInput = document.getElementById('d80d');
+      const d80dLimit = age === 'u60' && !document.getElementById('seniorInsured').checked ? 25000 : 50000;
+      d80dInput.max = d80dLimit;
+      if (DC.fnum(d80dInput.value) > d80dLimit) d80dInput.value = d80dLimit;
       const SD_OLD = 50000, SD_NEW = 75000; // standard deduction for salaried people
       const d80c = Math.max(0, Math.min(150000, DC.fnum(document.getElementById('d80c').value)));
-      const d80d = Math.max(0, DC.fnum(document.getElementById('d80d').value));
+      const d80d = Math.max(0, Math.min(d80dLimit, DC.fnum(d80dInput.value)));
       const dhra = Math.max(0, DC.fnum(document.getElementById('dhra').value));
       const doth = Math.max(0, DC.fnum(document.getElementById('doth').value));
       const totalDed = d80c + d80d + dhra + doth + SD_OLD;
@@ -247,7 +251,7 @@
       });
     }
     document.getElementById('calcBtn').addEventListener('click', compute);
-    ['income','age','d80c','d80d','dhra','doth'].forEach(function (id) { document.getElementById(id).addEventListener('input', compute); });
+    ['income','age','seniorInsured','d80c','d80d','dhra','doth'].forEach(function (id) { document.getElementById(id).addEventListener('input', compute); });
     compute();
 
     document.getElementById('shareBtn').addEventListener('click', function () {

@@ -30,7 +30,7 @@
     <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
     <link rel="mask-icon" href="/assets/img/decidecalc-favicon.svg" color="#0F1533">
     <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/css/main.css?v=20270101-2">
+<link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
   <!-- Google tag (gtag.js) -->
     <!-- SEO Structured Data -->
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","author":{"@type":"Person","name":"Girijashankar Ray","jobTitle":"Founder & Financial Data Analyst","url":"https://www.decidecalc.com/about"},"name":"ESI Contribution Calculator India — Employee & Employer | DecideCalc","url":"https://www.decidecalc.com/calculators/esi-contribution-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Calculate monthly ESI contributions in India: employee 0.75%, employer 3.25%, ₹21,000 wage ceiling and ₹25,000 ceiling for persons with disability. Includes contribution-period continuation guidance.","offers":{"@type":"Offer","price":"0","priceCurrency":"INR"},"inLanguage":"en-IN"}</script>
@@ -64,6 +64,11 @@
             <div class="hint" id="allowance-hint">Optional. Add only allowances or components included in ESI wages by your payroll. Do not guess excluded components.</div>
           </div>
           <div class="field">
+            <label for="paidDays">Paid days in this wage month</label>
+            <input class="input" id="paidDays" type="number" min="1" max="31" step="1" value="30" inputmode="numeric" aria-describedby="paidDays-hint">
+            <div class="hint" id="paidDays-hint">Use actual paid days to check the ₹176 average-daily-wage exemption from the employee share. Default: 30 days.</div>
+          </div>
+          <div class="field">
             <label for="ceiling">Applicable monthly wage ceiling</label>
             <select class="select" id="ceiling" aria-describedby="ceiling-hint">
               <option value="21000" selected>₹21,000 — standard ceiling</option>
@@ -84,7 +89,7 @@
         <div class="result-hero"><div class="big" id="rMain">—</div><div class="lbl" id="rMainLbl">Total monthly ESI contribution</div></div>
         <div class="result-grid">
           <div class="result-stat"><div class="v" id="rWages">—</div><div class="k">ESI wages used</div></div>
-          <div class="result-stat"><div class="v" id="rEmployee">—</div><div class="k">Employee (0.75%)</div></div>
+          <div class="result-stat"><div class="v" id="rEmployee">—</div><div class="k">Employee (0.75%; exempt at ≤₹176/day)</div></div>
           <div class="result-stat"><div class="v" id="rEmployer">—</div><div class="k">Employer (3.25%)</div></div>
           <div class="result-stat"><div class="v" id="rEligibility">—</div><div class="k">Coverage / calculation</div></div>
         </div>
@@ -93,7 +98,7 @@
           <button class="btn btn-accent btn-sm" id="shareBtn" type="button">Share on WhatsApp</button>
           <button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy result</button>
         </div>
-        <div class="reco"><span class="ric" id="recoIc" aria-hidden="true"></span><div><h4 id="recoTitle">Enter ESI wage components accurately</h4><p id="recoText">The calculator applies the stated contribution rates to the full monthly ESI wages. The wage ceiling is an eligibility test; it is not a cap on the wage amount used for contributions when coverage applies.</p></div></div>
+        <div class="reco"><span class="ric" id="recoIc" aria-hidden="true"></span><div><h4 id="recoTitle">Enter ESI wage components accurately</h4><p id="recoText">The calculator checks the employee-share exemption using actual paid days and applies the employer share to full ESI wages. The wage ceiling is an eligibility test, not a cap on contributory wages.</p></div></div>
       </section>
     </div>
 
@@ -105,19 +110,19 @@
         <thead><tr><th>Item</th><th>Formula</th><th class="num">Rate</th></tr></thead>
         <tbody>
           <tr><td>Contributory ESI wages</td><td>Fixed ESI wages + included allowance / wage component</td><td class="num">—</td></tr>
-          <tr><td>Employee contribution</td><td>Contributory ESI wages × 0.0075</td><td class="num">0.75%</td></tr>
+          <tr><td>Employee contribution</td><td>Contributory ESI wages × 0.0075; ₹0 if average daily wage is ≤₹176</td><td class="num">0.75% or exempt</td></tr>
           <tr><td>Employer contribution</td><td>Contributory ESI wages × 0.0325</td><td class="num">3.25%</td></tr>
-          <tr><td>Total monthly contribution</td><td>Employee + employer contribution</td><td class="num">4.00%</td></tr>
+          <tr><td>Total monthly contribution</td><td>Employee + employer contribution</td><td class="num">4.00% normally; 3.25% if employee exempt</td></tr>
         </tbody>
       </table>
       <p class="mt-2">For a person ordinarily assessed at the ceiling, coverage is indicated when monthly ESI wages are at or below ₹21,000 (₹25,000 for a qualifying person with disability). If an employee is already covered and earnings cross the ceiling during a contribution period, ESI contributions generally continue through the end of that period; select the continuation control only for that situation.</p>
-      <div class="note mt-2"><span id="fIcon" aria-hidden="true"></span><div><b>Payroll caveat:</b> “Wages” under the ESI Act and payroll treatment of allowances can be fact-specific. This estimator does not decide which components your employer must include, and it does not replace the ESIC record, wage register, or professional payroll advice.</div></div>
+      <div class="note mt-2"><span id="fIcon" aria-hidden="true"></span><div><b>Payroll caveat:</b> “Wages” under the ESI Act, paid-day counts and payroll treatment of allowances can be fact-specific. This estimator does not decide which components your employer must include, and it does not replace the ESIC record, wage register, or professional payroll advice.</div></div>
     </section>
 
     <section class="mt-4 card reveal" style="max-width:none">
       <h2>Eligibility versus contribution calculation</h2>
       <p class="mt-2"><b>Eligibility:</b> the selected ₹21,000 or ₹25,000 ceiling helps assess whether an employee falls within ESI coverage on wages. <b>Calculation:</b> once coverage applies, the current rates are calculated on the actual contributory ESI wages entered here, not merely on the ceiling amount. This page therefore shows ₹0 when wages are above the applicable ceiling and no continuation is selected; it does not treat that as a wage cap.</p>
-      <p class="mt-2">Contribution periods are generally 1 April–30 September and 1 October–31 March. Whether a particular salary change, joining date, wage component, exemption, or establishment is covered should be verified with ESIC or the employer’s payroll team.</p>
+      <p class="mt-2">Employees whose average daily wage is up to ₹176 are exempt from the employee share; the employer still contributes. Enter the actual number of paid days for the month rather than assuming every month has 30 paid days. Contribution periods are generally 1 April–30 September and 1 October–31 March. Whether a particular salary change, joining date, wage component, exemption, or establishment is covered should be verified with ESIC or the employer’s payroll team.</p>
     </section>
 
     <section class="mt-4 card reveal" style="max-width:none">
@@ -127,8 +132,8 @@
       <p style="margin-top:8px;color:var(--text-soft)"><strong>How this calculator works:</strong> it applies the statutory 0.75% + 3.25% rates to your contributory wages with the wage-ceiling and mid-period continuation rules built in. All maths runs in your browser; confirm current rates with ESIC before payroll decisions. Content reviewed and updated for 2026. Related: <a href="/calculators/gratuity-calculator">Gratuity Calculator</a> · <a href="/calculators/professional-tax-calculator">Professional Tax Calculator</a></p>
     </section>
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
-      <details class="faq-static"><summary>What are the current ESI contribution rates?</summary><div class="faq-a"><p>The employee contribution is 0.75% of contributory wages and the employer contribution is 3.25%, making 4.00% in total. Confirm current rates with ESIC or your payroll team before relying on an estimate, as statutory rules can change.</p></div></details>
-      <details class="faq-static"><summary>How do I calculate ESI deduction on salary?</summary><div class="faq-a"><p>Multiply gross contributory wages by 0.75% for the employee share and 3.25% for the employer share. On ₹18,000/month: ₹135 employee + ₹585 employer = ₹720 total. The calculator above handles ceilings and continuation rules.</p></div></details>
+      <details class="faq-static"><summary>What are the current ESI contribution rates?</summary><div class="faq-a"><p>The employee contribution is normally 0.75% of contributory wages and the employer contribution is 3.25%, making 4.00% in total. At an average daily wage up to ₹176, the employee share is exempt but the employer still pays 3.25%. Confirm current rates with ESIC or your payroll team before relying on an estimate, as statutory rules can change.</p></div></details>
+      <details class="faq-static"><summary>How do I calculate ESI deduction on salary?</summary><div class="faq-a"><p>For employees above the ₹176 average-daily-wage exemption, multiply gross contributory wages by 0.75% for the employee share and 3.25% for the employer share. On ₹18,000/month with 30 paid days: ₹135 employee + ₹585 employer = ₹720 total. At or below ₹176/day the employee share is ₹0 while the employer share remains payable. The calculator above handles ceilings and continuation rules.</p></div></details>
       <details class="faq-static"><summary>Is the ₹21,000 ceiling a cap on contributions?</summary><div class="faq-a"><p>No. It is primarily a coverage threshold. When ESI coverage applies, the contribution is calculated on the actual contributory wages, not capped at ₹21,000. The higher ₹25,000 threshold is for the applicable person-with-disability provision.</p></div></details>
       <details class="faq-static"><summary>What happens if salary crosses the wage ceiling mid-period?</summary><div class="faq-a"><p>If the person was already covered at the beginning of a contribution period and wages cross the ceiling during that period, contributions generally continue until its end. This calculator has a specific continuation control for that case; it is not an eligibility override for a newly joining or otherwise uncovered employee.</p></div></details>
       <details class="faq-static"><summary>Which allowances should be entered as ESI wages?</summary><div class="faq-a"><p>That depends on the statutory definition of wages, the employment terms, and applicable ESIC guidance or decisions. Use your employer’s payroll classification or seek professional advice. This calculator lets you add an included component but cannot determine whether an allowance is legally includible.</p></div></details>
@@ -142,7 +147,7 @@
     </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
   <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
@@ -152,7 +157,7 @@
       'use strict';
 
       DC.page = { slug: 'esi-contribution-calculator', faqs: [
-        { q: 'What are the current ESI contribution rates?', a: 'For the rates used by this calculator, the employee contribution is 0.75% of contributory wages and the employer contribution is 3.25%, making 4.00% in total. Confirm current rates with ESIC or your payroll team before relying on an estimate, as statutory rules can change.' },
+        { q: 'What are the current ESI contribution rates?', a: 'For the rates used by this calculator, the employee contribution is normally 0.75% of contributory wages and the employer contribution is 3.25%, making 4.00% in total. At an average daily wage up to ₹176, the employee share is exempt but the employer still pays 3.25%. Confirm current rates with ESIC or your payroll team before relying on an estimate, as statutory rules can change.' },
         { q: 'Is the ₹21,000 ceiling a cap on contributions?', a: 'No. It is primarily a coverage threshold. When ESI coverage applies, the contribution is calculated on the actual contributory wages, not capped at ₹21,000. The higher ₹25,000 threshold is for the applicable person-with-disability provision.' },
         { q: 'What happens if salary crosses the wage ceiling mid-period?', a: 'If the person was already covered at the beginning of a contribution period and wages cross the ceiling during that period, contributions generally continue until its end. This calculator has a specific continuation control for that case; it is not an eligibility override for a newly joining or otherwise uncovered employee.' },
         { q: 'Which allowances should be entered as ESI wages?', a: 'That depends on the statutory definition of wages, the employment terms, and applicable ESIC guidance or decisions. Use your employer’s payroll classification or seek professional advice. This calculator lets you add an included component but cannot determine whether an allowance is legally includible.' }
@@ -162,7 +167,7 @@
       document.getElementById('recoIc').innerHTML = DC.icon('check');
       document.getElementById('fIcon').innerHTML = DC.icon('shield');
 
-      var DEFAULTS = { wages: '21000', allowance: '0', ceiling: '21000', continued: false };
+      var DEFAULTS = { wages: '21000', allowance: '0', paidDays: '30', ceiling: '21000', continued: false };
       var ids = ['rMain', 'rWages', 'rEmployee', 'rEmployer', 'rEligibility'];
 
       function money(value) {
@@ -192,11 +197,14 @@
       function compute() {
         var wages = readNonNegativeNumber('wages', 'monthly ESI wage');
         var allowance = readNonNegativeNumber('allowance', 'included allowance');
+        var paidDaysElement = document.getElementById('paidDays');
+        var paidDays = Number(paidDaysElement.value);
+        var paidDaysValid = paidDaysElement.value.trim() !== '' && Number.isInteger(paidDays) && paidDays >= 1 && paidDays <= 31 && paidDaysElement.validity.valid;
         var message = document.getElementById('inputMessage');
-        if (!wages.valid || !allowance.valid) {
-          message.textContent = !wages.valid ? wages.message : allowance.message;
+        if (!wages.valid || !allowance.valid || !paidDaysValid) {
+          message.textContent = !wages.valid ? wages.message : !allowance.valid ? allowance.message : 'Enter 1 to 31 paid days for this wage month.';
           clearResults();
-          setRecommendation('Check the wage inputs', 'No contribution is shown until both wage fields contain valid non-negative amounts. Blank, negative, out-of-range and invalid decimal inputs are not treated as zero.');
+          setRecommendation('Check the wage inputs', 'No contribution is shown until both wage fields and paid days are valid. Blank, negative, out-of-range and invalid decimal inputs are not treated as zero.');
           return;
         }
 
@@ -206,7 +214,8 @@
         var continued = document.getElementById('continued').checked;
         var withinCeiling = contributoryWages <= ceiling;
         var contributionApplies = withinCeiling || continued;
-        var employee = contributionApplies ? contributoryWages * 0.0075 : 0;
+        var dailyWageExempt = contributoryWages / paidDays <= 176;
+        var employee = contributionApplies && !dailyWageExempt ? contributoryWages * 0.0075 : 0;
         var employer = contributionApplies ? contributoryWages * 0.0325 : 0;
         var total = employee + employer;
 
@@ -219,6 +228,10 @@
           document.getElementById('rEligibility').textContent = '₹0 wages';
           document.getElementById('rMainLbl').textContent = 'No contribution on ₹0 entered wages';
           setRecommendation('₹0 is a valid wage input', 'The contribution is ₹0 because the monthly ESI wages entered are ₹0. Verify that this accurately represents the payroll month before using the result.');
+        } else if (dailyWageExempt && contributionApplies) {
+          document.getElementById('rEligibility').textContent = 'Employee share exempt';
+          document.getElementById('rMainLbl').textContent = 'Employer contribution; employee exempt';
+          setRecommendation('Average daily wage exemption applies', 'At ' + money(contributoryWages) + ' over ' + paidDays + ' paid days, average daily wages are at or below ₹176. The employee share is ₹0, while the employer still pays 3.25% on the entered ESI wages.');
         } else if (withinCeiling) {
           document.getElementById('rEligibility').textContent = 'Within ceiling';
           document.getElementById('rMainLbl').textContent = 'Total monthly ESI contribution';
@@ -235,7 +248,7 @@
       }
 
       document.getElementById('calcBtn').addEventListener('click', compute);
-      ['wages', 'allowance', 'ceiling', 'continued'].forEach(function (id) {
+      ['wages', 'allowance', 'paidDays', 'ceiling', 'continued'].forEach(function (id) {
         var element = document.getElementById(id);
         element.addEventListener('input', compute);
         element.addEventListener('change', compute);
@@ -243,6 +256,7 @@
       document.getElementById('resetBtn').addEventListener('click', function () {
         document.getElementById('wages').value = DEFAULTS.wages;
         document.getElementById('allowance').value = DEFAULTS.allowance;
+        document.getElementById('paidDays').value = DEFAULTS.paidDays;
         document.getElementById('ceiling').value = DEFAULTS.ceiling;
         document.getElementById('continued').checked = DEFAULTS.continued;
         compute();
@@ -252,7 +266,7 @@
         DC.shareWhatsApp('My monthly ESI contribution: ' + document.getElementById('rMain').textContent + ' (employee ' + document.getElementById('rEmployee').textContent + ', employer ' + document.getElementById('rEmployer').textContent + ') — via DecideCalc');
       });
       document.getElementById('copyBtn').addEventListener('click', function () {
-        DC.copyResult('ESI Contribution Calculator\nESI wages used: ' + document.getElementById('rWages').textContent + '\nEmployee (0.75%): ' + document.getElementById('rEmployee').textContent + '\nEmployer (3.25%): ' + document.getElementById('rEmployer').textContent + '\nTotal: ' + document.getElementById('rMain').textContent + '\nStatus: ' + document.getElementById('rEligibility').textContent);
+        DC.copyResult('ESI Contribution Calculator\nESI wages used: ' + document.getElementById('rWages').textContent + '\nPaid days: ' + document.getElementById('paidDays').value + '\nEmployee (0.75% or exempt): ' + document.getElementById('rEmployee').textContent + '\nEmployer (3.25%): ' + document.getElementById('rEmployer').textContent + '\nTotal: ' + document.getElementById('rMain').textContent + '\nStatus: ' + document.getElementById('rEligibility').textContent);
       });
 
       compute();
