@@ -133,7 +133,7 @@
 </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
   <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
@@ -157,6 +157,8 @@
       const dStr = document.getElementById('date').value;
       if (!dStr) {
         ['rMain','rFY','rAY','rQ','rCalYr','rFYStart','rFYEnd'].forEach(function(id){document.getElementById(id).textContent='—';});
+        document.getElementById('rLbl').textContent = 'Select a date';
+        document.getElementById('rAYLbl').textContent = 'Assessment Year / Tax Year';
         return;
       }
       const d = new Date(dStr + 'T00:00:00');

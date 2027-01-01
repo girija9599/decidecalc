@@ -293,7 +293,7 @@
     </section>
   </main>
 
-  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
   <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
@@ -373,12 +373,14 @@
     /* ---------- Main calculation ---------- */
     function compute() {
       var ff = getFitment();
+      var custom = document.getElementById('fitmentFactor').value === 'custom' ? document.getElementById('customFitment') : null;
       var o = estimate(ff);
-      if (o.basic <= 0) {
-        document.getElementById('rMain').textContent = '—';
-        document.getElementById('rGross').textContent = '—';
-        document.getElementById('rIncrease').textContent = '—';
-        document.getElementById('rPct').textContent = '—';
+      if (o.basic <= 0 || !Number.isFinite(ff) || (custom && (!custom.validity.valid || custom.value.trim() === '' || ff < 1 || ff > 5))) {
+        ['rMain', 'rGross', 'rIncrease', 'rPct'].forEach(function (id) { document.getElementById(id).textContent = '—'; });
+        document.getElementById('rLbl').textContent = 'Enter a valid fitment factor (1–5)';
+        document.getElementById('recoTitle').textContent = 'Check the scenario inputs';
+        document.getElementById('recoText').textContent = 'Enter a positive basic pay and a fitment factor between 1 and 5 before using this projection.';
+        document.getElementById('breakdownSection').style.display = 'none';
         return;
       }
       var monthlyIncrease = o.increase, pctIncrease = o.pct, annualIncrease = o.increase * 12;
@@ -479,7 +481,14 @@
 
     /* ---------- Arrears Calculator ---------- */
     function computeArrears() {
-      var o = estimate(getFitment());
+      var ff = getFitment();
+      var custom = document.getElementById('fitmentFactor').value === 'custom' ? document.getElementById('customFitment') : null;
+      if (!Number.isFinite(ff) || (custom && (!custom.validity.valid || custom.value.trim() === '' || ff < 1 || ff > 5))) {
+        document.getElementById('arrearsResult').innerHTML = '<div class="cpc-note">Enter a fitment factor from 1 to 5 before estimating arrears.</div>';
+        document.getElementById('arrearsResult').style.display = '';
+        return;
+      }
+      var o = estimate(ff);
       var basic = o.basic;
 
       var effectiveDate = new Date(document.getElementById('arrearsDate').value + '-01');

@@ -92,11 +92,11 @@
           <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
             <li><b>Covered employer</b>: Gratuity = last monthly wages ÷ 26 × 15 × years of service. A part year of more than 6 months counts as a full year.</li>
             <li><b>Not covered</b>: same formula, but use 15-day basis on a 30-day month and use actual completed years (no rounding).</li>
-            <li><b>Cap</b>: maximum tax-free gratuity is ₹20 lakh . Above that is taxable at your slab.</li>
+            <li><b>Cap</b>: gratuity payable under the covered-employer statutory formula is currently capped at ₹20 lakh. A separate contractual payment above that is not estimated here; its tax treatment needs individual review.</li>
             <li><b>Minimum service</b>: 5 continuous years for permanent staff and 1 year for fixed-term staff, who get it in proportion to the contract period. No minimum applies on death or disablement. Some courts have accepted 4 years 240 days as 5 years, so ask your employer if you are close.</li>
             <li><b>New wage definition</b>: from 21 November 2025, if allowances such as HRA are more than 50% of total pay, the extra part is added back to wages. If your basic + DA is below half of your pay, enter about 50% of your total pay above.</li>
           </ul>
-          <div class="note mt-2"><span id="fIcon"></span><div><b>Tip:</b> this calculator uses the legal minimum formula. Your employer can pay more, but tax exemption stops at ₹20 lakh across all jobs.</div></div>
+          <div class="note mt-2"><span id="fIcon"></span><div><b>Tip:</b> this calculator estimates statutory gratuity for a covered employer, capped at ₹20 lakh. A separate contractual excess and prior gratuity received are not included; confirm tax exemption with payroll.</div></div>
         </section>
       </div>
       <div class="ad-slot" data-slot="sidebar"></div>
@@ -132,7 +132,7 @@
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script>
   <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
@@ -164,8 +164,9 @@
       const whole = Math.floor(yrsRaw);
       const yrs = fixedTerm ? yrsRaw : covered && yrsRaw - whole > 0.5001 ? whole + 1 : whole;
       const daysBase = covered ? 26 : 30;
-      const grat = eligible ? (sal / daysBase) * 15 * yrs : 0;
+      const formulaAmount = eligible ? (sal / daysBase) * 15 * yrs : 0;
       const cap = 2000000;
+      const grat = covered ? Math.min(formulaAmount, cap) : formulaAmount;
       const taxFree = Math.min(grat, cap);
       const taxable = Math.max(0, grat - cap);
 
@@ -177,6 +178,7 @@
 
       const title = document.getElementById('recoTitle'), txt = document.getElementById('recoText');
       if (!eligible) { title.textContent = 'Not yet eligible'; txt.textContent = 'You need ' + minYears + (minYears > 1 ? ' years' : ' year') + ' of service. Before that, gratuity is paid only on death or disablement.' + (yrsRaw >= 4.6 && !fixedTerm ? ' Some courts have accepted 4 years 240 days as 5 years, so ask your employer.' : ''); }
+      else if (covered && formulaAmount > cap) { title.textContent = 'Statutory maximum reached'; txt.textContent = 'The formula exceeds ₹20 lakh, but this covered-employer estimate applies the current statutory maximum. Any additional contractual amount and its tax treatment must be assessed separately.'; }
       else if (taxable > 0) { title.textContent = 'Portion exceeds tax-free cap'; txt.textContent = '₹' + Math.round(taxFree).toLocaleString('en-IN') + ' is tax-free (₹20L cap). The remaining ' + DC.inr(Math.round(taxable)) + ' is taxable at your slab — make sure payroll taxes it correctly at exit.'; }
       else { title.textContent = 'Fully tax-free'; txt.textContent = 'Your gratuity of ' + DC.inr(Math.round(grat)) + ' is below the ₹20L cap and fully exempt. Your employer should pay it within 30 days of your exit.'; }
 

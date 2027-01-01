@@ -130,7 +130,7 @@
       <details class="faq-static"><summary>Can I change my estimate during the year?</summary><div class="faq-a"><p>Yes. Work out the tax again before each date and adjust the next payment. Only the totals paid by each date matter.</p></div></details>
     </section>
   </main>
-  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
   <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
@@ -171,8 +171,8 @@
         if (n === -1) { set('recoTitle', r.balance > 0 ? 'Pay ' + DC.inr(r.balance) + ' before you file' : 'You are fully paid'); set('recoText', 'The last instalment date for 2026-27 has passed. Interest stops growing once the balance is paid.'); }
         else {
           const need = Math.max(0, r.rows[n].target - total);
-          set('recoTitle', need > 0 ? 'Next: pay ' + DC.inr(need) + ' by ' + r.rows[n].date : 'You are on track for ' + r.rows[n].date);
-          set('recoText', need > 0 ? 'This brings your total up to the required level. Interest on missed dates cannot be undone, but paying now stops more from adding up.' : 'You have already paid enough for the next instalment.');
+          set('recoTitle', need > 0 ? 'Next: pay ' + DC.inr(need) + ' by ' + r.rows[n].date : r.balance > 0 ? 'Balance still unpaid: ' + DC.inr(r.balance) : 'You are fully paid');
+          set('recoText', need > 0 ? 'This brings your total up to the required level. Interest on missed dates cannot be undone, but paying now stops more from adding up.' : r.balance > 0 ? 'The next instalment target may be zero because these gains arose later, but the remaining tax has not been paid. Review the gain date and pay the balance by the applicable deadline.' : 'Your estimated advance tax is fully paid.');
         }
       }
       set('stepNote', r.due ? 'The table treats each empty payment box as nothing paid, including for dates that have not come yet.' : '');

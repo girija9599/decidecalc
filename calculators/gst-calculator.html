@@ -135,7 +135,7 @@
   </main>
 
   <script defer src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
-  <script src="/assets/js/core.js?v=20261231-1"></script>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
   <script src="/assets/js/tools.js?v=20261231-1"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
@@ -160,7 +160,9 @@
     }
 
     function showInvalid(message) {
+      ['rBase', 'rGst', 'rCgst', 'rSgst'].forEach(function (id) { document.getElementById(id).textContent = '—'; });
       document.getElementById('rTotal').textContent = '—';
+      document.getElementById('gstChart').parentElement.hidden = true;
       document.getElementById('rTotalLbl').textContent = 'Enter valid values';
       document.getElementById('recoTitle').textContent = 'Check your input';
       document.getElementById('recoText').textContent = message;
@@ -194,6 +196,7 @@
       if (mode === 'add') { base = amount; gst = amount * rate / 100; total = amount + gst; }
       else { total = amount; base = amount / (1 + rate / 100); gst = total - base; }
       const cgst = gst / 2, sgst = gst / 2;
+      document.getElementById('gstChart').parentElement.hidden = false;
 
       document.getElementById('rBase').textContent = DC.inr(base, base % 1 === 0 ? 0 : 2);
       document.getElementById('rGst').textContent = DC.inr(gst, gst % 1 === 0 ? 0 : 2);
