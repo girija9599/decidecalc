@@ -39,6 +39,16 @@ function fail(msg) { failures.push(msg); console.log('  FAIL  ' + msg); }
 function ok(msg) { console.log('  ok    ' + msg); }
 const sleep = ms => new Promise(r => setTimeout(r, ms));
 
+// Google ad/analytics requests cannot load in an offline or blocked test
+// environment. Only a *resource-load* failure (net::ERR_*) from these hosts is
+// ignored; a page error, a same-origin failure, or any error that carries a
+// script location still fails the run.
+const BLOCKED_AD_HOSTS = /(^|\.)(googlesyndication\.com|googleadservices\.com|doubleclick\.net|googletagmanager\.com|google-analytics\.com|analytics\.google\.com)$/i;
+function isBlockedAdRequest(msg) {
+  const loc = msg.location ? msg.location().url : '';
+  return /^Failed to load resource: net::ERR_/.test(msg.text()) && BLOCKED_AD_HOSTS.test((loc || '').replace(/^https?:\/\//, '').split(/[/?#]/)[0]);
+}
+
 (async () => {
   const browser = await chromium.launch({ channel: 'chrome', headless: true });
 
@@ -47,7 +57,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const page = await ctx.newPage();
     const errors = [];
     const badResponses = [];
-    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('console', m => { if (m.type() === 'error' && !isBlockedAdRequest(m)) errors.push(m.text()); });
     page.on('pageerror', e => errors.push('pageerror: ' + e.message));
     page.on('response', r => {
       const u = r.url();
@@ -96,7 +106,9 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
         if (!aria) fail(slug + ' chart missing aria-label');
       }
 
-      const faqs = await page.locator('.faq-item, details.faq-item').count();
+      // Calculators render FAQs as <details class="faq-static">; guides use
+      // <details class="faq-item">. Both are the site's canonical FAQ markup.
+      const faqs = await page.locator('details.faq-static, details.faq-item').count();
       if (faqs < 3) fail(slug + ' faq count = ' + faqs);
 
       const rel = await page.locator('#relatedTools a').count();
@@ -169,7 +181,7 @@ const sleep = ms => new Promise(r => setTimeout(r, ms));
     const page = await ctx.newPage();
     const errors = [];
     page.on('pageerror', e => errors.push(e.message));
-    page.on('console', m => { if (m.type() === 'error') errors.push(m.text()); });
+    page.on('console', m => { if (m.type() === 'error' && !isBlockedAdRequest(m)) errors.push(m.text()); });
     await page.goto(BASE + r, { waitUntil: 'load' });
     await sleep(600);
     const overX = await page.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth + 1);
