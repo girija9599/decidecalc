@@ -87,7 +87,7 @@
       <h3 class="mt-3" style="font-size:1.2rem">Worked example: ₹95,000 Activa at 11% for 2 years</h3>
       <p style="margin-top:8px">An Activa 6G on-road at ₹95,000 with a 20% down payment of ₹19,000 leaves P = ₹76,000. At 11% for 24 months, the EMI is ₹3,542 per month — total repayment ₹85,013, of which ₹9,013 is interest. Stretch the same loan to 36 months and the EMI eases to ₹2,488 but interest rises to ₹13,573. Now the reality check: that ₹9,013 interest on a 2-year loan is the price of convenience — while the scooter itself depreciates about ₹30,000 in the first year. If you can save for 4–5 months instead, a cash purchase is materially cheaper; if you need the scooter now (commute, deliveries), the EMI is doing real work for you.</p>
       <h3 class="mt-3" style="font-size:1.2rem">Scooter financing in India: what to expect</h3>
-      <p style="margin-top:8px">Scooters are financed through the same two-wheeler lenders as bikes — TVS Credit, Hero FinCorp, Bajaj Auto Finance, IDFC First, Kotak, Shriram, and manufacturer tie-ups at every dealership. Rates run <strong>10–14% reducing balance</strong> for good profiles, 14–18% for entry-level buyers or flat-rate quotes (a "9% flat" quote really costs ~16–17% reducing — always ask). Lenders fund up to 90–100% of on-road value, but the add-ons decide the deal: processing fees of 2–3% (often ₹1,000–₹2,500), mandatory first-year insurance bundled at inflated dealer prices (compare with buying online — this alone can save ₹2,000–₹4,000), and accessories added into the loan. Watch for <strong>structured schemes</strong> with a balloon final instalment and for EMI "holidays" (pay 2 EMIs after 60 days) that quietly capitalise interest. For delivery workers and students, many NBFCs now approve on Aadhaar + PAN + bank statements without income proof — at a rate premium. Since scooters change hands cheaply on the used market, keep the tenure at 24–36 months; a 48-month loan outlives the ownership for most buyers.</p>
+      <p style="margin-top:8px">Scooters are financed through the same two-wheeler lenders as bikes — TVS Credit, Hero FinCorp, Bajaj Auto Finance, IDFC First, Kotak, Shriram, and manufacturer tie-ups at every dealership. Illustrative example rates may be modeled at <strong>10–14% reducing balance</strong> for good profiles, 14–18% for entry-level buyers or flat-rate quotes (a "9% flat" quote really costs ~16–17% reducing — always ask). Lenders fund up to 90–100% of on-road value, but the add-ons decide the deal: processing fees of 2–3% (often ₹1,000–₹2,500), mandatory first-year insurance bundled at inflated dealer prices (compare with buying online — this alone can save ₹2,000–₹4,000), and accessories added into the loan. Watch for <strong>structured schemes</strong> with a balloon final instalment and for EMI "holidays" (pay 2 EMIs after 60 days) that quietly capitalise interest. For delivery workers and students, many NBFCs now approve on Aadhaar + PAN + bank statements without income proof — at a rate premium. Since scooters change hands cheaply on the used market, keep the tenure at 24–36 months; a 48-month loan outlives the ownership for most buyers.</p>
       <h3 class="mt-3" style="font-size:1.2rem">Tips before financing a scooter</h3>
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
         <li><b>Compare the insurance line:</b> dealer-bundled first-year insurance often costs ₹2,000–₹4,000 more than the same policy bought online.</li>
@@ -110,7 +110,7 @@
     </section>
     <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
       <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
-        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+        <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12529" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Reset of floating interest rate on EMI-based personal loans</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
       </ul>
       <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
@@ -139,8 +139,8 @@
       const down  = Math.min(price, document.getElementById('down') ? fnum(document.getElementById('down')) : 0);
       const rate  = fnum(document.getElementById('rate'));
       const months= fnum(document.getElementById('term'));
-      const taxP  = document.getElementById('tax') ? fnum(document.getElementById('tax')) / 100 : 0;
-      const fees  = document.getElementById('fees') ? fnum(document.getElementById('fees')) : 0;
+      const taxP  = document.getElementById('tax') ? Math.max(0, fnum(document.getElementById('tax'))) / 100 : 0;
+      const fees  = document.getElementById('fees') ? Math.max(0, fnum(document.getElementById('fees'))) : 0;
 
       document.getElementById('out-price').textContent = C.fmt(price);
       if (document.getElementById('out-down')) document.getElementById('out-down').textContent = C.fmt(down);
@@ -193,6 +193,9 @@
       if (loan > 0 && pmt > 0) {
         C.renderTable(document.getElementById('amortiBody'), C.amortize(loan, rate, months), C.fmt);
         document.getElementById('amortiSection').style.display = '';
+      } else {
+        document.getElementById('amortiBody').innerHTML = '';
+        document.getElementById('amortiSection').style.display = 'none';
       }
     }
 

@@ -86,8 +86,8 @@
       <div class="note mt-2"><span id="fIcon"></span><div><b>Formula:</b> M = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), where P = principal, r = monthly rate (annual ÷ 12 ÷ 100), n = number of monthly instalments.</div></div>
       <h3 class="mt-3" style="font-size:1.2rem">Worked example: ₹5,00,000 loan at 11% for 4 years</h3>
       <p style="margin-top:8px">With P = ₹5,00,000, r = 0.009167 and n = 48, the monthly payment is ₹12,923 — total repayment ₹6,20,293, of which ₹1,20,293 is interest. If the same loan came from an NBFC at 12.5%, the payment rises to ₹13,290 and total interest to ₹1,37,920 — ₹17,627 more for the same ₹5 lakh. That is what two percentage points of rate actually cost, and why comparing lenders on the annual reducing rate (not the EMI) is the highest-value two minutes in borrowing.</p>
-      <h3 class="mt-3" style="font-size:1.2rem">Typical loan rates in India (2026)</h3>
-      <p style="margin-top:8px">Because this tool works for any loan type, here's the rate landscape you should be testing against: <strong>home loans</strong> 8.25–9.5% (the cheapest credit in the system, RBI repo-linked); <strong>loan against property</strong> 9–12%; <strong>gold loans</strong> 9–14%; <strong>new-car loans</strong> 8.5–11%; <strong>education loans</strong> 8.25–12%; <strong>used-car loans</strong> 12–16%; <strong>personal loans</strong> 10.5–16% at banks, 16–24% at NBFCs/fintechs; <strong>credit-card EMIs</strong> 13–24%; <strong>two-wheeler loans</strong> 9–18%. If a quote lands far above its band, either your credit profile is pricing it there or the lender is quoting a flat rate — a "9% flat" quote equals roughly 16–17% reducing, the classic two-wheeler trap. Enter the quoted numbers above and check the total interest line: it is the single number that makes loan offers comparable.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">Typical loan rates in India (illustrative examples, not current bank rates)</h3>
+      <p style="margin-top:8px">Because this tool works for any loan type, here are illustrative rate ranges to test (not current bank quotes): <strong>home loans</strong> 8.25–9.5% (the cheapest credit in the system, RBI repo-linked); <strong>loan against property</strong> 9–12%; <strong>gold loans</strong> 9–14%; <strong>new-car loans</strong> 8.5–11%; <strong>education loans</strong> 8.25–12%; <strong>used-car loans</strong> 12–16%; <strong>personal loans</strong> 10.5–16% at banks, 16–24% at NBFCs/fintechs; <strong>credit-card EMIs</strong> 13–24%; <strong>two-wheeler loans</strong> 9–18%. If a quote lands far above its band, either your credit profile is pricing it there or the lender is quoting a flat rate — a "9% flat" quote equals roughly 16–17% reducing, the classic two-wheeler trap. Enter the quoted numbers above and check the total interest line: it is the single number that makes loan offers comparable.</p>
       <h3 class="mt-3" style="font-size:1.2rem">How amortization works inside every payment</h3>
       <p style="margin-top:8px">Each EMI splits into interest and principal, and the split shifts over time: in month 1 of the ₹5 lakh example, ₹4,583 of your ₹12,923 is interest and only ₹8,340 is principal; by the final year the ratio has flipped almost entirely. This is why prepaying early saves far more interest than prepaying late — money prepaid in year 1 stops a full tenure's worth of interest accrual on that amount. It also explains the counterintuitive rule that a shorter tenure is almost always cheaper overall, even at a painful EMI: the same ₹5 lakh at 11% for 3 years costs ₹16,369/month but only ₹89,297 in total interest — ₹30,996 less than the 4-year version.</p>
       <h3 class="mt-3" style="font-size:1.2rem">How this calculator works</h3>
@@ -104,7 +104,7 @@
     </section>
     <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
       <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
-        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+        <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12529" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Reset of floating interest rate on EMI-based personal loans</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
       </ul>
       <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
@@ -133,8 +133,8 @@
       const down  = Math.min(price, document.getElementById('down') ? fnum(document.getElementById('down')) : 0);
       const rate  = fnum(document.getElementById('rate'));
       const months= fnum(document.getElementById('term'));
-      const taxP  = document.getElementById('tax') ? fnum(document.getElementById('tax')) / 100 : 0;
-      const fees  = document.getElementById('fees') ? fnum(document.getElementById('fees')) : 0;
+      const taxP  = document.getElementById('tax') ? Math.max(0, fnum(document.getElementById('tax'))) / 100 : 0;
+      const fees  = document.getElementById('fees') ? Math.max(0, fnum(document.getElementById('fees'))) : 0;
 
       document.getElementById('out-price').textContent = C.fmt(price);
       if (document.getElementById('out-down')) document.getElementById('out-down').textContent = C.fmt(down);
@@ -188,6 +188,9 @@
       if (loan > 0 && pmt > 0) {
         C.renderTable(document.getElementById('amortiBody'), C.amortize(loan, rate, months), C.fmt);
         document.getElementById('amortiSection').style.display = '';
+      } else {
+        document.getElementById('amortiBody').innerHTML = '';
+        document.getElementById('amortiSection').style.display = 'none';
       }
     }
 

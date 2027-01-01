@@ -191,10 +191,10 @@
       const down = Math.min(price, DC.fnum(document.getElementById('down').value));
       const rate = DC.fnum(document.getElementById('rate').value) / 100;
       const years = DC.fnum(document.getElementById('term').value);
-      const taxPct = DC.fnum(document.getElementById('tax').value) / 100;
-      const ins = DC.fnum(document.getElementById('ins').value);
-      const pmiPct = DC.fnum(document.getElementById('pmi').value) / 100;
-      const hoa = DC.fnum(document.getElementById('hoa').value);
+      const taxPct = Math.max(0, DC.fnum(document.getElementById('tax').value)) / 100;
+      const ins = Math.max(0, DC.fnum(document.getElementById('ins').value));
+      const pmiPct = Math.max(0, DC.fnum(document.getElementById('pmi').value)) / 100;
+      const hoa = Math.max(0, DC.fnum(document.getElementById('hoa').value));
 
       document.getElementById('out-price').textContent = compact(price);
       document.getElementById('out-down').textContent = compact(down);
