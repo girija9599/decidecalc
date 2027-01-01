@@ -91,8 +91,8 @@
       <div class="note mt-2"><span id="fIcon"></span><div><b>Formula:</b> EMI = P × r × (1+r)ⁿ ÷ ((1+r)ⁿ − 1), where P = loan amount (+ processing fee if financed), r = monthly rate (annual ÷ 12 ÷ 100), n = months.</div></div>
       <h3 class="mt-3" style="font-size:1.2rem">Worked example: ₹3,00,000 personal loan at 12% for 4 years</h3>
       <p style="margin-top:8px">With P = ₹3,00,000, r = 0.01 and n = 48, the EMI is ₹7,900 per month — total repayment ₹3,79,207, of which ₹79,207 is interest. Add the typical 2% processing fee (₹6,000) financed into the loan and the EMI becomes ₹8,058 with ₹80,791 in interest. Compare that against stretching the same loan to 5 years: the EMI eases to ₹6,673 but interest climbs to ₹1,00,400 — ₹21,000 more for ₹1,200/month of relief. Personal loans are the most expensive mainstream credit in India after credit cards, which is exactly why tenure discipline matters most here.</p>
-      <h3 class="mt-3" style="font-size:1.2rem">What personal loans actually cost in India (2026)</h3>
-      <p style="margin-top:8px">Rates from HDFC, ICICI, Axis, Kotak, Bajaj Finserv and IDFC First run roughly <strong>10.5–16% per year</strong>: below 11% for salaried borrowers with a CIBIL score of 780+ at large employers, 12–14% for average profiles, and 16–24% for NBFC/fintech lending to thin-file borrowers. Digital lenders' "instant" loans at 24%+ should be treated as emergency credit. Beyond the rate, the fee stack matters: <strong>processing fees of 1–2.5% plus GST</strong>, documentation charges, bounce fees of ₹500–₹1,200, late penalties of 2–3% monthly, and <strong>foreclosure/prepayment charges of 2–5%</strong> (many banks now waive foreclosure after 12 EMIs — RBI has pushed for this). Your eligibility is driven by FOIR — banks want total EMIs under 50–55% of net income — and a CIBIL score above 750. Good uses: consolidating credit-card debt at 36–42% into a 12–14% loan (genuine arithmetic win), medical emergencies, family events. Poor uses: vacations, gadgets — anything that depreciates faster than the interest accrues or leaves nothing behind.</p>
+      <h3 class="mt-3" style="font-size:1.2rem">What personal loans actually cost in India (illustrative examples, not current bank rates)</h3>
+      <p style="margin-top:8px">Illustrative example ranges (not current bank quotes): large-bank and NBFC personal loans may be modeled at <strong>10.5–16% per year</strong>: below 11% for salaried borrowers with a CIBIL score of 780+ at large employers, 12–14% for average profiles, and 16–24% for NBFC/fintech lending to thin-file borrowers. Digital lenders' "instant" loans at 24%+ should be treated as emergency credit. Beyond the rate, the fee stack matters: <strong>processing fees of 1–2.5% plus GST</strong>, documentation charges, bounce fees of ₹500–₹1,200, late penalties of 2–3% monthly, and <strong>foreclosure/prepayment charges of 2–5%</strong> (many banks now waive foreclosure after 12 EMIs — RBI has pushed for this). Your eligibility is driven by FOIR — banks want total EMIs under 50–55% of net income — and a CIBIL score above 750. Good uses: consolidating credit-card debt at 36–42% into a 12–14% loan (genuine arithmetic win), medical emergencies, family events. Poor uses: vacations, gadgets — anything that depreciates faster than the interest accrues or leaves nothing behind.</p>
       <h3 class="mt-3" style="font-size:1.2rem">Tips before taking a personal loan</h3>
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
         <li><b>Compare the annual reducing rate, not the monthly EMI:</b> fintech ads quote "1.5% per month" — that's 18% a year (and ~32% in flat-rate terms).</li>
@@ -115,7 +115,7 @@
     </section>
     <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
       <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
-        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+        <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12529" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Reset of floating interest rate on EMI-based personal loans</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
       </ul>
       <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
@@ -144,8 +144,8 @@
       const down  = Math.min(price, document.getElementById('down') ? fnum(document.getElementById('down')) : 0);
       const rate  = fnum(document.getElementById('rate'));
       const months= fnum(document.getElementById('term'));
-      const taxP  = document.getElementById('tax') ? fnum(document.getElementById('tax')) / 100 : 0;
-      const fees  = document.getElementById('fees') ? fnum(document.getElementById('fees')) : 0;
+      const taxP  = document.getElementById('tax') ? Math.max(0, fnum(document.getElementById('tax'))) / 100 : 0;
+      const fees  = document.getElementById('fees') ? Math.max(0, fnum(document.getElementById('fees'))) : 0;
 
       document.getElementById('out-price').textContent = C.fmt(price);
       if (document.getElementById('out-down')) document.getElementById('out-down').textContent = C.fmt(down);
@@ -199,6 +199,9 @@
       if (loan > 0 && pmt > 0) {
         C.renderTable(document.getElementById('amortiBody'), C.amortize(loan, rate, months), C.fmt);
         document.getElementById('amortiSection').style.display = '';
+      } else {
+        document.getElementById('amortiBody').innerHTML = '';
+        document.getElementById('amortiSection').style.display = 'none';
       }
     }
 

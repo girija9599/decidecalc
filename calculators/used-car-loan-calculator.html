@@ -92,7 +92,7 @@
       <h3 class="mt-3" style="font-size:1.2rem">Worked example: ₹5,00,000 used car at 12.5% for 4 years</h3>
       <p style="margin-top:8px">A 3-year-old hatchback sedan agreed at ₹5,00,000 with a 20% down payment of ₹1,00,000 leaves P = ₹4,00,000. At 12.5% for 48 months (r = 0.010417, n = 48), the EMI is ₹10,632 per month — total repayment ₹5,10,336, of which ₹1,10,336 is interest. Compare the same ₹4,00,000 on a new-car rate of 9%: the EMI would be ₹9,954 and interest just ₹77,793 — the used-car premium costs ₹32,543 extra over 4 years. That's the price of buying a depreciated asset, and it's often still worthwhile: you avoided the 30–40% first-year depreciation a new car suffers.</p>
       <h3 class="mt-3" style="font-size:1.2rem">How used-car financing works in India</h3>
-      <p style="margin-top:8px">The used-car market has formalised fast: certified pre-owned channels (Maruti Suzuki True Value, Hyundai Promise, Honda Autoterrace, Mahindra First Choice) and online players (Spinny, Cars24, OLX Autostore) now sell most cars with warranty and financing tie-ups. Rates run <strong>12–16% per year</strong> at HDFC, Kotak, Axis and used-car NBFCs like Mahindra Finance and Cholamandalam — versus 8.5–11% on new. Three structural quirks matter. <strong>Funding is valuation-based:</strong> the lender's own valuator prices the car, and they'll fund 80–90% of <em>their</em> valuation, not necessarily your agreed price — the gap comes from your pocket. <strong>Age caps apply:</strong> most lenders want the car under 8–10 years old at the end of the tenure, which limits older cars to short loans. <strong>Paperwork is the real risk:</strong> insist on the RC transfer in your name, removal of the seller's hypothecation (NOC from their lender if the car was financed), insurance transfer, and a clean challan/RTO record — a car with a pending loan hypothecation is the most common trap in private-party deals. Budget ₹3,000–₹8,000 for transfer fees and ₹1,500–₹3,000 processing fee plus GST on the loan itself.</p>
+      <p style="margin-top:8px">The used-car market has formalised fast: certified pre-owned channels (Maruti Suzuki True Value, Hyundai Promise, Honda Autoterrace, Mahindra First Choice) and online players (Spinny, Cars24, OLX Autostore) now sell most cars with warranty and financing tie-ups. Illustrative example range (not current lender quotes): used-car rates may be modeled at <strong>12–16% per year</strong>, versus 8.5–11% on new. Three structural quirks matter. <strong>Funding is valuation-based:</strong> the lender's own valuator prices the car, and they'll fund 80–90% of <em>their</em> valuation, not necessarily your agreed price — the gap comes from your pocket. <strong>Age caps apply:</strong> most lenders want the car under 8–10 years old at the end of the tenure, which limits older cars to short loans. <strong>Paperwork is the real risk:</strong> insist on the RC transfer in your name, removal of the seller's hypothecation (NOC from their lender if the car was financed), insurance transfer, and a clean challan/RTO record — a car with a pending loan hypothecation is the most common trap in private-party deals. Budget ₹3,000–₹8,000 for transfer fees and ₹1,500–₹3,000 processing fee plus GST on the loan itself.</p>
       <h3 class="mt-3" style="font-size:1.2rem">Tips before financing a used car</h3>
       <ul style="margin-top:10px;padding-left:18px;color:var(--text-soft)">
         <li><b>Buy from a certified channel when possible:</b> warranty + clean paperwork + lender tie-ups beat private-party savings once risk is priced.</li>
@@ -115,7 +115,7 @@
     </section>
     <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
       <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
-        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+        <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12529" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Reset of floating interest rate on EMI-based personal loans</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
       </ul>
       <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
@@ -144,8 +144,8 @@
       const down  = Math.min(price, document.getElementById('down') ? fnum(document.getElementById('down')) : 0);
       const rate  = fnum(document.getElementById('rate'));
       const months= fnum(document.getElementById('term'));
-      const taxP  = document.getElementById('tax') ? fnum(document.getElementById('tax')) / 100 : 0;
-      const fees  = document.getElementById('fees') ? fnum(document.getElementById('fees')) : 0;
+      const taxP  = document.getElementById('tax') ? Math.max(0, fnum(document.getElementById('tax'))) / 100 : 0;
+      const fees  = document.getElementById('fees') ? Math.max(0, fnum(document.getElementById('fees'))) : 0;
 
       document.getElementById('out-price').textContent = C.fmt(price);
       if (document.getElementById('out-down')) document.getElementById('out-down').textContent = C.fmt(down);
@@ -198,6 +198,9 @@
       if (loan > 0 && pmt > 0) {
         C.renderTable(document.getElementById('amortiBody'), C.amortize(loan, rate, months), C.fmt);
         document.getElementById('amortiSection').style.display = '';
+      } else {
+        document.getElementById('amortiBody').innerHTML = '';
+        document.getElementById('amortiSection').style.display = 'none';
       }
     }
 

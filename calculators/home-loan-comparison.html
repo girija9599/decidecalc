@@ -144,12 +144,12 @@
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>Is SBI always cheaper than HDFC?</summary><div class="faq-a"><p>Usually 10-40bps cheaper on headline rate, but HDFC/ICICI offer better digital experience and faster processing. Negotiate: get HDFC/ICICI quote first, then take it to SBI — they almost always match for prime borrowers.</p></div></details>
       <details class="faq-static"><summary>Floating vs fixed rate for home loan?</summary><div class="faq-a"><p>Floating is almost always better in India. Fixed-rate retail home loans typically have 2-4% prepayment penalty, while floating is penalty-free by RBI mandate. Rates also tend to converge at refinance anyway.</p></div></details>
-      <details class="faq-static"><summary>Should I extend tenure to lower EMI?</summary><div class="faq-a"><p>Only if cash-flow pinched. At 20 yrs vs 30 yrs on ₹50L at 8.5%: EMI drops ₹5.2K but total interest rises ₹13.6L. Most advisors say cap tenure at retirement age, then aggressively prepay.</p></div></details>
+      <details class="faq-static"><summary>Should I extend tenure to lower EMI?</summary><div class="faq-a"><p>Only if cash-flow pinched. At 20 yrs vs 30 yrs on ₹50L at 8.5%: EMI drops about ₹4.9K but total interest rises about ₹34.3L. Most advisors say cap tenure at retirement age, then aggressively prepay.</p></div></details>
       <details class="faq-static"><summary>What about PMAY subsidy?</summary><div class="faq-a"><p>The old CLSS subsidy (₹2.30-2.67 lakh upfront) is closed. PMAY-U 2.0 now has an Interest Subsidy Scheme: 4% on the first ₹8 lakh of the loan, up to ₹1.80 lakh paid in five yearly instalments, for families earning up to ₹9 lakh, with limits on loan and house value. Check eligibility with your lender before finalizing.</p></div></details>
 </section>
     <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
       <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
-        <li><a href="https://www.rbi.org.in/commonman/Upload/English/FAQs/PDFs/FAQRFIR10012025.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: FAQs on EMI-based personal loans (PDF)</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
+        <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12529" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Reset of floating interest rate on EMI-based personal loans</a>: what lenders must tell you about rate resets, EMI, tenure and prepayment.</li>
         <li><a href="https://www.rbi.org.in/Scripts/NotificationUser.aspx?Id=12939" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: Housing Finance Companies Directions, 2025</a>: the 75% to 90% loan-to-value limits on home loans from housing finance companies.</li>
         <li><a href="https://www.rbi.org.in/Scripts/BS_PressReleaseDisplay.aspx?prid=64116" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Reserve Bank of India: policy statement, 4 December 2026</a>: the repo rate of 6%.</li>
       </ul>
@@ -165,7 +165,7 @@
     DC.page = { slug: 'home-loan-comparison', faqs: [
       { q: 'Is SBI always cheaper than HDFC?', a: 'Usually 10-40bps cheaper on headline rate, but HDFC/ICICI offer better digital experience and faster processing. Negotiate: get HDFC/ICICI quote first, then take it to SBI — they almost always match for prime borrowers.' },
       { q: 'Floating vs fixed rate for home loan?', a: 'Floating is almost always better in India. Fixed-rate retail home loans typically have 2-4% prepayment penalty, while floating is penalty-free by RBI mandate. Rates also tend to converge at refinance anyway.' },
-      { q: 'Should I extend tenure to lower EMI?', a: 'Only if cash-flow pinched. At 20 yrs vs 30 yrs on ₹50L at 8.5%: EMI drops ₹5.2K but total interest rises ₹13.6L. Most advisors say cap tenure at retirement age, then aggressively prepay.' },
+      { q: 'Should I extend tenure to lower EMI?', a: 'Only if cash-flow pinched. At 20 yrs vs 30 yrs on ₹50L at 8.5%: EMI drops about ₹4.9K but total interest rises about ₹34.3L. Most advisors say cap tenure at retirement age, then aggressively prepay.' },
       { q: 'What about PMAY subsidy?', a: 'The old CLSS subsidy (₹2.30-2.67 lakh upfront) is closed. PMAY-U 2.0 now has an Interest Subsidy Scheme: 4% on the first ₹8 lakh of the loan, up to ₹1.80 lakh paid in five yearly instalments, for families earning up to ₹9 lakh, with limits on loan and house value. Check eligibility with your lender before finalizing.' }
     ]};
     DC.initCalcPage();
@@ -187,7 +187,7 @@
       const bRate = DC.fnum(document.getElementById('b_rate').value);
       const bTen = DC.fnum(document.getElementById('b_ten').value);
       const bFee = DC.fnum(document.getElementById('b_fee').value);
-      if (aAmt <= 0 || bAmt <= 0) {
+      if (aAmt <= 0 || bAmt <= 0) { document.getElementById('rLbl').textContent = '—'; document.getElementById('recoTitle').textContent = 'Enter both loan amounts'; document.getElementById('recoText').textContent = 'Totals appear once both amounts are above zero.';
         ['rMain','rEmiA','rEmiB','rTotalA','rTotalB','rIntA','rIntB'].forEach(function(id){document.getElementById(id).textContent='—';});
         return;
       }
