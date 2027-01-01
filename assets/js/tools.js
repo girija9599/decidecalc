@@ -106,10 +106,11 @@
     { slug: 'body-fat-calculator',          name: 'Body Fat Calculator (Navy)',      cat: 'health',  icon: 'heart',    aliases: 'navy circumference body composition bf percent',      blurb: 'US Navy formula: true body-fat % without a Dexa scan.' },
     { slug: 'pace-calculator',              name: 'Running Pace Calculator',         cat: 'health',  icon: 'zap',      aliases: 'pace speed min/km marathon race time predictor',     blurb: 'Pace ↔ speed converter + Riegel race-time predictor.' },
 
-    /* ===== Life Planning (4) ===== */
+    /* ===== Life Planning (5) ===== */
     { slug: 'pregnancy-due-date',           name: 'Pregnancy Due Date',              cat: 'life',    icon: 'baby',     aliases: 'lmp conception trimester',                       blurb: 'Estimate a due date and pregnancy week from LMP.' },
     { slug: 'pregnancy-week-tracker',       name: 'Pregnancy Week Tracker',          cat: 'life',    icon: 'baby',     aliases: 'weeks pregnant trimester milestone baby size',     blurb: 'Current week, trimester, baby size & next medical milestone.' },
     { slug: 'wedding-budget-planner',       name: 'Wedding Budget Planner',          cat: 'life',    icon: 'ring',     aliases: 'marriage ceremony venue',                        blurb: 'Plan an India-specific wedding budget allocation.' },
+    { slug: 'alimony-calculator',           name: 'Alimony Calculator',              cat: 'life',    icon: 'shield',   aliases: 'spousal support maintenance separation divorce india new york canada ssag', blurb: 'Estimate spousal support with separate methods for India, New York and Canada.' },
     { slug: 'baby-cost-calculator',         name: 'Baby Cost Calculator',            cat: 'life',    icon: 'baby',     aliases: 'child expense first year',                        blurb: 'Estimate first-year costs of having a baby in India.' },
 
     /* ===== Business Tools (2) ===== */
