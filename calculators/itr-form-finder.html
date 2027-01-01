@@ -73,7 +73,7 @@
           <div class="result-stat"><div class="v" id="rBel">—</div><div class="k">Last date, late return</div></div>
           <div class="result-stat"><div class="v" id="rRev">—</div><div class="k">Last date to correct a return</div></div>
         </div>
-        <p style="font-size:.82rem;color:var(--muted);margin:8px 0">* The department FAQ labels the 31 March 2027 revised-return date as a Finance Bill 2026 proposal. It is only for a return already filed; verify the enacted deadline and whether assessment is complete. The belated-return window closed 31 December 2026.</p>
+        <p style="font-size:.82rem;color:var(--muted);margin:8px 0">A return for AY 2026-27 that was already filed can be revised until 31 March 2027, or until the assessment is completed, if earlier. From 1 January 2027 a revised return carries a <a href="https://www.incometaxindia.gov.in/w/section-234i" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">section 234-I fee</a>: ₹1,000 if total income is up to ₹5 lakh, ₹5,000 above that. The belated-return window closed 31 December 2026.</p>
         <div class="result-actions"><button class="btn btn-accent btn-sm" id="shareBtn" type="button">Share on WhatsApp</button><button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy result</button></div>
         <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">—</h4><p id="recoText"></p></div></div>
         <h3 style="margin:20px 0 6px;font-size:1.1rem">Keep these ready</h3>
@@ -122,7 +122,7 @@
       <details class="faq-static"><summary>How much is the late fee?</summary><div class="faq-a"><p>₹1,000 if total income is up to ₹5 lakh and ₹5,000 if it is higher. Interest of 1% a month may also apply on unpaid tax. If your income is below the basic exemption limit and you were not required to file, there is usually no fee.</p></div></details>
       <details class="faq-static"><summary>Which ITR form is for a salaried person?</summary><div class="faq-a"><p>ITR-1 in most cases. Use ITR-2 if you have income above ₹50 lakh, more than two houses, short-term capital gains, foreign assets or a company directorship.</p></div></details>
       <details class="faq-static"><summary>Which form should a freelancer use?</summary><div class="faq-a"><p>ITR-4 if you use presumptive taxation and meet its conditions. Otherwise ITR-3.</p></div></details>
-      <details class="faq-static"><summary>Can I correct my ITR after filing?</summary><div class="faq-a"><p>If you already filed a return, the Income Tax Department FAQ gives 31 March 2027 (or completion of assessment, if earlier) as the proposed revised-return deadline for AY 2026-27 under the Finance Bill 2026. Confirm the enacted deadline on the portal before relying on it. The ₹1,000/₹5,000 amounts are late-filing fees, not a separate revision fee.</p></div></details>
+      <details class="faq-static"><summary>Can I correct my ITR after filing?</summary><div class="faq-a"><p>If you already filed, a return for AY 2026-27 can be revised until 31 March 2027, or until the assessment is completed, if earlier. From 1 January 2027 a revised return carries a <a href="https://www.incometaxindia.gov.in/w/section-234i" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">section 234-I fee</a>: ₹1,000 if total income is up to ₹5 lakh, ₹5,000 above that.</p></div></details>
       <details class="faq-static"><summary>Do I have to file if my tax is zero?</summary><div class="faq-a"><p>Yes, if your income before deductions is above the basic exemption limit. The rebate makes the tax zero, not the duty to file.</p></div></details>
       <details class="faq-static"><summary>What about income earned after April 2026?</summary><div class="faq-a"><p>That falls under tax year 2026-27 and the new Income-tax Act. The return is due in July 2027 for most people, on new forms.</p></div></details>
     </section>
@@ -152,7 +152,7 @@
       const sourceUnknown = $('salary').value === 'no' && business === 'none' && gains === 'none' && houses === 1 && !Object.keys(f).some(function (k) { return f[k]; });
       set('rMain', sourceUnknown ? 'Review income source' : r.form);
       set('rDue', isBiz ? '31 August 2026' : '31 July 2026');
-      set('rBel', '31 December 2026'); set('rRev', '31 March 2027*');
+      set('rBel', '31 December 2026'); set('rRev', '31 March 2027');
       set('rFee', today <= due ? 'Nil' : today > '2026-12-31' ? 'Closed' : income === 'none' ? 'Usually nil' : income === 'low' ? '₹1,000' : '₹5,000');
       if (today <= due) { set('recoTitle', 'You can still file on time'); set('recoText', 'File and verify by the due date to avoid a late fee and keep the right to carry losses forward.'); }
       else if (today <= '2026-12-31') { set('recoTitle', 'The due date has passed. File by 31 December 2026'); set('recoText', 'This is a late (belated) return. A late fee and interest may apply, and most losses cannot be carried forward. Already filed? You can still correct mistakes.'); }
