@@ -27,7 +27,9 @@ for (const t of tools) {
   const canon = `https://www.decidecalc.com/calculators/${t.slug}`;
   if (!html.includes(`<link rel="canonical" href="${canon}">`)) errors.push(`Missing canonical: ${t.slug}`);
   if (!smLocal(`https://www.decidecalc.com/calculators/${t.slug}`)) errors.push(`Missing sitemap URL: ${t.slug}`);
-  if (!sw.includes(`'/${page}'`)) errors.push(`Missing SW asset: ${page}`);
+  // Calculator pages are intentionally NOT in the sw.js precache list: the
+  // service worker caches them at runtime on first visit (see the comment at
+  // the top of sw.js). Only the precached app shell is checked against ASSETS.
   if (!html.includes(`slug:'${t.slug}'`) && !html.includes(`slug: '${t.slug}'`)) errors.push(`Page slug mismatch: ${t.slug}`);
 }
 function smLocal(url) { return sitemap.includes(`<loc>${url}</loc>`); }

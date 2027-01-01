@@ -352,7 +352,8 @@
     '8th-pay-commission-calculator-2026': { title: '8th Pay Commission Calculator 2026: Estimated Salary, Fitment Factor & Arrears Guide', desc: 'Complete guide to the 8th CPC with fitment factor scenarios, salary estimation formula, HRA changes, arrears calculation, and a free calculator for Indian government employees.', icon: 'briefcase' },
     'ppf-calculator-guide-india-2025': { title: 'PPF Calculator Guide: Plan Your Tax-Free Corpus (India)', desc: 'How PPF works, current interest rate, contribution limits, tax benefits under 80C, and how to estimate your maturity amount with our calculator.', icon: 'piggy' },
     'gst-calculator-guide-india-2025': { title: 'GST Calculator Guide: How to Calculate GST in India (2026)', desc: 'Learn GST rates, inclusive vs exclusive pricing, CGST/SGST vs IGST, and how to calculate GST for any item or service in India.', icon: 'percent' },
-    'income-tax-calculator-india-2025-26': { title: 'New vs Old Tax Regime Guide: FY 2025-26 and 2026-27', desc: 'Compare new vs old tax regime, latest tax slabs, deductions, and learn which regime saves you more tax in FY 2025-26 and 2026-27.', icon: 'money' }
+    'income-tax-calculator-india-2025-26': { title: 'New vs Old Tax Regime Guide: FY 2025-26 and 2026-27', desc: 'Compare new vs old tax regime, latest tax slabs, deductions, and learn which regime saves you more tax in FY 2025-26 and 2026-27.', icon: 'money' },
+    'nepali-date-difference-calculator-guide': { title: 'Nepali BS Date Difference Calculator: Loan Tenure, BS-AD Conversion & Export', desc: 'Calculate the exact duration between two Nepali BS dates in years, months and days, with BS-AD conversion, loan tenure tracking and PDF or Excel export.', icon: 'briefcase' }
   };
 
   DC.toolMatches = function (t, q) {
