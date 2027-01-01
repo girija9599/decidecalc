@@ -36,6 +36,7 @@
     { slug: 'capital-gains-tax-calculator', name: 'Capital Gains Tax Calculator', cat: 'finance', icon: 'trending', aliases: 'ltcg stcg shares mutual fund property gold sale indexation', blurb: 'LTCG and STCG tax on shares, funds, property and gold, with indexation option.' },
     { slug: 'advance-tax-calculator', name: 'Advance Tax Calculator', cat: 'finance', icon: 'calendar', aliases: '234b 234c instalment due date self assessment freelancer', blurb: 'Advance tax due by each date, plus interest for late or short payment.' },
     { slug: 'swp-calculator', name: 'SWP Calculator', cat: 'finance', icon: 'piggy', aliases: 'systematic withdrawal plan monthly income mutual fund retirement', blurb: 'How long your fund lasts with monthly withdrawals, with tax estimate.' },
+    { slug: 'xirr-calculator', name: 'XIRR Calculator', cat: 'finance', icon: 'trending', aliases: 'dated cash flows sip investment annualized return irregular deposits redemption', blurb: 'Annualised return from investments and withdrawals on their actual dates.' },
     { slug: 'home-loan-prepayment-calculator', name: 'Home Loan Prepayment Calculator', cat: 'finance', icon: 'home', aliases: 'part payment foreclosure prepay loan reduce emi tenure interest saved', blurb: 'Interest saved by prepaying: compare lower EMI with a shorter loan.' },
     { slug: 'itr-form-finder', name: 'ITR Form Finder', cat: 'finance', icon: 'compass', aliases: 'income tax return filing how to file itr 1 2 3 4 due date late fee documents', blurb: 'Find your ITR form, documents, last date and steps to file.' },
     { slug: 'rent-vs-buy',                  name: 'Rent vs Buy House',               cat: 'finance', icon: 'home',     aliases: 'property house mortgage buy rent',             blurb: 'Compare the financial impact of renting and buying.' },
@@ -105,10 +106,11 @@
     { slug: 'body-fat-calculator',          name: 'Body Fat Calculator (Navy)',      cat: 'health',  icon: 'heart',    aliases: 'navy circumference body composition bf percent',      blurb: 'US Navy formula: true body-fat % without a Dexa scan.' },
     { slug: 'pace-calculator',              name: 'Running Pace Calculator',         cat: 'health',  icon: 'zap',      aliases: 'pace speed min/km marathon race time predictor',     blurb: 'Pace ↔ speed converter + Riegel race-time predictor.' },
 
-    /* ===== Life Planning (4) ===== */
+    /* ===== Life Planning (5) ===== */
     { slug: 'pregnancy-due-date',           name: 'Pregnancy Due Date',              cat: 'life',    icon: 'baby',     aliases: 'lmp conception trimester',                       blurb: 'Estimate a due date and pregnancy week from LMP.' },
     { slug: 'pregnancy-week-tracker',       name: 'Pregnancy Week Tracker',          cat: 'life',    icon: 'baby',     aliases: 'weeks pregnant trimester milestone baby size',     blurb: 'Current week, trimester, baby size & next medical milestone.' },
     { slug: 'wedding-budget-planner',       name: 'Wedding Budget Planner',          cat: 'life',    icon: 'ring',     aliases: 'marriage ceremony venue',                        blurb: 'Plan an India-specific wedding budget allocation.' },
+    { slug: 'alimony-calculator',           name: 'Alimony Calculator',              cat: 'life',    icon: 'shield',   aliases: 'spousal support maintenance separation divorce india new york canada ssag', blurb: 'Estimate spousal support with separate methods for India, New York and Canada.' },
     { slug: 'baby-cost-calculator',         name: 'Baby Cost Calculator',            cat: 'life',    icon: 'baby',     aliases: 'child expense first year',                        blurb: 'Estimate first-year costs of having a baby in India.' },
 
     /* ===== Business Tools (2) ===== */
@@ -127,6 +129,7 @@
     { slug: 'countdown-timer',              name: 'Event Countdown',                 cat: 'datetime', icon: 'clock',    aliases: 'days until event wedding exam vacation seconds',   blurb: 'Live countdown to any date — days, hours, minutes, seconds ticking.' },
     { slug: 'financial-year-calculator',    name: 'Financial Year Finder',           cat: 'datetime', icon: 'calendar', aliases: 'indian fy ay tax year assessment year fiscal quarter',      blurb: 'Any date → its FY (Apr-Mar), AY or Tax Year, fiscal quarter, calendar year.' },
     { slug: 'nepali-date-difference-calculator', name: 'Nepali Date Difference Calculator', cat: 'datetime', icon: 'clock', aliases: 'nepali bs bikram sambat date difference loan tenure bs ad conversion', blurb: 'Calculate the difference between two Nepali BS dates in years, months and days, with loan tenure, BS↔AD conversion and cruise gratuity estimator.' },
+    { slug: 'nepali-date-converter', name: 'Nepali Date Converter', cat: 'datetime', icon: 'calendar', aliases: 'bikram sambat bs to ad ad to bs baisakh nepali date conversion', blurb: 'Convert one Bikram Sambat date to AD or one AD date to BS.' },
     { slug: 'week-number-calculator',       name: 'Week Number Calculator',          cat: 'datetime', icon: 'calendar', aliases: 'iso 8601 week of year monday sunday doy',          blurb: 'ISO-8601 + US week numbers, day-of-year, total weeks in the year.' },
 
     /* ===== Unit & Currency (2) ===== */

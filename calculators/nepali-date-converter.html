@@ -1,0 +1,217 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3027138458482943" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Nepali Date Converter: BS to AD and AD to BS | DecideCalc</title>
+  <meta name="description" content="Convert a Nepali Bikram Sambat (BS) date to Gregorian AD, or an AD date to BS. Check supported dates, variable BS month lengths and an example conversion.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/nepali-date-converter">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/nepali-date-converter">
+  <meta property="og:title" content="Nepali Date Converter: BS to AD and AD to BS | DecideCalc">
+  <meta property="og:description" content="Convert a Nepali BS date to Gregorian AD, or an AD date to BS, within the supported calendar range.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Nepali Date Converter: BS to AD and AD to BS | DecideCalc">
+  <meta name="twitter:description" content="Convert a Nepali BS date to Gregorian AD, or an AD date to BS, within the supported calendar range.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/nepali-date-converter">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/nepali-date-converter">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X2R2ZXN4Z');
+  </script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/datetime">Date &amp; Time</a><span class="sep">/</span><span>Nepali Date Converter</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Nepali Date Converter</h1><div class="sub">Bikram Sambat (BS) ↔ Gregorian (AD), one date at a time</div></div></div>
+        <div class="calc-body">
+          <div class="field"><label>Conversion direction</label>
+            <div class="segmented" role="group" aria-label="Conversion direction">
+              <button id="bsMode" type="button" class="active" aria-pressed="true">BS to AD</button>
+              <button id="adMode" type="button" aria-pressed="false">AD to BS</button>
+            </div>
+            <div class="hint">Choose the calendar of the date you have.</div>
+          </div>
+          <div id="bsFields">
+            <div class="field"><label for="bsYear">Nepali BS year</label><select class="input" id="bsYear" aria-describedby="bsRange"></select><div class="hint" id="bsRange">Supported BS years: 2000–2090.</div></div>
+            <div class="field"><label for="bsMonth">Nepali BS month</label><select class="input" id="bsMonth"></select><div class="hint">Baisakh is month 1; Chaitra is month 12.</div></div>
+            <div class="field"><label for="bsDay">Nepali BS day of month</label><select class="input" id="bsDay" aria-describedby="bsDayHint"></select><div class="hint" id="bsDayHint">Select a day valid for this BS year and month (29–32 days).</div></div>
+          </div>
+          <div id="adFields" hidden>
+            <div class="field"><label for="adDate">Gregorian (AD) date</label><input class="input" id="adDate" type="date" min="1943-04-14" max="2034-04-13" value="2023-04-14" aria-describedby="adRange"><div class="hint" id="adRange">Supported AD dates: 14 April 1943 through 13 April 2034, inclusive.</div></div>
+          </div>
+          <p class="hint" id="inputError" role="alert" style="margin:0 0 12px" hidden></p>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="button">Convert BS to AD</button>
+        </div>
+      </div>
+      <div class="result-panel reveal d2">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rMain">—</div><div class="lbl" id="rLbl">Gregorian (AD) date</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rBS">—</div><div class="k">Nepali (BS)</div></div>
+          <div class="result-stat"><div class="v" id="rAD">—</div><div class="k">Gregorian (AD)</div></div>
+          <div class="result-stat"><div class="v" id="rWeekday">—</div><div class="k">Day of week</div></div>
+          <div class="result-stat"><div class="v" id="rDirection">BS → AD</div><div class="k">Conversion</div></div>
+        </div>
+        <div class="result-actions"><button class="btn btn-accent btn-sm" id="shareBtn" type="button">Share on WhatsApp</button><button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy result</button></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">Choose a date</h4><p id="recoText">Select a supported date in either calendar to see its equivalent.</p></div></div>
+      </div>
+    </div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>How to convert a Nepali date</h2>
+      <p style="margin-top:8px">Select <strong>BS to AD</strong> if your original date is written in the Nepali Bikram Sambat calendar. Choose its BS year, month and day, then read the Gregorian date on the right. Select <strong>AD to BS</strong> if your original date is Gregorian: use the date picker and read the Nepali equivalent. The two directions use the same calendar data. The result shows both dates and the weekday, so you can copy or share an unambiguous pair rather than only a number.</p>
+      <p style="margin-top:8px">The year number alone is not enough to convert a date. BS years overlap two Gregorian calendar years, and Nepali months do not follow the January-to-December boundaries. Enter the complete original date before comparing the result with a form, appointment or personal record. A BS month name and day number matter just as much as the year.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Worked example: 1 Baisakh 2080 BS</h2>
+      <p style="margin-top:8px"><strong>1 Baisakh 2080 BS = 14 April 2023 AD.</strong> Leave the default BS selection at year 2080, Baisakh and day 1 to see this result. Then switch to AD to BS and enter 2023-04-14; the result returns 1 Baisakh 2080. The corresponding weekday is Friday. This is a calendar-date conversion, not a conversion of time zones or times of day.</p>
+      <p style="margin-top:8px">As another way to read the output, “14 April 2023” uses the Gregorian month April, while “1 Baisakh 2080” uses the first BS month. It does not mean that every Baisakh 1 will always land on 14 April: the relationship must be looked up using the relevant year's month lengths. Avoid assuming a fixed 56- or 57-year offset and changing only the year number.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Supported dates and input checks</h2>
+      <p style="margin-top:8px">This tool covers <strong>BS 2000/01/01 through 2090/12/30</strong>, corresponding to <strong>AD 14 April 1943 through 13 April 2034</strong>, including both endpoints. The displayed BS day list changes with the chosen year and month. A BS month can have 29, 30, 31 or 32 days; an invalid day is never silently rolled into the next month. The last supported BS month is limited to day 30. The converter also rejects missing dates, malformed input, invalid Gregorian days such as 31 April or 29 February in a non-leap year, and dates outside its data range.</p>
+      <p style="margin-top:8px">Some browsers let a user type directly into an AD date field, while others provide a calendar picker. In either case the displayed result is cleared if the entered date is not valid. The page does not treat an out-of-range date as the nearest supported date. If you need an earlier or later conversion, use an independently verified calendar source instead of extrapolating this dataset.</p>
+      <p style="margin-top:8px">The calculator works with whole calendar days, not an instant or timestamp. You do not need to enter a time or a location; a date entered in either mode represents the same named day in the other calendar. For deadlines, legal documents, government records and bank submissions, cross-check the date against the issuing authority's calendar before relying on it.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Method and source status</h2>
+      <p style="margin-top:8px">Checked on <time datetime="2027-01-01">1 January 2027</time>. This page reuses the site's existing <code>/assets/js/nepali-date-converter.umd.js</code> BS month-length dataset and conversion engine, also used by the <a href="/calculators/nepali-date-difference-calculator">Nepali Date Difference Calculator</a>. The page validates both the source date and the converted components before showing a result. Gregorian dates are checked as real calendar dates, including leap years; BS days are checked against the stored length for their chosen month and year.</p>
+      <p style="margin-top:8px"><strong>Source status: UNVERIFIED.</strong> No official Nepal government calendar or official source has been independently opened and checked for this page. Reusing an existing site's dataset is not official verification, and this page does not claim that the entries have been certified by an authority. If the conversion affects a legal filing or a financial transaction, verify it independently with the relevant official institution. The date range describes the engine's coverage, not a promise of official accuracy for every entry.</p>
+    </section>
+    <div class="note mt-4"><span id="fIcon"></span><div><b>Reference only:</b> confirm important BS/AD dates against an authoritative calendar before submitting documents.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini" id="relatedTools"><a class="mini-card" href="/calculators/nepali-date-difference-calculator"><span><h4>Nepali Date Difference Calculator</h4><span>Date &amp; Time</span></span></a><a class="mini-card" href="/calculators/date-difference-calculator"><span><h4>Date Difference</h4><span>Date &amp; Time</span></span></a></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>How do I convert BS to AD?</summary><div class="faq-a"><p>Choose BS to AD, select the Nepali year, month and day, and read the Gregorian result. For example, 1 Baisakh 2080 BS corresponds to 14 April 2023 AD in the reused dataset.</p></div></details>
+      <details class="faq-static"><summary>Can I convert an AD date back to BS?</summary><div class="faq-a"><p>Yes. Choose AD to BS, enter a Gregorian date within 14 April 1943 to 13 April 2034, and the corresponding Bikram Sambat date appears alongside the original.</p></div></details>
+      <details class="faq-static"><summary>Why are some BS days unavailable?</summary><div class="faq-a"><p>BS months vary in length by year, generally from 29 to 32 days. The day menu shows only valid days for the selected year and month; the final supported month ends on day 30.</p></div></details>
+      <details class="faq-static"><summary>What happens if I enter an invalid or unsupported date?</summary><div class="faq-a"><p>The result is cleared and an error explains the problem. The calculator does not roll an invalid day into another month or estimate dates beyond its calendar data.</p></div></details>
+      <details class="faq-static"><summary>Is this an official Nepali government calendar?</summary><div class="faq-a"><p>No. This page reuses the site's existing conversion dataset. Its official provenance has not been independently verified; check critical dates with the relevant official authority.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
+  <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
+  <script src="/assets/js/tools.js?v=20270101-3"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script src="/assets/js/nepali-date-converter.umd.js?v=20260916-1"></script>
+  <script>
+    DC.page = { slug: 'nepali-date-converter' };
+    DC.initCalcPage();
+    const $ = function (id) { return document.getElementById(id); };
+    $('ic').innerHTML = DC.icon('calendar');
+    $('recoIc').innerHTML = DC.icon('clock');
+    $('fIcon').innerHTML = DC.icon('shield');
+    const BS_MONTHS = ['Baisakh', 'Jestha', 'Asar', 'Shrawan', 'Bhadra', 'Aswin', 'Kartik', 'Mangsir', 'Poush', 'Magh', 'Falgun', 'Chaitra'];
+    const FIRST_AD = '1943-04-14', LAST_AD = '2034-04-13';
+    const ND = window.NepaliDate;
+    let mode = 'bs', validResult = null;
+    function pad(n) { return String(n).padStart(2, '0'); }
+    function iso(y, m, d) { return y + '-' + pad(m + 1) + '-' + pad(d); }
+    function bsText(bs) { return bs.date + ' ' + BS_MONTHS[bs.month] + ' ' + bs.year + ' BS'; }
+    function adText(ad) { return ad.date + ' ' + new Intl.DateTimeFormat('en-GB', { month: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(2000, ad.month, 1))) + ' ' + ad.year + ' AD'; }
+    function monthLength(y, m) {
+      if (!Number.isInteger(y) || y < 2000 || y > 2090 || !Number.isInteger(m) || m < 0 || m > 11) return null;
+      if (y === 2090 && m === 11) return 30;
+      const first = new ND(y, m, 1).getAD();
+      const next = m === 11 ? new ND(y + 1, 0, 1).getAD() : new ND(y, m + 1, 1).getAD();
+      return (Date.UTC(next.year, next.month, next.date) - Date.UTC(first.year, first.month, first.date)) / 86400000;
+    }
+    for (let y = 2000; y <= 2090; y++) $('bsYear').add(new Option(String(y), String(y)));
+    BS_MONTHS.forEach(function (name, m) { $('bsMonth').add(new Option(name + ' (month ' + (m + 1) + ')', String(m))); });
+    $('bsYear').value = '2080'; $('bsMonth').value = '0';
+    function refreshDays(keep) {
+      const y = Number($('bsYear').value), m = Number($('bsMonth').value), length = monthLength(y, m);
+      const chosen = keep === undefined ? Number($('bsDay').value) : keep;
+      $('bsDay').replaceChildren();
+      if (length === null) return;
+      for (let day = 1; day <= length; day++) $('bsDay').add(new Option(String(day), String(day)));
+      $('bsDay').value = String(Number.isInteger(chosen) && chosen >= 1 ? Math.min(chosen, length) : 1);
+      $('bsDayHint').textContent = 'Valid days for ' + BS_MONTHS[m] + ' ' + y + ': 1–' + length + '.';
+    }
+    refreshDays(1);
+    function clear(message) {
+      validResult = null;
+      ['rMain', 'rBS', 'rAD', 'rWeekday'].forEach(function (id) { $(id).textContent = '—'; });
+      $('inputError').textContent = message; $('inputError').hidden = !message;
+      $('shareBtn').disabled = true; $('copyBtn').disabled = true;
+      $('recoTitle').textContent = message ? 'Date cannot be converted' : 'Choose a date';
+      $('recoText').textContent = message || 'Select a supported date in either calendar to see its equivalent.';
+    }
+    function readBS() {
+      const y = Number($('bsYear').value), m = Number($('bsMonth').value), d = Number($('bsDay').value);
+      const length = monthLength(y, m);
+      if (length === null) throw new Error('Choose a BS year from 2000–2090 and a month from Baisakh–Chaitra.');
+      if (!$('bsDay').value || !Number.isInteger(d) || d < 1 || d > length) throw new Error('Choose a valid BS day from 1–' + length + ' for this month.');
+      const converted = new ND(y, m, d), bs = converted.getBS(), ad = converted.getAD();
+      if (bs.year !== y || bs.month !== m || bs.date !== d) throw new Error('That BS date is not valid in the supported calendar.');
+      return { bs: bs, ad: ad };
+    }
+    function readAD() {
+      const value = $('adDate').value;
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) throw new Error('Enter a complete AD date in YYYY-MM-DD format.');
+      if (value < FIRST_AD || value > LAST_AD) throw new Error('AD date must be from 14 April 1943 to 13 April 2034.');
+      const parts = value.split('-').map(Number), y = parts[0], m = parts[1] - 1, d = parts[2];
+      const date = new Date(y, m, d);
+      if (date.getFullYear() !== y || date.getMonth() !== m || date.getDate() !== d) throw new Error('That Gregorian day does not exist. Check the month and leap year.');
+      const converted = new ND(date), bs = converted.getBS(), ad = converted.getAD();
+      if (iso(ad.year, ad.month, ad.date) !== value) throw new Error('The converter did not return the same AD date.');
+      return { bs: bs, ad: ad };
+    }
+    function compute() {
+      try {
+        if (!ND) throw new Error('Date conversion is unavailable. Reload the page and try again.');
+        const result = mode === 'bs' ? readBS() : readAD();
+        validResult = result;
+        const bs = result.bs, ad = result.ad;
+        $('inputError').hidden = true; $('inputError').textContent = '';
+        $('rMain').textContent = mode === 'bs' ? adText(ad) : bsText(bs);
+        $('rBS').textContent = bsText(bs); $('rAD').textContent = adText(ad);
+        $('rWeekday').textContent = new Intl.DateTimeFormat('en-GB', { weekday: 'long', timeZone: 'UTC' }).format(new Date(Date.UTC(ad.year, ad.month, ad.date)));
+        $('recoTitle').textContent = 'Converted calendar date';
+        $('recoText').textContent = bsText(bs) + ' = ' + adText(ad) + '. Verify important dates with the issuing authority.';
+        $('shareBtn').disabled = false; $('copyBtn').disabled = false;
+        // Keep the opposite direction ready with the equivalent date.
+        if (mode === 'bs') $('adDate').value = iso(ad.year, ad.month, ad.date);
+        else { $('bsYear').value = String(bs.year); $('bsMonth').value = String(bs.month); refreshDays(bs.date); }
+      } catch (error) { clear(error.message || 'The date cannot be converted.'); }
+    }
+    function setMode(next) {
+      mode = next;
+      $('bsFields').hidden = next !== 'bs'; $('adFields').hidden = next !== 'ad';
+      $('bsMode').classList.toggle('active', next === 'bs'); $('adMode').classList.toggle('active', next === 'ad');
+      $('bsMode').setAttribute('aria-pressed', String(next === 'bs')); $('adMode').setAttribute('aria-pressed', String(next === 'ad'));
+      $('calcBtn').textContent = next === 'bs' ? 'Convert BS to AD' : 'Convert AD to BS';
+      $('rLbl').textContent = next === 'bs' ? 'Gregorian (AD) date' : 'Nepali (BS) date';
+      $('rDirection').textContent = next === 'bs' ? 'BS → AD' : 'AD → BS';
+      compute();
+    }
+    $('bsMode').addEventListener('click', function () { setMode('bs'); });
+    $('adMode').addEventListener('click', function () { setMode('ad'); });
+    ['bsYear', 'bsMonth'].forEach(function (id) { $(id).addEventListener('change', function () { refreshDays(); compute(); }); });
+    $('bsDay').addEventListener('change', compute);
+    $('adDate').addEventListener('input', compute);
+    $('adDate').addEventListener('change', compute);
+    $('calcBtn').addEventListener('click', compute);
+    compute();
+    function summary() { return validResult ? 'Nepali Date Converter\n' + bsText(validResult.bs) + ' = ' + adText(validResult.ad) : ''; }
+    $('shareBtn').addEventListener('click', function () { if (validResult) DC.shareWhatsApp(summary()); });
+    $('copyBtn').addEventListener('click', function () { if (validResult) DC.copyResult(summary()); });
+  </script>
+</body>
+</html>

@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3027138458482943" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>XIRR Calculator: Dated SIP, Lumpsum & Redemption Returns | DecideCalc</title>
+  <meta name="description" content="Calculate annualized XIRR from dated investments, SIP instalments, redemptions and a final portfolio value. Supports gains and losses with actual-day dates.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/xirr-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/xirr-calculator">
+  <meta property="og:title" content="XIRR Calculator: Dated SIP, Lumpsum & Redemption Returns | DecideCalc">
+  <meta property="og:description" content="Annualized return from dated investments, withdrawals and final portfolio value, including negative returns.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="XIRR Calculator | DecideCalc">
+  <meta name="twitter:description" content="Calculate annualized returns from irregularly dated investments and withdrawals.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/xirr-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/xirr-calculator">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>window.dataLayer = window.dataLayer || []; function gtag(){dataLayer.push(arguments);} gtag('js', new Date()); gtag('config', 'G-7X2R2ZXN4Z');</script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance &amp; Tax</a><span class="sep">/</span><span>XIRR Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <section class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic" aria-hidden="true"></span><div><h1>XIRR Calculator</h1><div class="sub">Actual-date annualized return on irregular cash flows</div></div></div>
+        <form class="calc-body" id="xirrForm" novalidate>
+          <p>Enter each payment as a negative amount and each redemption as a positive amount. Add a dated final portfolio value separately; do not also enter it as a redemption.</p>
+          <div id="flowRows" role="group" aria-label="Dated cash flows"></div>
+          <button class="btn btn-ghost btn-sm" id="addRow" type="button">Add cash flow</button>
+          <div class="field" style="margin-top:18px"><label for="terminalDate">Portfolio valuation date</label><input class="input" id="terminalDate" type="date" value="2026-01-01" required aria-describedby="terminalHelp"><div class="hint" id="terminalHelp">Must be later than every cash-flow date.</div></div>
+          <div class="field"><label for="terminalValue">Portfolio value on that date (₹)</label><input class="input" id="terminalValue" type="number" inputmode="decimal" min="0" max="1000000000000" step="any" value="1100" required aria-describedby="valueHelp"><div class="hint" id="valueHelp">Enter zero if nothing remains after redemptions.</div></div>
+          <p id="validation" role="alert" aria-live="assertive" style="min-height:1.5em;color:#B42318"></p>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="submit">Calculate XIRR</button>
+        </form>
+      </section>
+      <aside class="result-panel reveal d2" aria-label="XIRR results">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rMain">—</div><div class="lbl">Annualized XIRR</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rInvested">—</div><div class="k">Total invested</div></div>
+          <div class="result-stat"><div class="v" id="rReceived">—</div><div class="k">Withdrawn + final value</div></div>
+          <div class="result-stat"><div class="v" id="rGain">—</div><div class="k">Net gain or loss</div></div>
+          <div class="result-stat"><div class="v" id="rDays">—</div><div class="k">First flow to valuation</div></div>
+        </div>
+        <div class="result-actions"><button class="btn btn-accent btn-sm" id="shareBtn" type="button" disabled>Share on WhatsApp</button><button class="btn btn-ghost btn-sm" id="copyBtn" type="button" disabled>Copy result</button></div>
+        <div class="reco"><span class="ric" id="recoIc" aria-hidden="true"></span><div><h4 id="recoTitle">Enter your transactions</h4><p id="recoText">Use an investment with a minus sign and a positive ending portfolio value to try the example.</p></div></div>
+      </aside>
+    </div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>What XIRR tells you</h2>
+      <p style="margin-top:8px">XIRR is an annualized, money-weighted return for cash flows on different calendar dates. It answers this question: at what constant yearly rate would the present values of all your payments and receipts balance to zero? Unlike a simple gain percentage, it takes the timing and size of every cash flow into account. That makes it useful for a SIP with missed months, an extra lumpsum purchase, partial redemptions and a portfolio still held on the valuation date.</p>
+      <p style="margin-top:8px">Record cash flows from your own perspective. An investment leaves your pocket, so enter <b>−₹1,000</b>, not ₹1,000. A redemption comes back to you, so enter a positive number. The remaining portfolio is treated as a final positive cash flow at the date you choose. If you sold everything, set the ending value to zero and include the actual sale as a positive dated redemption. Do not double-count your closing balance as both a row and a final value.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Worked example: exactly 10.00%</h2>
+      <p style="margin-top:8px">Invest ₹1,000 on <b>1 January 2025</b> and value the portfolio at ₹1,100 on <b>1 January 2026</b>. The dates are 365 actual days apart. The equation is −1000 + 1100 ÷ (1 + r)<sup>365/365</sup> = 0, so r = 0.10 and XIRR is <b>10.00%</b>. The prefilled values reproduce this example. If the final value is ₹900 instead, the annualized result is <b>−10.00%</b>. This is a return, not a forecast.</p>
+      <p style="margin-top:8px">Now suppose you add another investment halfway through the period. A simple calculation that divides the final gain by total contributions cannot reflect how long each payment was exposed to the market. Enter the additional dated negative row instead. The solver discounts each entry using its exact elapsed days from the earliest transaction, so leap days and uneven gaps are reflected automatically. It does not assume that a monthly SIP always arrives on the first of the month.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Method, assumptions and interpretation</h2>
+      <p style="margin-top:8px">For dated amounts C<sub>i</sub> and actual elapsed days d<sub>i</sub> after the first transaction, the calculator solves Σ C<sub>i</sub> ÷ (1 + r)<sup>d<sub>i</sub>/365</sup> = 0. It uses actual Gregorian calendar dates with a fixed 365-day annual denominator (ACT/365), not an assumed 30-day month. The valuation date must be later than every entered transaction. Cash flows on the same day are allowed and their amounts are combined by the calculation. Dates are read as dates, not as local midnight timestamps, so timezone or daylight-saving changes cannot add or remove a day.</p>
+      <p style="margin-top:8px">The numerical method scans a wide range of annual rates above −100% in log-rate space, brackets sign changes and bisects each bracket. This handles ordinary losses as well as positive returns without relying on a starting guess or an unstable Newton step. Unusual patterns that alternate between investments and withdrawals can have more than one mathematical XIRR. When multiple roots are detected, the display selects the one nearest zero and flags the ambiguity; compare cash-flow scenarios rather than treating any one root as unique. If no root can be bracketed, it reports that instead of inventing a percentage. Extremely high rates or roots exceptionally close to −100% may fall outside the finite search interval.</p>
+      <p style="margin-top:8px">XIRR is money-weighted: a large late contribution can dominate the figure even when earlier holdings performed differently. It is not the same as CAGR, which fits one initial amount and one final amount, or a time-weighted fund return, which tries to remove the effect of your deposits and withdrawals. For a single buy and sale, XIRR and CAGR coincide when the same day-count convention is used. For irregular investing, use the transaction history from your statement rather than estimating monthly averages.</p>
+      <p style="margin-top:8px">The figures are nominal and before any tax or charges that you have not entered. To measure your actual cash outcome, include fees, exit loads and taxes as additional negative dated cash flows where appropriate, or use net redemption proceeds. Reinvested distributions that never leave the portfolio are already reflected in its ending value; entering them again would overstate returns. Market prices and redemption proceeds can change, and a high XIRR on a short holding period can be misleading when annualized. Check the underlying dates and amounts before comparing two investments.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Practical ways to use this calculator</h2>
+      <p style="margin-top:8px">For a SIP, add one negative row for each actual instalment date; use the add button as often as needed, up to 200 dated rows. For a lumpsum, use one negative row on the purchase date. A partial withdrawal is a positive row on its actual receipt date. Enter a final valuation even if you plan to continue investing: the resulting XIRR is a snapshot as of that date, not a promise about future returns. If the final value is zero, at least one earlier positive receipt is still needed to balance an investment.</p>
+      <p style="margin-top:8px">You may enter amounts to paise, but results are rounded only for display. The total invested and total received are useful checks against your statement. A positive rupee gain does not always imply the annualized return you might expect from a single-year deposit, because both the holding time and the order of transactions matter. For a simple one-off investment, compare the <a href="/calculators/cagr-calculator">CAGR calculator</a>; for future recurring contributions, the <a href="/calculators/sip-calculator">SIP calculator</a> models a hypothetical growth rate rather than measuring realized performance.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Method reference</h2>
+      <p style="margin-top:8px">Checked on 1 January 2027. This page uses the ACT/365 exponent and a bracketed numerical solution described above. For a comparison with spreadsheet conventions, see <a href="https://support.microsoft.com/en-us/office/xirr-function-de1242ec-6477-445b-b11b-a303ad9adc9d" target="_blank" rel="noopener">Microsoft Support: XIRR function</a>. Spreadsheet XIRR may use an initial guess and may return a different root or an error for non-conventional cash flows; this page searches for brackets instead.</p>
+    </section>
+    <div class="note mt-4"><span id="fIcon" aria-hidden="true"></span><div><b>Estimate only:</b> this is a mathematical return calculated from your inputs, not investment, tax or financial advice. Verify your statement, costs and tax treatment before deciding.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini" id="relatedTools"><a class="mini-card" href="/calculators/sip-calculator"><span><h4>SIP Calculator</h4><span>Future recurring deposits</span></span></a><a class="mini-card" href="/calculators/cagr-calculator"><span><h4>CAGR Calculator</h4><span>One initial and final amount</span></span></a><a class="mini-card" href="/calculators/swp-calculator"><span><h4>SWP Calculator</h4><span>Plan withdrawals</span></span></a></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>Why do I enter SIP payments as negative amounts?</summary><div class="faq-a"><p>Money paid into the investment leaves your account, so it is a negative cash flow to you. Redemptions and your remaining portfolio value are positive receipts. Both signs are necessary to solve an annualized return.</p></div></details>
+      <details class="faq-static"><summary>Can XIRR be negative?</summary><div class="faq-a"><p>Yes. If the dated receipts and ending portfolio are insufficient relative to the dated contributions, an annualized loss can result. A ₹1,000 investment worth ₹900 exactly 365 days later has an XIRR of −10%.</p></div></details>
+      <details class="faq-static"><summary>Should I enter the final portfolio value as another cash flow?</summary><div class="faq-a"><p>No. Enter the closing value and its date in the separate valuation fields only. If you also add it as a redemption row, you count it twice. Use a redemption row only for money actually received earlier.</p></div></details>
+      <details class="faq-static"><summary>Why can there be more than one XIRR?</summary><div class="faq-a"><p>Repeated changes of sign in the dated amounts can make the present-value equation cross zero more than once. The calculator warns if it finds multiple roots and shows the root nearest zero. No one annual rate then summarizes the cash-flow pattern unambiguously.</p></div></details>
+      <details class="faq-static"><summary>How is XIRR different from CAGR?</summary><div class="faq-a"><p>CAGR works with one opening investment and one closing value. XIRR accounts for the amount and exact date of each additional contribution or withdrawal. They can agree for a single initial payment and one final receipt using the same day count.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
+  <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
+  <script src="/assets/js/tools.js?v=20270101-3"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script>
+    (function () {
+      'use strict';
+      const $ = function (id) { return document.getElementById(id); };
+      DC.page = { slug: 'xirr-calculator' };
+      DC.initCalcPage();
+      // calc-page.js fills its generic related list; curate this page locally.
+      $('relatedTools').innerHTML = '<a class="mini-card" href="/calculators/sip-calculator"><span><h4>SIP Calculator</h4><span>Future recurring deposits</span></span></a>' +
+        '<a class="mini-card" href="/calculators/cagr-calculator"><span><h4>CAGR Calculator</h4><span>One initial and final amount</span></span></a>' +
+        '<a class="mini-card" href="/calculators/swp-calculator"><span><h4>SWP Calculator</h4><span>Plan withdrawals</span></span></a>';
+      $('ic').innerHTML = DC.icon('trending');
+      $('recoIc').innerHTML = DC.icon('shield');
+      $('fIcon').innerHTML = DC.icon('shield');
+      const MAX_ROWS = 200, MAX_AMOUNT = 1e12, DAY = 86400000;
+      let nextId = 0, resultReady = false;
+      function addRow(date, amount, kind) {
+        if ($('flowRows').children.length >= MAX_ROWS) { showError('Limit: 200 cash-flow rows.'); return; }
+        const id = ++nextId;
+        const row = document.createElement('div');
+        row.className = 'field flow-row';
+        row.style.cssText = 'border-bottom:1px solid var(--border);padding-bottom:12px;margin-bottom:12px';
+        row.innerHTML = '<div class="field-row"><div class="field"><label for="flow-date-' + id + '">Cash flow ' + id + ' date</label><input class="input flow-date" id="flow-date-' + id + '" type="date" required></div>' +
+          '<div class="field"><label for="flow-amount-' + id + '">Cash flow ' + id + ' amount (₹, signed)</label><input class="input flow-amount" id="flow-amount-' + id + '" type="number" inputmode="decimal" step="any" required aria-describedby="flow-hint-' + id + '"></div></div>' +
+          '<div class="hint" id="flow-hint-' + id + '">Negative for a SIP/lumpsum payment; positive for a redemption.</div>' +
+          '<button class="btn btn-ghost btn-sm remove-row" type="button" aria-label="Remove cash flow ' + id + '">Remove row</button>';
+        row.querySelector('.flow-date').value = date || '';
+        row.querySelector('.flow-amount').value = amount === undefined ? '' : amount;
+        row.querySelector('.remove-row').addEventListener('click', function () { row.remove(); clearResult(); $('validation').textContent = ''; });
+        row.querySelectorAll('input').forEach(function (input) { input.addEventListener('input', clearResult); });
+        $('flowRows').appendChild(row);
+        if (!kind) row.querySelector('.flow-date').focus();
+        clearResult();
+      }
+      function clearResult() {
+        resultReady = false;
+        ['rMain', 'rInvested', 'rReceived', 'rGain', 'rDays'].forEach(function (id) { $(id).textContent = '—'; });
+        $('shareBtn').disabled = $('copyBtn').disabled = true;
+        $('recoTitle').textContent = 'Calculate from dated cash flows';
+        $('recoText').textContent = 'Results are cleared when inputs change; calculate again to see the updated rate.';
+        $('validation').textContent = '';
+      }
+      function showError(message, field) {
+        clearResult();
+        $('validation').textContent = message;
+        if (field) { field.setAttribute('aria-invalid', 'true'); field.focus(); }
+      }
+      function validDate(value) {
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return null;
+        const parts = value.split('-').map(Number);
+        if (parts[0] < 1900 || parts[0] > 2100) return null;
+        const utc = Date.UTC(parts[0], parts[1] - 1, parts[2]);
+        const check = new Date(utc);
+        return check.getUTCFullYear() === parts[0] && check.getUTCMonth() === parts[1] - 1 && check.getUTCDate() === parts[2] ? utc : null;
+      }
+      function numeric(input, positive) {
+        const raw = input.value.trim();
+        const n = Number(raw);
+        return raw !== '' && Number.isFinite(n) && Math.abs(n) <= MAX_AMOUNT && (positive ? n >= 0 : n !== 0) ? n : null;
+      }
+      // x = ln(1 + annual rate). Scale every present-value term by the
+      // largest log-magnitude to preserve its sign without overflow.
+      function npvSign(flows, x) {
+        let largest = -Infinity;
+        for (let i = 0; i < flows.length; i++) largest = Math.max(largest, Math.log(Math.abs(flows[i].amount)) - flows[i].years * x);
+        let positive = 0, negative = 0;
+        for (let i = 0; i < flows.length; i++) {
+          const scaled = Math.exp(Math.log(Math.abs(flows[i].amount)) - flows[i].years * x - largest);
+          if (flows[i].amount > 0) positive += scaled; else negative += scaled;
+        }
+        return Math.sign(positive - negative);
+      }
+      function solve(flows) {
+        const roots = [], lower = -34, upper = 36, samples = 2048;
+        function addRoot(x) { if (!roots.some(function (r) { return Math.abs(r - x) < 1e-8; })) roots.push(x); }
+        let left = lower, leftSign = npvSign(flows, left);
+        if (leftSign === 0) addRoot(left);
+        for (let i = 1; i <= samples; i++) {
+          const right = lower + (upper - lower) * i / samples;
+          const rightSign = npvSign(flows, right);
+          if (rightSign === 0) addRoot(right);
+          if (leftSign && rightSign && leftSign !== rightSign) {
+            let lo = left, hi = right, signLo = leftSign;
+            for (let j = 0; j < 100 && hi - lo > 1e-13; j++) {
+              const mid = (lo + hi) / 2, signMid = npvSign(flows, mid);
+              if (signMid === 0) { lo = hi = mid; break; }
+              if (signMid === signLo) { lo = mid; signLo = signMid; } else hi = mid;
+            }
+            addRoot((lo + hi) / 2);
+          }
+          left = right; leftSign = rightSign;
+        }
+        roots.sort(function (a, b) { return Math.abs(a) - Math.abs(b); });
+        return roots;
+      }
+      function calculate(event) {
+        event.preventDefault();
+        document.querySelectorAll('[aria-invalid="true"]').forEach(function (el) { el.removeAttribute('aria-invalid'); });
+        const rows = Array.from(document.querySelectorAll('.flow-row'));
+        if (!rows.length) { showError('Add at least one dated investment or withdrawal.'); return; }
+        const flows = [];
+        for (let i = 0; i < rows.length; i++) {
+          const d = rows[i].querySelector('.flow-date'), a = rows[i].querySelector('.flow-amount');
+          const date = validDate(d.value), amount = numeric(a, false);
+          if (date === null) { showError('Enter a valid cash-flow date between 1900 and 2100 for row ' + (i + 1) + '.', d); return; }
+          if (amount === null) { showError('Enter a nonzero signed amount no greater than ₹1 trillion for row ' + (i + 1) + '.', a); return; }
+          flows.push({ date: date, amount: amount });
+        }
+        const terminalDate = validDate($('terminalDate').value), terminalAmount = numeric($('terminalValue'), true);
+        if (terminalDate === null) { showError('Enter a valid valuation date between 1900 and 2100.', $('terminalDate')); return; }
+        if (terminalAmount === null) { showError('Enter a nonnegative final portfolio value no greater than ₹1 trillion.', $('terminalValue')); return; }
+        const latest = Math.max.apply(null, flows.map(function (f) { return f.date; }));
+        if (terminalDate <= latest) { showError('The valuation date must be later than every cash-flow date.', $('terminalDate')); return; }
+        flows.push({ date: terminalDate, amount: terminalAmount });
+        if (!flows.some(function (f) { return f.amount < 0; }) || !flows.some(function (f) { return f.amount > 0; })) {
+          showError('Include at least one negative investment and one positive receipt or final value.'); return;
+        }
+        const first = Math.min.apply(null, flows.map(function (f) { return f.date; }));
+        const nonzero = flows.filter(function (f) { return f.amount !== 0; }).map(function (f) { return { amount: f.amount, years: (f.date - first) / DAY / 365 }; });
+        const roots = solve(nonzero);
+        if (!roots.length) { showError('No XIRR root was found within the supported range (above −100% to about 4 × 10¹⁷%); check signs and dates.'); return; }
+        const rate = Math.expm1(roots[0]) * 100;
+        const invested = -flows.filter(function (f) { return f.amount < 0; }).reduce(function (sum, f) { return sum + f.amount; }, 0);
+        const received = flows.filter(function (f) { return f.amount > 0; }).reduce(function (sum, f) { return sum + f.amount; }, 0);
+        $('rMain').textContent = rate.toLocaleString('en-IN', { maximumFractionDigits: 2, minimumFractionDigits: 2 }) + '%';
+        $('rInvested').textContent = DC.inr(invested);
+        $('rReceived').textContent = DC.inr(received);
+        $('rGain').textContent = DC.inr(received - invested);
+        $('rDays').textContent = ((terminalDate - first) / DAY).toLocaleString('en-IN') + ' days';
+        $('recoTitle').textContent = roots.length > 1 ? 'Multiple XIRR roots found' : rate < 0 ? 'Annualized loss' : 'Annualized return';
+        $('recoText').textContent = roots.length > 1 ? 'This cash-flow pattern has ' + roots.length + ' detected roots; the value shown is nearest zero. No single return is unambiguous.' : 'Calculated using exact transaction dates and ACT/365. This is a historical measurement, not a forecast.';
+        $('shareBtn').disabled = $('copyBtn').disabled = false;
+        resultReady = true;
+        $('validation').textContent = '';
+      }
+      addRow('2025-01-01', -1000, true);
+      $('terminalDate').addEventListener('input', clearResult);
+      $('terminalValue').addEventListener('input', clearResult);
+      $('addRow').addEventListener('click', function () { addRow(); });
+      $('xirrForm').addEventListener('submit', calculate);
+      function summary() { return 'XIRR Calculator\nAnnualized XIRR: ' + $('rMain').textContent + '\nInvested: ' + $('rInvested').textContent + '\nReceived including portfolio: ' + $('rReceived').textContent; }
+      $('shareBtn').addEventListener('click', function () { if (resultReady) DC.shareWhatsApp(summary()); });
+      $('copyBtn').addEventListener('click', function () { if (resultReady) DC.copyResult(summary()); });
+      $('xirrForm').requestSubmit();
+    })();
+  </script>
+</body>
+</html>
