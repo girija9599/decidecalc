@@ -127,7 +127,7 @@
     <section class="mt-4 dc-sources"><h2 style="margin-bottom:8px">Official sources</h2>
       <ul style="list-style:disc;padding-left:20px;color:var(--text-soft)">
         <li><a href="https://www.incometax.gov.in/iec/foportal/sites/default/files/2026-05/CBDT_e-Filing_ITR%201_Validation%20Rules_AY%202026-27.pdf" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Income Tax Department: ITR-1 validation rules, AY 2026-27 (PDF)</a>: the three-limit HRA formula and the standard deduction. It covers the year up to March 2026, so its 50% city list is the older one.</li>
-        <li><a href="https://www.newsonair.gov.in/bulletins-detail/aaj-savere-669/" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">News On AIR, 12 February 2026</a>: the draft Income-tax Rules 2026 that proposed the 50% limit for more cities, including Bengaluru, Hyderabad and Pune. We could not open the final rule (Rule 279) on the department’s site, so check it before you file.</li>
+        <li><a href="https://wm.incometaxindia.gov.in/web/guest/w/rule-279-1" target="_blank" rel="noopener" style="font-weight:600;text-decoration:underline">Income Tax Department: Rule 279</a>: lists Mumbai, Kolkata, Delhi, Chennai, Hyderabad, Pune, Ahmedabad and Bengaluru in the 50% category. The accessible page does not establish its effective or amendment date; confirm that date before using a historical calculation.</li>
       </ul>
       <p style="margin-top:8px;font-size:.85rem;color:var(--muted)">The rates and rules on this page can change. Please confirm the latest position on the official site before you decide.</p>
     </section>
@@ -157,10 +157,18 @@
     });
 
     function compute() {
+      const inputs = ['da', 'hra', 'rent'].map(function (id) { return document.getElementById(id); });
+      if (inputs.some(function (el) { return el.value.trim() === '' || !el.validity.valid || !Number.isFinite(Number(el.value)) || Number(el.value) < 0; })) {
+        ['rMain','rR1','rR2','rR3','rTaxable'].forEach(function(id){document.getElementById(id).textContent='—';});
+        document.getElementById('rLbl').textContent = 'Enter valid non-negative amounts';
+        document.getElementById('recoTitle').textContent = 'Check the salary and rent inputs';
+        document.getElementById('recoText').textContent = 'DA, HRA and rent must be valid non-negative amounts before the exemption can be calculated.';
+        return;
+      }
       const basic = Math.max(0, DC.fnum(document.getElementById('basic').value));
-      const da    = Math.max(0, DC.fnum(document.getElementById('da').value));
-      const hra   = Math.max(0, DC.fnum(document.getElementById('hra').value));
-      const rent  = Math.max(0, DC.fnum(document.getElementById('rent').value));
+      const da    = DC.fnum(document.getElementById('da').value);
+      const hra   = DC.fnum(document.getElementById('hra').value);
+      const rent  = DC.fnum(document.getElementById('rent').value);
       document.getElementById('out-basic').textContent = DC.compact(basic);
       if (basic + da <= 0 || hra <= 0) {
         ['rMain','rR1','rR2','rR3','rTaxable'].forEach(function(id){document.getElementById(id).textContent='—';});
