@@ -147,6 +147,15 @@
     const row = function (cells) { return '<tr>' + cells.map(function (c, i) { return '<td' + (i ? ' class="num"' : '') + '>' + c + '</td>'; }).join('') + '</tr>'; };
 
     function compute() {
+      const amountInputs = document.querySelectorAll('.calc-body input[type="number"]');
+      if (Array.from(amountInputs).some(function (el) { return el.value.trim() === '' || !Number.isFinite(Number(el.value)) || Number(el.value) < 0; })) {
+        ['rMain', 'rTax', 'rBal', 'r425', 'r424'].forEach(function (id) { set(id, '—'); });
+        $('steps').textContent = '';
+        set('recoTitle', 'Check the amount inputs');
+        set('recoText', 'Enter non-negative amounts in every field before calculating advance tax.');
+        set('stepNote', '');
+        return;
+      }
       const r = DC.indiaTax.advanceTax({
         regime: $('regime').value, type: $('type').value, income: val('income'), tds: val('tds'),
         gains: { st20: val('st20'), eq125: val('eq125'), lt125: val('lt125') }, gainFrom: Number($('gainFrom').value),
