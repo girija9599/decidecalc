@@ -84,8 +84,8 @@
           <div class="result-stat"><div class="v" id="rDecimal">—</div><div class="k" id="lDecimal">Expected decimal hours</div></div>
           <div class="result-stat"><div class="v" id="rTarget">—</div><div class="k" id="lTarget">Weighted target AHT</div></div>
           <div class="result-stat"><div class="v" id="rActual">—</div><div class="k" id="lActual">Actual AHT</div></div>
-          <div class="result-stat"><div class="v" id="rVariance">—</div><div class="k" id="lVariance">Actual vs target AHT</div></div>
-          <div class="result-stat"><div class="v" id="rSpeed">—</div><div class="k" id="lSpeed">Tasks per actual hour</div></div>
+          <div class="result-stat" id="varianceBox"><div class="v" id="rVariance">—</div><div class="k" id="lVariance">Actual vs target AHT</div></div>
+          <div class="result-stat" id="speedBox"><div class="v" id="rSpeed">—</div><div class="k" id="lSpeed">Tasks per actual hour</div></div>
         </div>
         <div id="payResults" class="mt-3" hidden><h3 style="font-size:1.1rem;margin-bottom:10px">Hourly-rate estimate</h3><div class="result-grid"><div class="result-stat"><div class="v" id="rPayExpected">—</div><div class="k">At expected hours</div></div><div class="result-stat"><div class="v" id="rPayActual">—</div><div class="k">At actual hours, if entered</div></div></div></div>
         <div class="aht-breakdown" id="breakdownWrap" hidden><table class="breakdown"><thead><tr><th>Task type</th><th class="num">Count</th><th class="num">Expected time</th></tr></thead><tbody id="breakdown"></tbody></table></div>
@@ -121,7 +121,7 @@
   </main>
   <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
-  <script src="/assets/js/tools.js?v=20270102-1"></script>
+  <script src="/assets/js/tools.js?v=20270102-2"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'aht-calculator' };
@@ -255,6 +255,7 @@
     function compute() {
       const isCalls = $('mode').value === 'calls';
       $('tasksMode').hidden = isCalls; $('callsMode').hidden = !isCalls;
+      $('varianceBox').hidden = isCalls; $('speedBox').hidden = isCalls;
       $('rLabel').textContent = isCalls ? 'Average handling time per call' : 'Expected task hours';
       [['lDecimal', isCalls ? 'Total handling time' : 'Expected decimal hours'], ['lTarget', isCalls ? 'Handled calls' : 'Weighted target AHT'], ['lActual', isCalls ? 'Total handling minutes' : 'Actual AHT'], ['lVariance', isCalls ? 'Not used in call mode' : 'Actual vs target AHT'], ['lSpeed', isCalls ? 'Not used in call mode' : 'Tasks per actual hour']].forEach(pair => { $(pair[0]).textContent = pair[1]; });
       $('error').textContent = '';

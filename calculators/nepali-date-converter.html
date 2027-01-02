@@ -91,9 +91,8 @@
       <p style="margin-top:8px">The calculator works with whole calendar days, not an instant or timestamp. You do not need to enter a time or a location; a date entered in either mode represents the same named day in the other calendar. For deadlines, legal documents, government records and bank submissions, cross-check the date against the issuing authority's calendar before relying on it.</p>
     </section>
     <section class="mt-4 card reveal" style="max-width:none">
-      <h2>Method and source status</h2>
-      <p style="margin-top:8px">Checked on <time datetime="2027-01-01">1 January 2027</time>. This page reuses the site's existing <code>/assets/js/nepali-date-converter.umd.js</code> BS month-length dataset and conversion engine, also used by the <a href="/calculators/nepali-date-difference-calculator">Nepali Date Difference Calculator</a>. The page validates both the source date and the converted components before showing a result. Gregorian dates are checked as real calendar dates, including leap years; BS days are checked against the stored length for their chosen month and year.</p>
-      <p style="margin-top:8px"><strong>Source status: UNVERIFIED.</strong> No official Nepal government calendar or official source has been independently opened and checked for this page. Reusing an existing site's dataset is not official verification, and this page does not claim that the entries have been certified by an authority. If the conversion affects a legal filing or a financial transaction, verify it independently with the relevant official institution. The date range describes the engine's coverage, not a promise of official accuracy for every entry.</p>
+      <h2>Method and calendar limitations</h2>
+      <p style="margin-top:8px">The conversion uses Bikram Sambat month lengths compared with a second published calendar dataset. The <a href="/calculators/nepali-date-difference-calculator">Nepali Date Difference Calculator</a> uses the same calendar data. Gregorian dates are checked as real calendar dates, including leap years, and BS days against the stored length of the chosen month. This is not an official government calendar. Future BS years can change; check important dates with the issuing office before submitting documents.</p>
     </section>
     <div class="note mt-4"><span id="fIcon"></span><div><b>Reference only:</b> confirm important BS/AD dates against an authoritative calendar before submitting documents.</div></div>
     <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini" id="relatedTools"><a class="mini-card" href="/calculators/nepali-date-difference-calculator"><span><h4>Nepali Date Difference Calculator</h4><span>Date &amp; Time</span></span></a><a class="mini-card" href="/calculators/date-difference-calculator"><span><h4>Date Difference</h4><span>Date &amp; Time</span></span></a></div></section>
@@ -102,14 +101,14 @@
       <details class="faq-static"><summary>Can I convert an AD date back to BS?</summary><div class="faq-a"><p>Yes. Choose AD to BS, enter a Gregorian date within 14 April 1943 to 13 April 2034, and the corresponding Bikram Sambat date appears alongside the original.</p></div></details>
       <details class="faq-static"><summary>Why are some BS days unavailable?</summary><div class="faq-a"><p>BS months vary in length by year, generally from 29 to 32 days. The day menu shows only valid days for the selected year and month; the final supported month ends on day 30.</p></div></details>
       <details class="faq-static"><summary>What happens if I enter an invalid or unsupported date?</summary><div class="faq-a"><p>The result is cleared and an error explains the problem. The calculator does not roll an invalid day into another month or estimate dates beyond its calendar data.</p></div></details>
-      <details class="faq-static"><summary>Is this an official Nepali government calendar?</summary><div class="faq-a"><p>No. This page reuses the site's existing conversion dataset. Its official provenance has not been independently verified; check critical dates with the relevant official authority.</p></div></details>
+      <details class="faq-static"><summary>Is this an official Nepali government calendar?</summary><div class="faq-a"><p>No. Month lengths were compared with a second published calendar dataset, but this is not an official government calendar. Future BS years can change; check important dates with the issuing office.</p></div></details>
     </section>
   </main>
   <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
-  <script src="/assets/js/tools.js?v=20270102-1"></script>
+  <script src="/assets/js/tools.js?v=20270102-2"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
-  <script src="/assets/js/nepali-date-converter.umd.js?v=20260916-1"></script>
+  <script src="/assets/js/nepali-date-converter.umd.js?v=20270102-1"></script>
   <script>
     DC.page = { slug: 'nepali-date-converter' };
     DC.initCalcPage();

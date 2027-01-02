@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3027138458482943" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Break-Even Point Calculator: Units and Sales Needed</title>
+  <meta name="description" content="Calculate break-even units and sales revenue from fixed costs, unit price and variable cost. See whole-unit rounding, achieved profit and units needed for a target profit.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/break-even-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/break-even-calculator">
+  <meta property="og:title" content="Break-Even Point Calculator: Units and Sales Needed">
+  <meta property="og:description" content="Find the whole units and sales needed to cover fixed costs or reach a target profit.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Break-Even Point Calculator: Units and Sales Needed">
+  <meta name="twitter:description" content="Find the whole units and sales needed to cover fixed costs or reach a target profit.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <link rel="alternate" hreflang="en-US" href="https://www.decidecalc.com/calculators/break-even-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/break-even-calculator">
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X2R2ZXN4Z');
+  </script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/business">Business Tools</a><span class="sep">/</span><span>Break-Even Point Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Break-Even Point Calculator: Units and Sales Needed</h1><div class="sub">Find the minimum whole units to cover costs or reach a profit goal</div></div></div>
+        <div class="calc-body">
+          <div class="field"><label for="currency">Currency symbol</label><select class="input" id="currency"><option value="₹">₹</option><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option><option value="C$">C$</option><option value="A$">A$</option><option value="AED">AED</option></select><div class="hint">Changes the displayed symbol only; no currency conversion.</div></div>
+          <div class="field"><label for="fixed">Fixed costs</label><div class="input-wrap"><span class="prefix money-prefix">$</span><input class="input with-prefix" id="fixed" type="number" inputmode="decimal" min="0" step="0.01" value="100000" aria-describedby="h-fixed"></div><div class="hint" id="h-fixed">Total fixed costs for the period you are planning.</div></div>
+          <div class="field"><label for="price">Selling price per unit</label><div class="input-wrap"><span class="prefix money-prefix">$</span><input class="input with-prefix" id="price" type="number" inputmode="decimal" min="0" step="0.01" value="50" aria-describedby="h-price"></div><div class="hint" id="h-price">Revenue received for each unit sold.</div></div>
+          <div class="field"><label for="variable">Variable cost per unit</label><div class="input-wrap"><span class="prefix money-prefix">$</span><input class="input with-prefix" id="variable" type="number" inputmode="decimal" min="0" step="0.01" value="30" aria-describedby="h-variable"></div><div class="hint" id="h-variable">Costs that increase with each additional unit.</div></div>
+          <div class="field"><label for="target">Target profit (optional)</label><div class="input-wrap"><span class="prefix money-prefix">$</span><input class="input with-prefix" id="target" type="number" inputmode="decimal" min="0" step="0.01" placeholder="0" aria-describedby="h-target"></div><div class="hint" id="h-target">Leave blank to see break-even results only. Enter a nonnegative profit goal for an additional target.</div></div>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="button">Calculate break-even point</button>
+          <p id="error" role="alert" style="margin-top:12px;color:#b42318" hidden></p>
+        </div>
+      </div>
+      <div class="result-panel reveal d2" aria-live="polite">
+        <div class="result-hero"><div class="big" id="rUnits">—</div><div class="lbl">Break-even units (whole units, rounded up)</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rSales">—</div><div class="k">Sales at break-even units</div></div>
+          <div class="result-stat"><div class="v" id="rContribution">—</div><div class="k">Contribution per unit</div></div>
+          <div class="result-stat"><div class="v" id="rThreshold">—</div><div class="k">Unrounded unit threshold (approx.)</div></div>
+          <div class="result-stat"><div class="v" id="rProfit">—</div><div class="k">Profit at rounded break-even units</div></div>
+        </div>
+        <div id="targetResults" class="mt-3" hidden>
+          <h3 style="margin-bottom:10px">Target-profit scenario</h3>
+          <div class="result-grid">
+            <div class="result-stat"><div class="v" id="rTargetUnits">—</div><div class="k">Whole units to reach target</div></div>
+            <div class="result-stat"><div class="v" id="rTargetSales">—</div><div class="k">Sales at target units</div></div>
+            <div class="result-stat"><div class="v" id="rTargetProfit">—</div><div class="k">Profit achieved at target units</div></div>
+          </div>
+        </div>
+        <p id="resultNote" style="margin-top:16px;font-size:.88rem;color:var(--muted)">Enter your costs and selling price to calculate.</p>
+        <div class="result-actions"><button class="btn btn-accent btn-sm" id="shareBtn" type="button">Share on WhatsApp</button><button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy result</button></div>
+      </div>
+    </div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>What does the break-even point mean?</h2>
+      <p style="margin-top:8px">The break-even point is the sales volume at which your contribution from sales covers your fixed costs. At that point, operating profit is zero before any expenses you have left out of the model. Selling fewer units produces a loss; selling more can produce a profit if the selling price and unit costs stay the same. This is a planning threshold, not a prediction of demand or a guarantee that customers will buy that many units.</p>
+      <p style="margin-top:8px">Fixed costs stay the same across the chosen range of activity, such as rent, a monthly software subscription or a recurring salary. Variable costs are incurred for each unit, such as materials, packaging, per-order processing and delivery. Use the same time period for fixed costs and projected sales. If you enter a month of fixed costs, the resulting unit count is a monthly goal, not a yearly goal.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Formula and worked example</h2>
+      <p style="margin-top:8px">First calculate contribution per unit: selling price minus variable cost per unit. Divide fixed costs by that contribution to find the theoretical unit threshold. The calculator rounds the unit count up because it assumes whole products or services, then multiplies the rounded count by selling price to show sales actually needed at that whole-unit count. Profit at the rounded count equals units × contribution per unit − fixed costs. A positive profit above zero can appear when the exact threshold falls between two units.</p>
+      <p style="margin-top:8px">For example, suppose fixed costs are $100,000, a product sells for $50, and variable cost is $30 per unit. Contribution is $20 per unit. Break-even units = ceil(100,000 ÷ (50 − 30)) = <strong>5,000 units</strong>. Sales at 5,000 units are <strong>$250,000</strong>, and profit at that count is 5,000 × $20 − $100,000 = $0. At 4,999 units, contribution is $99,980, so the business is still $20 short of covering those fixed costs.</p>
+      <p style="margin-top:8px">For a target profit, add your desired profit to fixed costs before dividing by contribution: target units = ceil((fixed costs + target profit) ÷ contribution per unit). At a $10,000 target in this example, you need ceil($110,000 ÷ $20) = 5,500 whole units and $275,000 in sales. Profit achieved at 5,500 units is $10,000. If the exact target falls between whole units, the rounded-up count may generate slightly more profit than requested.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>How to use the estimate in a business plan</h2>
+      <p style="margin-top:8px">List all fixed costs that apply to the same period, including equipment leases or other recurring commitments that will continue even if sales are low. Put costs that genuinely rise with every sale in the variable-cost field. If a fee is a percentage of the selling price, turn it into an amount per unit at the price you entered. The contribution figure helps you see how much each additional sale contributes toward fixed costs and, after break-even, operating profit.</p>
+      <p style="margin-top:8px">Try different realistic prices and variable costs rather than relying on a single forecast. A lower selling price can increase the units required even if it attracts more customers; higher packaging or fulfillment costs can have the same effect. If your product mix, discounts or production capacity change, recalculate using an appropriate average price and cost, or analyze each product separately. A blended average can hide a low-margin product that needs a much larger volume to pay its share of overhead.</p>
+      <p style="margin-top:8px">This simple model assumes every unit produced is sold at one price, variable cost per unit stays constant, and fixed costs do not jump when output rises. It does not model taxes, financing, returns, spoilage, inventory timing or cash collection. Sales revenue is not the same as cash in the bank, and the result does not include a margin of safety. Treat it as an estimate, not financial advice; consult a qualified professional for decisions with significant financial consequences. The figures you enter are calculated in your browser and are not submitted by this calculator; the site may still use standard analytics and advertising services described in its <a href="/privacy">privacy policy</a>.</p>
+    </section>
+    <div class="note mt-4"><span id="fIcon"></span><div><b>Estimate only:</b> whole-unit results assume stable costs and price. Check your assumptions and capacity before using the figures for a real business decision.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini">
+      <a class="mini-card" href="/calculators/gst-calculator"><span><h4>GST Calculator</h4><span>Check tax-inclusive and tax-exclusive amounts</span></span></a>
+      <a class="mini-card" href="/calculators/discount-calculator"><span><h4>Discount Calculator</h4><span>Explore sale-price changes</span></span></a>
+      <a class="mini-card" href="/calculators/percentage-calculator"><span><h4>Percentage Calculator</h4><span>Work out percentage changes</span></span></a>
+    </div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>Why does this calculator round units up?</summary><div class="faq-a"><p>It assumes units cannot be sold in fractions. Rounding down would leave some fixed costs uncovered, so the minimum feasible count is the next whole unit when the theoretical threshold is fractional.</p></div></details>
+      <details class="faq-static"><summary>Can profit be greater than zero at the break-even unit count?</summary><div class="faq-a"><p>Yes. The exact theoretical threshold can fall between two whole units. At the first whole unit above that threshold, contribution can exceed fixed costs, creating a small positive achieved profit.</p></div></details>
+      <details class="faq-static"><summary>What happens if variable cost equals or exceeds the selling price?</summary><div class="faq-a"><p>There is no positive contribution per unit, so selling more units cannot cover positive fixed costs under these assumptions. Increase the price, reduce variable cost or reconsider the business model before calculating a finite break-even volume.</p></div></details>
+      <details class="faq-static"><summary>Does target profit replace the break-even result?</summary><div class="faq-a"><p>No. Break-even results always use fixed costs alone. When you enter a target profit, a separate scenario shows the units and sales required to reach at least that profit, plus the profit actually achieved after rounding up.</p></div></details>
+      <details class="faq-static"><summary>Is break-even sales revenue the same as profit?</summary><div class="faq-a"><p>No. Sales revenue is the selling price multiplied by the whole units sold. Profit subtracts both variable costs for those units and fixed costs. The calculator displays sales and achieved profit separately.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
+  <script src="/assets/js/layout.js?v=20270101-1"></script>
+  <script src="/assets/js/ads.js?v=20270101-2"></script>
+  <script src="/assets/js/tools.js?v=20270102-2"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script>
+    DC.page = { slug: 'break-even-calculator' };
+    DC.initCalcPage();
+    const byId = function (id) { return document.getElementById(id); };
+    byId('ic').innerHTML = DC.icon('chart');
+    byId('fIcon').innerHTML = DC.icon('shield');
+    const groups = new Intl.NumberFormat('en-US');
+    const fields = ['fixed', 'price', 'variable', 'target'];
+    const results = ['rUnits', 'rSales', 'rContribution', 'rThreshold', 'rProfit', 'rTargetUnits', 'rTargetSales', 'rTargetProfit'];
+
+    function readCents(id, optional) {
+      const raw = byId(id).value.trim();
+      if (optional && raw === '') return 0n;
+      if (!/^(?:\d+)(?:\.\d{1,2})?$/.test(raw) || raw.length > 18) throw new Error('Enter valid nonnegative amounts with no more than two decimal places.');
+      const parts = raw.split('.');
+      return BigInt(parts[0]) * 100n + BigInt((parts[1] || '').padEnd(2, '0'));
+    }
+    function money(cents) {
+      const sign = cents < 0n ? '-' : '';
+      const amount = cents < 0n ? -cents : cents;
+      return sign + byId('currency').value + groups.format(amount / 100n) + '.' + String(amount % 100n).padStart(2, '0');
+    }
+    function reset(message) {
+      results.forEach(function (id) { byId(id).textContent = '—'; });
+      byId('targetResults').hidden = true;
+      byId('resultNote').textContent = '';
+      byId('error').textContent = message;
+      byId('error').hidden = false;
+    }
+    function calculate() {
+      document.querySelectorAll('.money-prefix').forEach(function (el) { el.textContent = byId('currency').value; });
+      try {
+        const fixed = readCents('fixed', false);
+        const price = readCents('price', false);
+        const variable = readCents('variable', false);
+        const target = readCents('target', true);
+        if (price <= variable) throw new Error('Selling price must be greater than variable cost per unit to have a positive contribution.');
+        const contribution = price - variable;
+        const units = (fixed + contribution - 1n) / contribution;
+        const targetUnits = (fixed + target + contribution - 1n) / contribution;
+        const ratio = Number(fixed) / Number(contribution);
+        byId('rUnits').textContent = groups.format(units);
+        byId('rSales').textContent = money(units * price);
+        byId('rContribution').textContent = money(contribution);
+        byId('rThreshold').textContent = Number.isFinite(ratio) ? groups.format(Math.round(ratio * 100) / 100) + ' units' : 'See formula below';
+        byId('rProfit').textContent = money(units * contribution - fixed);
+        byId('targetResults').hidden = byId('target').value.trim() === '';
+        byId('rTargetUnits').textContent = groups.format(targetUnits);
+        byId('rTargetSales').textContent = money(targetUnits * price);
+        byId('rTargetProfit').textContent = money(targetUnits * contribution - fixed);
+        byId('resultNote').textContent = 'The unrounded threshold is fixed costs ÷ contribution per unit. Sales and achieved profit use whole units rounded up; the target-profit scenario, when entered, is calculated separately.';
+        byId('error').hidden = true;
+        byId('error').textContent = '';
+      } catch (err) {
+        reset(err.message);
+      }
+    }
+    byId('calcBtn').addEventListener('click', calculate);
+    fields.concat('currency').forEach(function (id) { byId(id).addEventListener('input', calculate); });
+    calculate();
+    function summary() {
+      return 'Break-Even Point Calculator\nBreak-even units: ' + byId('rUnits').textContent + '\nSales at break-even units: ' + byId('rSales').textContent + '\nProfit at break-even units: ' + byId('rProfit').textContent + (byId('targetResults').hidden ? '' : '\nTarget units: ' + byId('rTargetUnits').textContent + '\nTarget sales: ' + byId('rTargetSales').textContent + '\nProfit at target units: ' + byId('rTargetProfit').textContent);
+    }
+    byId('shareBtn').addEventListener('click', function () { if (byId('error').hidden) DC.shareWhatsApp(summary()); });
+    byId('copyBtn').addEventListener('click', function () { if (byId('error').hidden) DC.copyResult(summary()); });
+  </script>
+</body>
+</html>

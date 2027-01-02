@@ -93,7 +93,7 @@
   </main>
   <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
-  <script src="/assets/js/tools.js?v=20270102-1"></script>
+  <script src="/assets/js/tools.js?v=20270102-2"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'decimal-hours-converter' };
@@ -116,10 +116,10 @@
         if (!Number.isFinite(hours) || hours > 1000000) return null;
         return Math.round(hours * 3600);
       }
-      const match = value.match(/^(\d+)\s*(?::\s*(\d{1,2})|h\s*(\d{1,2})\s*m?)$/i);
+      const match = value.match(/^(\d+)\s*(?::\s*(\d{1,2})|h(?:\s*(\d{1,2})\s*m?)?)?$/i);
       if (!match) return null;
       const hours = Number(match[1]);
-      const minutes = Number(match[2] === undefined ? match[3] : match[2]);
+      const minutes = Number((match[2] === undefined ? match[3] : match[2]) || 0);
       if (hours > 1000000 || minutes >= 60) return null;
       return hours * 3600 + minutes * 60;
     }
