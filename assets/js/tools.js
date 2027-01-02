@@ -307,6 +307,9 @@
     return list.slice(0, n);
   };
   DC.blogMeta = {
+    'no-tax-on-overtime-how-much-can-you-deduct': { title: 'No Tax on Overtime: How Much Can You Deduct?', desc: 'The 2025–2028 federal overtime deduction covers only the FLSA half-time premium, with $12,500/$25,000 caps, MAGI phaseout and a $6,250 worked example.', icon: 'money' },
+    'how-much-cash-to-keep-at-home': { title: 'How Much Cash Should You Keep at Home for an Emergency?', desc: 'Plan a small emergency cash reserve using household needs, official DNB and Riksbank comparisons, a $370 example and FDIC deposit-insurance facts.', icon: 'shield' },
+    'how-oil-prices-affect-gas-prices': { title: 'How Do Oil Prices Affect Gas Prices? Cost per Gallon Explained', desc: 'Use 42 gallons per barrel to compare crude moves with per-gallon costs, taxes, refining and timing. Includes a $114.29 yearly driving example.', icon: 'bolt2' },
     'how-to-calculate-compound-interest': { title: 'How to Calculate Compound Interest: Formula, Examples & Free Calculator', desc: 'Learn the compound interest formula step by step with a $10,000 example, see how monthly compounding changes the result, and use our free compound interest calculator to project your savings instantly.', icon: 'trending' },
     'simple-interest-vs-compound-interest': { title: 'Simple Interest vs. Compound Interest: What\'s the Difference?', desc: 'Simple interest is a flat slice of the principal; compound interest is interest on interest. Compare both formulas side-by-side with $10,000 at 8% for 20 years.', icon: 'percent' },
     'how-much-will-10000-grow-compound-interest': { title: 'How Much Will $10,000 Grow With Compound Interest?', desc: 'Run exact future values for $10,000 at 5%, 7%, and 10% over 10–30 years. See the difference between annual, monthly and daily compounding and the Rule of 72 shortcut.', icon: 'piggy' },

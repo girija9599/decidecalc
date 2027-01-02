@@ -50,7 +50,7 @@ test('three live US-first tools are registered, listed, and indexed', () => {
     const faqs = (page.match(/class="faq-static"/g) || []).length;
     assert.ok(faqs >= 4 && faqs <= 6, `${slug}: ${faqs} FAQs`);
   }
-  assert.match(read('sw.js'), /decidecalc-v73/);
+  assert.match(read('sw.js'), /decidecalc-v74/);
 });
 
 test('emergency cash plan, official comparisons and bank excess', () => {

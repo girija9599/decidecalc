@@ -33,7 +33,7 @@ test('both tools have US canonical, alternates, schema setup, listings and sitem
     assert.equal((page.match(/assets\/js\/ads\.js\?v=/g) || []).length, 1);
     assert.doesNotMatch(page, /UNVERIFIED|\b(?:localStorage|sessionStorage|sendBeacon|fetch\(|XMLHttpRequest)\b/);
   }
-  assert.match(read('sw.js'), /decidecalc-v73/);
+  assert.match(read('sw.js'), /decidecalc-v74/);
 });
 
 test('weekly gross pay and qualified half-time premium', () => {
