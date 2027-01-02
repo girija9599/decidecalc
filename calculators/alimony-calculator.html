@@ -24,7 +24,7 @@
   <meta name="twitter:description" content="Estimate spousal support with the India benchmark, New York guideline formula or Canadian SSAG ranges.">
   <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
   <style>@media(max-width:600px){.calc-body .segmented[role="group"]{display:flex;flex-wrap:wrap}.calc-body .segmented[role="group"] button{flex:1 1 calc(50% - 8px);min-width:0}}</style>
-  <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/alimony-calculator">
+  <link rel="alternate" hreflang="en-US" href="https://www.decidecalc.com/calculators/alimony-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/alimony-calculator">
   <!-- Google tag (gtag.js) -->
   <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
@@ -55,7 +55,7 @@
           <p class="hint" id="methodNote" style="margin:0 0 14px">Your own assumption: a chosen percentage of the income difference. This is not a legal rule.</p>
 
           <div id="fGeneral">
-            <div class="field"><label for="gCurrency">Currency symbol (no conversion)</label><select class="input" id="gCurrency"><option value="₹">₹</option><option value="$">$</option><option value="£">£</option><option value="€">€</option><option value="C$">C$</option><option value="A$">A$</option><option value="AED">AED</option></select></div>
+            <div class="field"><label for="gCurrency">Currency symbol (no conversion)</label><select class="input" id="gCurrency"><option value="₹">₹</option><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option><option value="C$">C$</option><option value="A$">A$</option><option value="AED">AED</option></select></div>
             <div class="field-row"><div class="field"><label for="gPayer">Payer income per month (selected currency)</label><input class="input" id="gPayer" type="number" inputmode="decimal" min="0" step="any" value="50000"></div>
             <div class="field"><label for="gRecipient">Recipient income per month (selected currency)</label><input class="input" id="gRecipient" type="number" inputmode="decimal" min="0" step="any" value="20000"></div></div>
             <div class="field-row"><div class="field"><label for="gPercent">Percent of income difference (%)</label><input class="input" id="gPercent" type="number" inputmode="decimal" min="0" max="100" step="any" value="30"></div>
@@ -142,7 +142,7 @@
       let mode = 'general', resultReady = false;
       const MODE_LABEL = { general: 'General', india: 'India', newyork: 'New York', canada: 'Canada (no dependent children)' };
       function num(id) { const v = $(id).value.trim(); if (v === '' || !/^\d+(\.\d+)?$/.test(v)) return null; const n = Number(v); return (n >= 0 && n <= 1e12 && isFinite(n)) ? n : null; }
-      function money(n, cur) { const s = Math.round(n).toLocaleString(cur === '₹' ? 'en-IN' : 'en-US'); return cur + s; }
+      function money(n, cur) { const s = Math.round(n).toLocaleString(cur === '₹' ? 'en-IN' : 'en-US'); return cur + (cur === 'AED' ? ' ' : '') + s; }
       function clearResult(message) {
         resultReady = false;
         ['rMain', 'rRange', 'rDuration', 'rBasis'].forEach(function (id) { $(id).textContent = '—'; });

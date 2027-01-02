@@ -127,7 +127,8 @@
     function money(cents) {
       const sign = cents < 0n ? '-' : '';
       const amount = cents < 0n ? -cents : cents;
-      return sign + byId('currency').value + groups.format(amount / 100n) + '.' + String(amount % 100n).padStart(2, '0');
+      const symbol = byId('currency').value;
+      return sign + symbol + (symbol === 'AED' ? ' ' : '') + groups.format(amount / 100n) + '.' + String(amount % 100n).padStart(2, '0');
     }
     function reset(message) {
       results.forEach(function (id) { byId(id).textContent = '—'; });
