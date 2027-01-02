@@ -1,0 +1,189 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3027138458482943" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Crude Oil Price to Gas Price Calculator: Cost per Gallon</title>
+  <meta name="description" content="Estimate how a change in crude oil price per barrel could affect US gas price per gallon or liter and annual driving costs. Simple 42-gallon comparison, not a pump-price forecast.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/oil-price-to-gas-price-calculator">
+  <link rel="alternate" hreflang="en-US" href="https://www.decidecalc.com/calculators/oil-price-to-gas-price-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/oil-price-to-gas-price-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/oil-price-to-gas-price-calculator">
+  <meta property="og:title" content="Crude Oil Price to Gas Price Calculator: Cost per Gallon">
+  <meta property="og:description" content="Compare a crude oil price change with an illustrative pump-price and driving-cost change in US dollars.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Crude Oil Price to Gas Price Calculator: Cost per Gallon">
+  <meta name="twitter:description" content="Estimate a crude-only change in gas cost per gallon or liter and yearly driving costs.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Crude Oil Price to Gas Price Calculator: Cost per Gallon","url":"https://www.decidecalc.com/calculators/oil-price-to-gas-price-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Estimate how a change in crude oil price per barrel could affect US gas price per gallon or liter and annual driving costs. Simple 42-gallon comparison, not a pump-price forecast.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","inLanguage":"en-US","applicationSuite":"DecideCalc"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.decidecalc.com/"},{"@type":"ListItem","position":2,"name":"Finance & Tax","item":"https://www.decidecalc.com/categories/finance"},{"@type":"ListItem","position":3,"name":"Crude Oil Price to Gas Price Calculator: Cost per Gallon","item":"https://www.decidecalc.com/calculators/oil-price-to-gas-price-calculator"}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X2R2ZXN4Z');
+  </script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance &amp; Tax</a><span class="sep">/</span><span>Crude Oil Price to Gas Price Calculator: Cost per Gallon</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Crude Oil Price to Gas Price Calculator: Cost per Gallon</h1><div class="sub">A crude-only illustration for US pump prices and driving costs</div></div></div>
+        <div class="calc-body">
+          <div class="field"><label for="oldCrude">Old crude oil price ($ per barrel)</label><div class="input-wrap"><span class="prefix">$</span><input class="input with-prefix" id="oldCrude" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="90"></div></div>
+          <div class="field"><label for="newCrude">New crude oil price ($ per barrel)</label><div class="input-wrap"><span class="prefix">$</span><input class="input with-prefix" id="newCrude" type="number" inputmode="decimal" min="0" max="1000000" step="any" value="100"></div></div>
+          <div class="field"><label for="unit">Pump-price unit</label><select class="input" id="unit"><option value="gallon" selected>US gallon</option><option value="liter">Liter</option></select></div>
+          <div class="field"><label for="pumpPrice" id="pumpLabel">Current pump price ($ per US gallon)</label><div class="input-wrap"><span class="prefix">$</span><input class="input with-prefix" id="pumpPrice" type="number" inputmode="decimal" min="0" max="100000" step="any" value="3.50" aria-describedby="pumpHint"></div><div class="hint" id="pumpHint">Enter the price you actually pay per selected unit. Switching units converts a valid entered price automatically.</div></div>
+          <div class="field"><label for="miles">Miles driven per year</label><input class="input" id="miles" type="number" inputmode="decimal" min="0" max="100000000" step="any" value="12000"></div>
+          <div class="field"><label for="mpg">Vehicle efficiency (miles per US gallon, mpg)</label><input class="input" id="mpg" type="number" inputmode="decimal" min="0.000001" max="10000" step="any" value="25" aria-describedby="mpgHint"><div class="hint" id="mpgHint">Keep this in mpg even when you display the pump price per liter.</div></div>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="button">Estimate gas-price change</button>
+          <p id="formError" role="alert" style="color:#b42318;font-size:.9rem;margin-top:10px" hidden></p>
+        </div>
+      </div>
+      <div class="result-panel reveal d2">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rMain">—</div><div class="lbl" id="rMainLabel">Illustrative new pump price per US gallon</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rChange">—</div><div class="k" id="rChangeLabel">Crude-only change per US gallon</div></div>
+          <div class="result-stat"><div class="v" id="rAnnual">—</div><div class="k" id="rAnnualLabel">Extra driving cost per year</div></div>
+          <div class="result-stat"><div class="v" id="rMonthly">—</div><div class="k" id="rMonthlyLabel">Extra driving cost per month</div></div>
+          <div class="result-stat"><div class="v" id="rUsage">—</div><div class="k">Estimated fuel used per year (US gallons)</div></div>
+        </div>
+        <div class="result-actions"><button class="btn btn-accent btn-sm" id="shareBtn" type="button">Share on WhatsApp</button><button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy result</button></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">A comparison, not a forecast</h4><p id="recoText">Pump prices also depend on refining, distribution, taxes, and timing.</p></div></div>
+      </div>
+    </div>
+    <div class="ad-slot" data-slot="content" style="margin-top:26px"></div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>How this oil-to-gas estimate works</h2>
+      <p style="margin-top:8px">Enter an old and a new crude oil price in US dollars per barrel. The calculator subtracts the old price from the new price and divides the difference by <strong>42 US gallons per barrel</strong>. That gives a simple dollar change per gallon. It then adds that change to your current pump price. A falling crude price produces a negative change, so the estimated pump price falls and the annual result is shown as potential savings rather than an extra cost. A flat crude price produces no modeled change.</p>
+      <p style="margin-top:8px">For the yearly driving comparison, enter your miles per year and your vehicle's miles per gallon. The calculator divides miles by mpg to find gallons used, multiplies that amount by the <em>unrounded</em> crude-only change per gallon, and divides the annual difference by 12 for an average month. The display rounds dollar totals to cents. This is a sensitivity exercise: it does not say that a $1 crude move must cause a particular pump-price move or that the move happens right away.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Worked example: crude rises from $90 to $100</h2>
+      <p style="margin-top:8px">A $10 rise in the crude input gives $10 ÷ 42 = <strong>$0.238095 per US gallon</strong>, about 23.81 cents. Starting with a $3.50 pump price, the crude-only illustration becomes about <strong>$3.74 per gallon</strong>. If you drive 12,000 miles a year in a vehicle rated at 25 mpg, the model uses 480 gallons a year. Multiply 480 by $10 ÷ 42 and the extra modeled cost is <strong>$114.29 a year</strong>, or about <strong>$9.52 a month</strong>. Those totals use the unrounded per-gallon amount, not the displayed $3.74 pump price.</p>
+      <p style="margin-top:8px">Reverse the crude inputs to $100 old and $90 new and the change is −$0.238095 per gallon. On the same driving pattern, the arithmetic represents $114.29 of possible annual savings. It is still only a mechanical comparison. Actual retail gasoline could decline by less, more, or not at all during the period you have in mind. A refinery outage or a tax change, for example, can move the final price independently of crude.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Using the per-liter view</h2>
+      <p style="margin-top:8px">Select <strong>Liter</strong> if your pump price is quoted per liter. The crude-only per-gallon change is divided by <strong>3.785411784 liters per US gallon</strong>, and the current pump price must be per liter too. When you switch the unit, a valid current pump entry is converted to the new unit for convenience; check it against your receipt before relying on the estimate. In the $10 example, the change is about $0.0629 per liter. Miles per year and mpg stay in US driving units: gallons of yearly usage are converted consistently when applying a per-liter change, so the annual dollar change does not depend on your display choice.</p>
+      <p style="margin-top:8px">For very large declines, adding the full crude-only change might imply a negative retail pump price. The displayed new pump price is therefore floored at $0.00; a warning explains that the separate annual change still follows the requested <em>unadjusted</em> crude-only formula and is not a realizable savings figure in that case. This avoids presenting a negative pump price as possible while keeping the arithmetic transparent.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>What the 42-gallon assumption leaves out</h2>
+      <p style="margin-top:8px">A 42-gallon barrel is a volume conversion, <strong>not a claim that one barrel of crude becomes 42 gallons of gasoline</strong>. Refining makes several products, and gasoline yield varies with crude type, refinery configuration, and demand. The calculator does not model yield, refinery margins, fuel blending requirements, transportation or marketing costs, federal or state fuel taxes, or how quickly wholesalers and stations change their prices. It also does not fetch live prices or forecast future prices. Use your own current local pump price and treat the answer as an illustration rather than a quote.</p>
+      <p style="margin-top:8px">For the barrel conversion, see the <a href="https://www.eia.gov/totalenergy/conversion/factors" target="_blank" rel="noopener">US Energy Information Administration conversion factors</a> (<strong>rates and conversion factors checked on January 2, 2027</strong>). If your main question is the total cost of a trip, try the fuel cost tool linked below; this page instead isolates the difference between two entered crude prices. Your actual spending will also vary with traffic, vehicle condition, driving speed, and whether the miles you entered resemble your real year.</p>
+    </section>
+    <div class="note mt-4"><span id="fIcon"></span><div><b>Estimate only:</b> crude price is just one part of a retail gasoline price. This is not a live price feed, a prediction, or financial advice.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini"><a class="mini-card" href="/calculators/fuel-cost-calculator"><span><h4>Fuel Cost Calculator</h4><span>Estimate trip fuel spending</span></span></a><a class="mini-card" href="/calculators/gold-value-calculator"><span><h4>Gold Value Calculator</h4><span>Compare another commodity value</span></span></a><a class="mini-card" href="/calculators/inflation-calculator"><span><h4>Inflation Calculator</h4><span>Explore price changes over time</span></span></a></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>How much does a $10 crude price increase add per gallon?</summary><div class="faq-a"><p>In this simplified model, $10 divided by 42 is about $0.238095 per US gallon, or 23.81 cents. Real pump prices do not move in a fixed one-to-one relationship with this conversion.</p></div></details>
+      <details class="faq-static"><summary>Why does the calculator use 42 gallons per barrel?</summary><div class="faq-a"><p>A US oil barrel is 42 US gallons by volume. That is a conversion factor, not the number of gallons of gasoline produced from each barrel of crude oil.</p></div></details>
+      <details class="faq-static"><summary>What happens if crude prices fall?</summary><div class="faq-a"><p>The per-unit change becomes negative. The result labels the driving-cost difference as potential savings, while leaving the retail price at or above zero. Falling crude does not guarantee lower prices at your station.</p></div></details>
+      <details class="faq-static"><summary>Do I enter mpg or miles per liter in liter mode?</summary><div class="faq-a"><p>Always enter miles per US gallon (mpg). Only the pump-price input and displayed price difference switch to dollars per liter. The yearly dollar comparison stays consistent across units.</p></div></details>
+      <details class="faq-static"><summary>Is the estimated new pump price a forecast?</summary><div class="faq-a"><p>No. The model adds a crude-only change to the pump price you supply. Refining, taxes, distribution, local market conditions, and timing can make the actual pump price very different.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
+  <script src="/assets/js/layout.js?v=20270101-3"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
+  <script src="/assets/js/tools.js?v=20270102-4"></script>
+  <script>
+    DC.page = { slug: 'oil-price-to-gas-price-calculator' };
+    DC.renderLayout();
+    document.getElementById('ic').innerHTML = DC.icon('bolt2');
+    document.getElementById('recoIc').innerHTML = DC.icon('check');
+    document.getElementById('fIcon').innerHTML = DC.icon('shield');
+    const byId = function (id) { return document.getElementById(id); };
+    const MEASURES = { gallonsPerBarrel: 42, litersPerGallon: 3.785411784, effectiveFrom: '2027-01-02', sourceUrl: 'https://www.eia.gov/totalenergy/conversion/factors', checkedOn: '2027-01-02' };
+    const LITERS_PER_GALLON = MEASURES.litersPerGallon;
+    const dollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const preciseDollars = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 6, maximumFractionDigits: 6 });
+    const quantity = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+    const results = ['rMain', 'rChange', 'rAnnual', 'rMonthly', 'rUsage'];
+    function readNumber(id, label, max, positive) {
+      const input = byId(id);
+      const value = Number(input.value);
+      const valid = input.value.trim() !== '' && !input.validity.badInput && Number.isFinite(value) && value >= 0 && (!positive || value > 0) && value <= max;
+      input.setAttribute('aria-invalid', String(!valid));
+      if (!valid) throw new Error(label + ' must be ' + (positive ? 'greater than zero' : 'zero or greater') + ' and no more than ' + quantity.format(max) + '.');
+      return value;
+    }
+    function compute() {
+      ['oldCrude', 'newCrude', 'pumpPrice', 'miles', 'mpg'].forEach(function (id) { byId(id).setAttribute('aria-invalid', 'false'); });
+      const perLiter = byId('unit').value === 'liter';
+      const unitLabel = perLiter ? 'liter' : 'US gallon';
+      byId('pumpLabel').textContent = 'Current pump price ($ per ' + unitLabel + ')';
+      byId('rMainLabel').textContent = 'Illustrative new pump price per ' + unitLabel;
+      byId('rChangeLabel').textContent = 'Crude-only change per ' + unitLabel;
+      try {
+        const oldCrude = readNumber('oldCrude', 'Old crude price', 1000000, false);
+        const newCrude = readNumber('newCrude', 'New crude price', 1000000, false);
+        const pumpPrice = readNumber('pumpPrice', 'Current pump price', 100000, false);
+        const miles = readNumber('miles', 'Miles per year', 100000000, false);
+        const mpg = readNumber('mpg', 'Miles per gallon (mpg)', 10000, true);
+        const changePerGallon = (newCrude - oldCrude) / MEASURES.gallonsPerBarrel;
+        const changePerUnit = perLiter ? changePerGallon / LITERS_PER_GALLON : changePerGallon;
+        const rawPumpPrice = pumpPrice + changePerUnit;
+        const gallons = miles / mpg;
+        const annual = gallons * changePerGallon;
+        if (![rawPumpPrice, gallons, annual].every(Number.isFinite)) throw new Error('These values are too large to calculate.');
+        const status = annual > 0 ? 'Extra driving cost' : annual < 0 ? 'Potential driving savings' : 'Driving-cost change';
+        byId('rMain').textContent = dollars.format(Math.max(0, rawPumpPrice));
+        byId('rChange').textContent = (changePerUnit > 0 ? '+' : changePerUnit < 0 ? '−' : '') + preciseDollars.format(Math.abs(changePerUnit));
+        byId('rAnnual').textContent = dollars.format(Math.abs(annual));
+        byId('rMonthly').textContent = dollars.format(Math.abs(annual / 12));
+        byId('rAnnualLabel').textContent = status + ' per year';
+        byId('rMonthlyLabel').textContent = status + ' per month';
+        byId('rUsage').textContent = quantity.format(gallons) + ' gal';
+        byId('recoTitle').textContent = rawPumpPrice < 0 ? 'Pump price floored at zero' : 'A crude-only comparison, not a forecast';
+        byId('recoText').textContent = rawPumpPrice < 0
+          ? 'The raw calculation implies a negative pump price, so only the displayed pump price is capped at $0.00. The annual and monthly differences still use the uncapped crude-only change and are not realizable savings. Refining, taxes and timing are not modeled.'
+          : 'Crude change ÷ 42 = ' + (changePerGallon < 0 ? '−' : changePerGallon > 0 ? '+' : '') + preciseDollars.format(Math.abs(changePerGallon)) + ' per US gallon. Gallons per year = miles ÷ mpg. Refining, taxes, distribution and timing can change the real pump price.';
+        byId('formError').hidden = true;
+        byId('formError').textContent = '';
+      } catch (error) {
+        results.forEach(function (id) { byId(id).textContent = '—'; });
+        byId('rAnnualLabel').textContent = 'Driving-cost change per year';
+        byId('rMonthlyLabel').textContent = 'Driving-cost change per month';
+        byId('recoTitle').textContent = 'Check your inputs';
+        byId('recoText').textContent = 'Correct the field indicated to see an estimate.';
+        byId('formError').textContent = error.message;
+        byId('formError').hidden = false;
+      }
+    }
+    let previousUnit = byId('unit').value;
+    byId('unit').addEventListener('change', function () {
+      const input = byId('pumpPrice');
+      const price = Number(input.value);
+      if (input.value.trim() !== '' && Number.isFinite(price) && price >= 0 && price <= 100000) {
+        input.value = previousUnit === 'gallon' ? String(price / LITERS_PER_GALLON) : String(price * LITERS_PER_GALLON);
+      }
+      previousUnit = byId('unit').value;
+      compute();
+    });
+    ['oldCrude', 'newCrude', 'pumpPrice', 'miles', 'mpg'].forEach(function (id) { byId(id).addEventListener('input', compute); });
+    byId('calcBtn').addEventListener('click', compute);
+    compute();
+    const summary = function () { return 'Oil Price to Gas Price Calculator\n' + byId('rMainLabel').textContent + ': ' + byId('rMain').textContent + '\n' + byId('rChangeLabel').textContent + ': ' + byId('rChange').textContent + '\n' + byId('rAnnualLabel').textContent + ': ' + byId('rAnnual').textContent + '\nEstimate only, not a pump-price forecast.'; };
+    byId('shareBtn').addEventListener('click', function () { if (byId('formError').hidden) DC.shareWhatsApp(summary()); });
+    byId('copyBtn').addEventListener('click', function () { if (byId('formError').hidden) DC.copyResult(summary()); });
+    setTimeout(function () {
+      if (DC.initReveal) DC.initReveal();
+    }, 0);
+  </script>
+</body>
+</html>

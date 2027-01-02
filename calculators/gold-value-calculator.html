@@ -1,0 +1,191 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3027138458482943" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Gold Value Calculator: Gram, Tola, Ounce and Karat</title>
+  <meta name="description" content="Calculate gold's pure weight, melt value and estimated buyer payout from grams, tolas, troy ounces or pennyweights. Compare a buyer offer with the melt value using your own quoted price.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/gold-value-calculator">
+  <link rel="alternate" hreflang="en-US" href="https://www.decidecalc.com/calculators/gold-value-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/gold-value-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/gold-value-calculator">
+  <meta property="og:title" content="Gold Value Calculator: Gram, Tola, Ounce and Karat">
+  <meta property="og:description" content="Convert gold weight and karat to a melt estimate, then compare a payout or buyer offer with that value.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Gold Value Calculator: Gram, Tola, Ounce and Karat">
+  <meta name="twitter:description" content="Estimate gold melt value and a buyer payout with your own price quote and currency.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Gold Value Calculator: Gram, Tola, Ounce and Karat","url":"https://www.decidecalc.com/calculators/gold-value-calculator","applicationCategory":"FinanceApplication","operatingSystem":"Web","description":"Estimate pure gold weight, melt value and buyer payout from an entered price, weight and karat. Compare an optional offer with the melt value.","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"browserRequirements":"Requires JavaScript","inLanguage":"en-US","applicationSuite":"DecideCalc"}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"Home","item":"https://www.decidecalc.com/"},{"@type":"ListItem","position":2,"name":"Finance & Tax","item":"https://www.decidecalc.com/categories/finance"},{"@type":"ListItem","position":3,"name":"Gold Value Calculator: Gram, Tola, Ounce and Karat","item":"https://www.decidecalc.com/calculators/gold-value-calculator"}]}</script>
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X2R2ZXN4Z');
+  </script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance &amp; Tax</a><span class="sep">/</span><span>Gold Value Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Gold Value Calculator: Gram, Tola, Ounce and Karat</h1><div class="sub">Use a price you enter to compare metal value with a buyer's payout</div></div></div>
+        <form class="calc-body" id="goldForm" novalidate>
+          <div class="field"><label for="weight">Gold item weight (selected unit)</label><input class="input" id="weight" type="number" inputmode="decimal" min="0.000001" max="1000000" step="any" value="1" aria-describedby="weightHint"><div class="hint" id="weightHint">Metal only: remove or subtract stones and non-gold parts before entering weight. Maximum 1,000,000 selected units.</div></div>
+          <div class="field"><label for="weightUnit">Weight unit</label><select class="input" id="weightUnit"><option value="gram">Gram (g)</option><option value="tola" selected>Tola (11.6638038 g)</option><option value="troyOunce">Troy ounce (31.1034768 g)</option><option value="pennyweight">Pennyweight (1.55517384 g)</option></select></div>
+          <div class="field"><label for="karat">Gold purity (karat)</label><select class="input" id="karat"><option value="24" selected>24K (24/24)</option><option value="22">22K (22/24)</option><option value="21">21K (21/24)</option><option value="18">18K (18/24)</option><option value="14">14K (14/24)</option><option value="10">10K (10/24)</option><option value="9">9K (9/24)</option></select></div>
+          <div class="field"><label for="price" id="priceLabel">Gold price per troy ounce (USD)</label><input class="input" id="price" type="number" inputmode="decimal" min="0.000001" max="1000000000" step="any" value="3500" aria-describedby="priceHint"><div class="hint" id="priceHint">Enter your own price for pure (24K) gold. No price feed is used. Switching quote units converts a valid entry; changing currency does not perform an exchange conversion.</div></div>
+          <div class="field"><label for="priceUnit">Quoted price unit</label><select class="input" id="priceUnit"><option value="troyOunce" selected>Per troy ounce</option><option value="gram">Per gram</option><option value="tola">Per tola</option><option value="tenGrams">Per 10 grams</option></select></div>
+          <div class="field"><label for="currency">Currency of price and offer</label><select class="input" id="currency"><option value="USD" selected>$ — US dollar (USD)</option><option value="EUR">€ — euro (EUR)</option><option value="GBP">£ — British pound (GBP)</option><option value="CAD">CA$ — Canadian dollar (CAD)</option><option value="AUD">A$ — Australian dollar (AUD)</option><option value="INR">₹ — Indian rupee (INR)</option></select><div class="hint">Only the denomination and formatting change; enter a price and offer in the same currency.</div></div>
+          <div class="field"><label for="payout">Buyer payout (% of melt value)</label><input class="input" id="payout" type="number" inputmode="decimal" min="0" max="100" step="any" value="80" aria-describedby="payoutHint"><div class="hint" id="payoutHint">Enter 100 for full theoretical metal value or a lower percentage for a buyer quote.</div></div>
+          <div class="field"><label for="offer">Buyer offer (optional; selected currency)</label><input class="input" id="offer" type="number" inputmode="decimal" min="0" max="1000000000000000" step="any" placeholder="Leave blank to skip offer comparison" aria-describedby="offerHint"><div class="hint" id="offerHint">A zero offer is allowed. The checker compares this amount with the unrounded melt value.</div></div>
+          <button class="btn btn-primary btn-block" type="submit">Calculate gold value</button>
+          <p id="formError" role="alert" style="color:#b42318;font-size:.9rem;margin-top:10px" hidden></p>
+        </form>
+      </div>
+      <div class="result-panel reveal d2">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rMelt">—</div><div class="lbl">Theoretical melt value</div></div>
+        <div class="result-grid" aria-live="polite">
+          <div class="result-stat"><div class="v" id="rPure">—</div><div class="k">Pure gold weight (grams)</div></div>
+          <div class="result-stat"><div class="v" id="rPayout">—</div><div class="k">Estimated buyer payout</div></div>
+          <div class="result-stat"><div class="v" id="rDifference">—</div><div class="k">Melt value minus estimated payout</div></div>
+          <div class="result-stat"><div class="v" id="rOfferPercent">—</div><div class="k">Optional offer as % of melt</div></div>
+        </div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">How the estimate is calculated</h4><p id="recoText">Enter the metal weight and your own gold price to compare values.</p></div></div>
+        <p class="hint" style="margin-top:12px">Estimates exclude stones, making charges and tax. A buyer may assess purity or weight differently.</p>
+      </div>
+    </div>
+    <div class="ad-slot" data-slot="content" style="margin-top:26px"></div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>How to calculate a gold item's metal value</h2>
+      <p style="margin-top:8px">First, enter the weight of the <strong>gold portion</strong> of your item. Choose grams, tolas, troy ounces or pennyweights. This page uses 11.6638038 grams per tola, 31.1034768 grams per troy ounce and 1.55517384 grams per pennyweight. Those numerical conventions are fixed for this calculator. An ordinary avoirdupois ounce used for many groceries is not a troy ounce; do not enter a regular ounce as though it were a troy ounce. If a piece includes a gemstone, clasp of a different metal or another non-gold component, subtract its weight first if you know it. The calculator cannot determine how much of an assembled object's weight is actually gold.</p>
+      <p style="margin-top:8px">Next, select its marked or tested karat. The model treats <strong>24K as 24/24 pure</strong> and scales other grades as karat divided by 24. It calculates pure gold grams as <strong>weight × grams per selected unit × karat ÷ 24</strong>. This is a mathematical purity assumption, not a test of a particular piece: hallmarks, solder, plating, wear and laboratory results may change the metal weight or purity a buyer accepts. For a mixed lot, calculate each grade separately instead of applying one karat to everything.</p>
+      <p style="margin-top:8px">Enter a price for pure gold in the chosen currency, quoted per troy ounce, gram, tola or 10 grams. The calculator divides that price by the corresponding number of grams, then multiplies the resulting price per gram by the pure gold grams. That is the <strong>theoretical melt value</strong>. Prices are supplied by you; the page does not retrieve a live quote or predict a future one. Changing the quote unit converts a valid price already entered so that the implied per-gram price stays the same. Changing the currency selector only changes the displayed denomination: it does not convert the amount using an exchange rate. Update your price and optional offer if you change currencies.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Worked examples at an entered $3,500 per troy ounce</h2>
+      <p style="margin-top:8px">For <strong>1 tola of 24K gold</strong>, the model uses 11.6638038 grams, equivalent to 0.375 troy ounce with these factors. Multiply 0.375 by the example price of $3,500 to get <strong>$1,312.50 melt value</strong>. With an 80% buyer payout, the comparison payout would be $1,050.00 and the difference from melt would be $262.50. Those dollar amounts are an illustration based entirely on the entered price, not today's market quotation.</p>
+      <p style="margin-top:8px">For <strong>10 grams of 22K gold</strong>, the pure weight is 10 × 22/24 = 9.166666… grams. Divide $3,500 by 31.1034768 grams per troy ounce, then multiply by that unrounded pure weight. The melt value is about <strong>$1,031.50</strong>. At <strong>80% payout</strong>, multiply the unrounded melt value by 0.80 to get <strong>$825.20</strong> after rounding to cents; the melt-to-payout difference is $206.30. Multiplying an already rounded display figure by a percentage can sometimes differ by a cent, so the calculator keeps full precision internally and rounds only the final displayed amounts.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Compare a buyer offer with melt value</h2>
+      <p style="margin-top:8px">The payout percentage is a scenario you choose, not a promised selling price. Multiply the unrounded melt value by the entered payout percentage divided by 100 to estimate a buyer payout. The displayed <strong>difference</strong> subtracts that modeled payout from melt value; it is not a tax calculation, a buyer fee or the profit on your original purchase. If you have an actual offer, enter it in the optional field. The checker displays <strong>offer ÷ unrounded melt value × 100</strong> and states whether it is above, below or equal to your modeled payout. For example, an $800 offer against the 10-gram, 22K example is about 77.56% of melt and is $25.20 below the modeled 80% payout when displayed to cents.</p>
+      <p style="margin-top:8px">A percentage over 100 is mathematically possible if an offer includes collectible, design or resale value beyond metal, but this page does not value those elements. Ask what weight and purity a buyer actually used and whether their offer includes any deductions. Scrap proceeds can differ from theoretical melt due to testing, refining costs, business margins and local demand. The calculation deliberately <strong>excludes stones, making charges and tax</strong>, even if a retail purchase price or offer includes them. It does not estimate resale premiums or guarantee that a buyer will pay the entered percentage.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Units, sources and scope</h2>
+      <p style="margin-top:8px">The <a href="https://www.nist.gov/pml/owm/si-units-mass" target="_blank" rel="noopener">US National Institute of Standards and Technology (NIST) mass units guide</a> identifies the gram as a metric mass unit; the <a href="https://www.nist.gov/pml/owm/metric-si/unit-conversion" target="_blank" rel="noopener">NIST unit-conversion resources</a> provide broader conversion references. The particular tola factor here is a stated calculator convention, not a claim that NIST mandates one tola definition everywhere. The troy-ounce and pennyweight values are the fixed factors specified for this tool. Check your seller's stated unit and weighing standard before comparing a quote. <strong>Rates and conventions checked on January 2, 2027.</strong> The numerical inputs and example price are not live data.</p>
+      <p style="margin-top:8px">Use the selected currency consistently for both price and offer; a currency label cannot tell you what an exchange rate would be. Results are shown to two decimal places for money and up to eight decimal places for grams, with no intermediate rounding. These displayed digits are for comparison, not a claim that a scale or purity assay can measure that precisely. If you need to compare broader price movements, the related tools below address other types of prices. This calculator is educational arithmetic, not financial advice, an appraisal or an offer to buy gold.</p>
+    </section>
+    <div class="note mt-4"><span id="fIcon"></span><div><b>Estimate only:</b> use your own quote and verified metal-only weight. No live prices, forecasts, stones, making charges or taxes are included.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini"><a class="mini-card" href="/calculators/oil-price-to-gas-price-calculator"><span><h4>Crude Oil Price to Gas Price Calculator</h4><span>Explore a separate commodity-price comparison</span></span></a><a class="mini-card" href="/calculators/inflation-calculator"><span><h4>Inflation Calculator</h4><span>Compare purchasing power over time</span></span></a><a class="mini-card" href="/calculators/currency-converter"><span><h4>Currency Converter</h4><span>Compare amounts across currencies separately</span></span></a></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>How much is one tola of 24K gold at $3,500 per troy ounce?</summary><div class="faq-a"><p>Using the calculator's 11.6638038-gram tola and 31.1034768-gram troy ounce, one tola is 0.375 troy ounce. At the example price, its theoretical melt value is $1,312.50 before any buyer discount.</p></div></details>
+      <details class="faq-static"><summary>Is a troy ounce the same as a regular ounce?</summary><div class="faq-a"><p>No. Select troy ounce only for a weight quoted in troy ounces. This tool treats one troy ounce as 31.1034768 grams; an ordinary grocery ounce is a different mass unit and is not offered as an input here.</p></div></details>
+      <details class="faq-static"><summary>What does 22K mean in this calculation?</summary><div class="faq-a"><p>The formula assumes 22 parts gold out of 24, so it multiplies the entered metal weight by 22/24. It does not verify a hallmark or measure the actual purity of your piece.</p></div></details>
+      <details class="faq-static"><summary>Why is the estimated payout below melt value?</summary><div class="faq-a"><p>At a payout below 100%, the calculator multiplies theoretical melt value by your percentage. A real buyer may use a different tested weight, purity, price or margin. The difference shown is simply melt minus modeled payout.</p></div></details>
+      <details class="faq-static"><summary>How is my buyer offer percentage calculated?</summary><div class="faq-a"><p>When you enter an offer, the calculator divides it by unrounded melt value and multiplies by 100. An offer above 100% of melt may reflect something besides metal; the calculator does not appraise that extra value.</p></div></details>
+      <details class="faq-static"><summary>Does changing the currency automatically exchange my price?</summary><div class="faq-a"><p>No. The selector changes the currency label and formatting only. Enter both the gold price and any buyer offer in your chosen currency. Quote-unit changes, in contrast, convert a valid entered price to preserve the same per-gram valuation.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
+  <script src="/assets/js/layout.js?v=20270101-3"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
+  <script src="/assets/js/tools.js?v=20270102-4"></script>
+  <script>
+    DC.page = { slug: 'gold-value-calculator' };
+    DC.renderLayout();
+    const byId = function (id) { return document.getElementById(id); };
+    byId('ic').innerHTML = DC.icon('scale');
+    byId('recoIc').innerHTML = DC.icon('check');
+    byId('fIcon').innerHTML = DC.icon('shield');
+    const GOLD_CONVENTIONS = Object.freeze({
+      effectiveFrom: '2027-01-02',
+      checkedOn: '2027-01-02',
+      sourceUrl: 'https://www.nist.gov/pml/owm/metric-si/unit-conversion',
+      gramsPerUnit: Object.freeze({ gram: 1, tola: 11.6638038, troyOunce: 31.1034768, pennyweight: 1.55517384, tenGrams: 10 }),
+      karatDenominator: 24
+    });
+    // The tola figure is this calculator's declared convention, not a universal legal definition.
+    const outputIds = ['rMelt', 'rPure', 'rPayout', 'rDifference', 'rOfferPercent'];
+    const quantity = new Intl.NumberFormat('en-US', { maximumFractionDigits: 8 });
+    const percentage = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const quoteUnits = { troyOunce: 'troy ounce', gram: 'gram', tola: 'tola', tenGrams: '10 grams' };
+    function money(value) {
+      return new Intl.NumberFormat('en-US', { style: 'currency', currency: byId('currency').value, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
+    }
+    function readNumber(id, label, max, allowZero) {
+      const input = byId(id);
+      const value = Number(input.value);
+      const valid = input.value.trim() !== '' && !input.validity.badInput && Number.isFinite(value) && (allowZero ? value >= 0 : value > 0) && value <= max;
+      input.setAttribute('aria-invalid', String(!valid));
+      if (!valid) throw new Error(label + ' must be ' + (allowZero ? 'zero or greater' : 'greater than zero') + ' and no more than ' + quantity.format(max) + '.');
+      return value;
+    }
+    function calculate() {
+      byId('priceLabel').textContent = 'Gold price per ' + quoteUnits[byId('priceUnit').value] + ' (' + byId('currency').value + ')';
+      try {
+        const weight = readNumber('weight', 'Gold item weight', 1000000, false);
+        const price = readNumber('price', 'Gold price', 1000000000, false);
+        const payoutRate = readNumber('payout', 'Buyer payout percentage', 100, true);
+        const offerInput = byId('offer');
+        const hasOffer = offerInput.value.trim() !== '';
+        const offer = hasOffer ? readNumber('offer', 'Buyer offer', 1000000000000000, true) : null;
+        if (!hasOffer) offerInput.setAttribute('aria-invalid', 'false');
+        const pureGrams = weight * GOLD_CONVENTIONS.gramsPerUnit[byId('weightUnit').value] * (Number(byId('karat').value) / GOLD_CONVENTIONS.karatDenominator);
+        const melt = pureGrams * (price / GOLD_CONVENTIONS.gramsPerUnit[byId('priceUnit').value]);
+        const payout = melt * payoutRate / 100;
+        const difference = melt - payout;
+        if (![pureGrams, melt, payout, difference].every(Number.isFinite) || melt <= 0) throw new Error('These inputs are too large or too small to calculate a melt value.');
+        const offerPercent = hasOffer ? offer / melt * 100 : null;
+        if (hasOffer && !Number.isFinite(offerPercent)) throw new Error('The buyer offer percentage is too large to display.');
+        byId('rMelt').textContent = money(melt);
+        byId('rPure').textContent = quantity.format(pureGrams) + ' g';
+        byId('rPayout').textContent = money(payout);
+        byId('rDifference').textContent = money(difference);
+        byId('rOfferPercent').textContent = hasOffer ? percentage.format(offerPercent) + '%' : 'No offer entered';
+        byId('recoTitle').textContent = hasOffer ? 'Buyer offer comparison' : 'How this estimate is calculated';
+        byId('recoText').textContent = hasOffer
+          ? 'Offer ' + money(offer) + ' is ' + (offer > payout ? 'above' : offer < payout ? 'below' : 'equal to') + ' the modeled payout by ' + money(Math.abs(offer - payout)) + '. Offer is ' + percentage.format(offerPercent) + '% of unrounded melt value.'
+          : quantity.format(weight) + ' selected units × ' + byId('karat').value + '/24 purity = ' + quantity.format(pureGrams) + ' g pure gold. Payout is ' + percentage.format(payoutRate) + '% of unrounded melt value.';
+        byId('formError').textContent = '';
+        byId('formError').hidden = true;
+      } catch (error) {
+        outputIds.forEach(function (id) { byId(id).textContent = '—'; });
+        byId('recoTitle').textContent = 'Check your inputs';
+        byId('recoText').textContent = 'Correct the indicated field to see a metal-value estimate.';
+        byId('formError').textContent = error.message;
+        byId('formError').hidden = false;
+      }
+    }
+    let previousPriceUnit = byId('priceUnit').value;
+    byId('priceUnit').addEventListener('change', function () {
+      const input = byId('price');
+      const price = Number(input.value);
+      if (input.value.trim() !== '' && !input.validity.badInput && Number.isFinite(price) && price > 0 && price <= 1000000000) {
+        input.value = String(price / GOLD_CONVENTIONS.gramsPerUnit[previousPriceUnit] * GOLD_CONVENTIONS.gramsPerUnit[byId('priceUnit').value]);
+      }
+      previousPriceUnit = byId('priceUnit').value;
+      calculate();
+    });
+    ['weight', 'price', 'payout', 'offer'].forEach(function (id) { byId(id).addEventListener('input', calculate); });
+    ['weightUnit', 'karat', 'currency'].forEach(function (id) { byId(id).addEventListener('change', calculate); });
+    byId('goldForm').addEventListener('submit', function (event) { event.preventDefault(); calculate(); });
+    calculate();
+    setTimeout(function () { if (DC.initReveal) DC.initReveal(); }, 0);
+  </script>
+</body>
+</html>

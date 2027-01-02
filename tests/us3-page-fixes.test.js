@@ -45,7 +45,7 @@ test('overtime wording describes deduction and employment-valid SSN', () => {
   assert.match(page, /deduction, not a full exemption/);
 });
 
-test('footer uses live registry count with 135-tool fallback', () => {
-  assert.match(read('assets/js/layout.js'), /View All ' \+ \(DC\.tools \? DC\.tools\.length : 135\) \+ ' Tools/);
-  assert.match(read('sw.js'), /decidecalc-v72/);
+test('footer uses live registry count with 138-tool fallback', () => {
+  assert.match(read('assets/js/layout.js'), /View All ' \+ \(DC\.tools \? DC\.tools\.length : 138\) \+ ' Tools/);
+  assert.match(read('sw.js'), /decidecalc-v73/);
 });
