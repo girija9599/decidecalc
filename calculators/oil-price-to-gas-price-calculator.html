@@ -104,6 +104,13 @@
   <script>
     DC.page = { slug: 'oil-price-to-gas-price-calculator' };
     DC.renderLayout();
+    const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Array.from(document.querySelectorAll('.faq-static'), function (item) {
+      return { '@type': 'Question', name: item.querySelector('summary').textContent.trim(), acceptedAnswer: { '@type': 'Answer', text: item.querySelector('.faq-a').textContent.trim() } };
+    }) };
+    const faqScript = document.createElement('script');
+    faqScript.type = 'application/ld+json';
+    faqScript.textContent = JSON.stringify(faqSchema);
+    document.head.appendChild(faqScript);
     document.getElementById('ic').innerHTML = DC.icon('bolt2');
     document.getElementById('recoIc').innerHTML = DC.icon('check');
     document.getElementById('fIcon').innerHTML = DC.icon('shield');

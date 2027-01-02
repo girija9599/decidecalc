@@ -108,10 +108,10 @@
     DC.page = { slug: 'emergency-cash-calculator' };
     // Source-backed rules are intentionally separate from editable household assumptions.
     const OFFICIAL_RULES = Object.freeze({
-      US: { limit: 250000, currency: 'USD', effectiveFrom: '2010-07-21', sourceUrl: 'https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance', checkedOn: '2027-01-02', note: 'Per depositor, per insured bank, per ownership category.' },
-      UK: { limit: 120000, currency: 'GBP', effectiveFrom: '2025-12-01', sourceUrl: 'https://www.fscs.org.uk/what-we-cover/banks-building-societies-credit-unions/deposit-limit', checkedOn: '2027-01-02', note: 'Per eligible person, per authorized firm; temporary high balances may have extra protection.' },
-      EU: { limit: 100000, currency: 'EUR', effectiveFrom: '2014-04-16', sourceUrl: 'https://finance.ec.europa.eu/banking/banking-regulation/deposit-guarantee-schemes_en', checkedOn: '2027-01-02', note: 'Per eligible depositor, per bank; national rules and exceptions apply.' },
-      IN: { limit: 500000, currency: 'INR', effectiveFrom: '2020-02-04', sourceUrl: 'https://www.dicgc.org.in/guide-to-deposit-insurance', checkedOn: '2027-01-02', note: 'Principal and interest combined, per depositor and bank in the same right and capacity.' },
+      US: { label: 'FDIC', limit: 250000, currency: 'USD', effectiveFrom: '2010-07-21', sourceUrl: 'https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance', checkedOn: '2027-01-02', note: 'Per depositor, per insured bank, per ownership category.' },
+      UK: { label: 'FSCS', limit: 120000, currency: 'GBP', effectiveFrom: '2025-12-01', sourceUrl: 'https://www.fscs.org.uk/what-we-cover/banks-building-societies-credit-unions/deposit-limit', checkedOn: '2027-01-02', note: 'Per eligible person, per authorized firm; temporary high balances may have extra protection.' },
+      EU: { label: 'EU deposit guarantee schemes', limit: 100000, currency: 'EUR', effectiveFrom: '2014-04-16', sourceUrl: 'https://finance.ec.europa.eu/banking/banking-regulation/deposit-guarantee-schemes_en', checkedOn: '2027-01-02', note: 'Per eligible depositor, per bank; national rules and exceptions apply.' },
+      IN: { label: 'DICGC', limit: 500000, currency: 'INR', effectiveFrom: '2020-02-04', sourceUrl: 'https://www.dicgc.org.in/guide-to-deposit-insurance', checkedOn: '2027-01-02', note: 'Principal and interest combined, per depositor and bank in the same right and capacity.' },
       DNB: { adult72h: 70, child72h: 30, currency: 'EUR', effectiveFrom: 'Guidance date not stated', sourceUrl: 'https://www.dnb.nl/en/payments/cash-in-your-emergency-kit/', checkedOn: '2027-01-02' },
       RIKSBANK: { perAdult: 1000, currency: 'SEK', effectiveFrom: 'Guidance date not stated', sourceUrl: 'https://www.riksbank.se/en-gb/payments--cash/payment-preparedness/recommendations-to-the-general-public', checkedOn: '2027-01-02' },
       READY: { dollarGuideline: null, effectiveFrom: 'Guidance date not stated', sourceUrl: 'https://www.ready.gov/kit', checkedOn: '2027-01-02' },
@@ -126,6 +126,13 @@
     $('fIcon').innerHTML = DC.icon('shield');
     DC.renderLayout();
     DC.initReveal();
+    const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Array.from(document.querySelectorAll('.faq-static'), function (item) {
+      return { '@type': 'Question', name: item.querySelector('summary').textContent.trim(), acceptedAnswer: { '@type': 'Answer', text: item.querySelector('.faq-a').textContent.trim() } };
+    }) };
+    const faqScript = document.createElement('script');
+    faqScript.type = 'application/ld+json';
+    faqScript.textContent = JSON.stringify(faqSchema);
+    document.head.appendChild(faqScript);
 
     function readAmount(id, label, max, integer) {
       const input = $(id);
@@ -179,7 +186,14 @@
         } else {
           $('bankLimit').textContent = money(rule.limit, rule.currency);
           $('bankExcess').textContent = money(Math.max(0, balance - rule.limit), rule.currency);
-          $('bankExplanation').textContent = rule.note + ' The amount above this basic limit is a comparison, not a determination of uninsured funds. Source: ' + rule.sourceUrl + ' (checked ' + rule.checkedOn + ').';
+          $('bankExplanation').textContent = rule.note + ' The amount above this basic limit is a comparison, not a determination of uninsured funds. Source: ';
+          const source = document.createElement('a');
+          source.href = rule.sourceUrl;
+          source.textContent = rule.label;
+          source.target = '_blank';
+          source.rel = 'noopener noreferrer';
+          $('bankExplanation').appendChild(source);
+          $('bankExplanation').appendChild(document.createTextNode(' (checked ' + rule.checkedOn + ').'));
         }
         displayError('bankError', null);
       } catch (error) {

@@ -108,6 +108,13 @@
   <script>
     DC.page = { slug: 'gold-value-calculator' };
     DC.renderLayout();
+    const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Array.from(document.querySelectorAll('.faq-static'), function (item) {
+      return { '@type': 'Question', name: item.querySelector('summary').textContent.trim(), acceptedAnswer: { '@type': 'Answer', text: item.querySelector('.faq-a').textContent.trim() } };
+    }) };
+    const faqScript = document.createElement('script');
+    faqScript.type = 'application/ld+json';
+    faqScript.textContent = JSON.stringify(faqSchema);
+    document.head.appendChild(faqScript);
     const byId = function (id) { return document.getElementById(id); };
     byId('ic').innerHTML = DC.icon('scale');
     byId('recoIc').innerHTML = DC.icon('check');
@@ -124,6 +131,7 @@
     const quantity = new Intl.NumberFormat('en-US', { maximumFractionDigits: 8 });
     const percentage = new Intl.NumberFormat('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
     const quoteUnits = { troyOunce: 'troy ounce', gram: 'gram', tola: 'tola', tenGrams: '10 grams' };
+    const weightUnits = { gram: ['gram', 'grams'], tola: ['tola', 'tolas'], troyOunce: ['troy ounce', 'troy ounces'], pennyweight: ['pennyweight', 'pennyweights'] };
     function money(value) {
       return new Intl.NumberFormat('en-US', { style: 'currency', currency: byId('currency').value, minimumFractionDigits: 2, maximumFractionDigits: 2 }).format(value);
     }
@@ -159,8 +167,8 @@
         byId('rOfferPercent').textContent = hasOffer ? percentage.format(offerPercent) + '%' : 'No offer entered';
         byId('recoTitle').textContent = hasOffer ? 'Buyer offer comparison' : 'How this estimate is calculated';
         byId('recoText').textContent = hasOffer
-          ? 'Offer ' + money(offer) + ' is ' + (offer > payout ? 'above' : offer < payout ? 'below' : 'equal to') + ' the modeled payout by ' + money(Math.abs(offer - payout)) + '. Offer is ' + percentage.format(offerPercent) + '% of unrounded melt value.'
-          : quantity.format(weight) + ' selected units × ' + byId('karat').value + '/24 purity = ' + quantity.format(pureGrams) + ' g pure gold. Payout is ' + percentage.format(payoutRate) + '% of unrounded melt value.';
+          ? 'For ' + quantity.format(weight) + ' ' + weightUnits[byId('weightUnit').value][weight === 1 ? 0 : 1] + ', offer ' + money(offer) + ' is ' + (offer > payout ? 'above' : offer < payout ? 'below' : 'equal to') + ' the modeled payout by ' + money(Math.abs(offer - payout)) + '. Offer is ' + percentage.format(offerPercent) + '% of unrounded melt value.'
+          : quantity.format(weight) + ' ' + weightUnits[byId('weightUnit').value][weight === 1 ? 0 : 1] + ' × ' + byId('karat').value + '/24 purity = ' + quantity.format(pureGrams) + ' g pure gold. Payout is ' + percentage.format(payoutRate) + '% of unrounded melt value.';
         byId('formError').textContent = '';
         byId('formError').hidden = true;
       } catch (error) {
