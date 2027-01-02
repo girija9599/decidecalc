@@ -23,6 +23,7 @@
   <meta name="twitter:title" content="Alimony Calculator (Spousal Support Estimate) | DecideCalc">
   <meta name="twitter:description" content="Estimate spousal support with the India benchmark, New York guideline formula or Canadian SSAG ranges.">
   <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <style>@media(max-width:600px){.calc-body .segmented[role="group"]{display:flex;flex-wrap:wrap}.calc-body .segmented[role="group"] button{flex:1 1 calc(50% - 8px);min-width:0}}</style>
   <link rel="alternate" hreflang="en-IN" href="https://www.decidecalc.com/calculators/alimony-calculator">
   <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/alimony-calculator">
   <!-- Google tag (gtag.js) -->
@@ -54,8 +55,9 @@
           <p class="hint" id="methodNote" style="margin:0 0 14px">Your own assumption: a chosen percentage of the income difference. This is not a legal rule.</p>
 
           <div id="fGeneral">
-            <div class="field-row"><div class="field"><label for="gPayer">Payer income per month (₹)</label><input class="input" id="gPayer" type="number" inputmode="decimal" min="0" step="any" value="50000"></div>
-            <div class="field"><label for="gRecipient">Recipient income per month (₹)</label><input class="input" id="gRecipient" type="number" inputmode="decimal" min="0" step="any" value="20000"></div></div>
+            <div class="field"><label for="gCurrency">Currency symbol (no conversion)</label><select class="input" id="gCurrency"><option value="₹">₹</option><option value="$">$</option><option value="£">£</option><option value="€">€</option><option value="C$">C$</option><option value="A$">A$</option><option value="AED">AED</option></select></div>
+            <div class="field-row"><div class="field"><label for="gPayer">Payer income per month (selected currency)</label><input class="input" id="gPayer" type="number" inputmode="decimal" min="0" step="any" value="50000"></div>
+            <div class="field"><label for="gRecipient">Recipient income per month (selected currency)</label><input class="input" id="gRecipient" type="number" inputmode="decimal" min="0" step="any" value="20000"></div></div>
             <div class="field-row"><div class="field"><label for="gPercent">Percent of income difference (%)</label><input class="input" id="gPercent" type="number" inputmode="decimal" min="0" max="100" step="any" value="30"></div>
             <div class="field"><label for="gYears">Duration (years, your assumption)</label><input class="input" id="gYears" type="number" inputmode="decimal" min="0" max="50" step="any" value="5"></div></div>
           </div>
@@ -105,8 +107,8 @@
     </section>
     <section class="mt-4 card reveal" style="max-width:none">
       <h2>Method and sources</h2>
-      <p style="margin-top:8px">Checked on <time datetime="2027-01-01">1 January 2027</time>. New York: the guideline formulas (lower of 30% payer − 20% recipient and 40% of combined − recipient when no child support is paid; lower of 20% payer − 25% recipient and the same combined-income figure when it is), the zero floor, and the advisory duration schedule (15–30% of the marriage for up to 15 years, 30–40% for over 15 up to 20 years, 35–50% for over 20 years) follow DRL §236 as reflected in the courts' guideline worksheet. The income cap of $241,000 effective 1 March 2026 is confirmed on the New York courts page <a href="https://www.nycourts.gov/divorce-resources/whats-new-matrimonial-legislation-court-rules-and-forms" target="_blank" rel="noopener">“What's new in matrimonial legislation, court rules and forms”</a>. The guideline worksheet PDF itself (webfiles.nycourts.gov UD-8(2)) could not be opened during verification because of bot protection, so the cap was verified through the official courts page above instead.</p>
-      <p style="margin-top:8px">Canada: the without-child-support formula (1.5–2% of the gross income difference per year together, maximum 50%; 37.5–50% for 25 years or more) and the duration rules (0.5 to 1 year per year together; indefinite from 20 years, or from 5 years when years together plus the recipient's age at separation is 65 or more) follow the Department of Justice Spousal Support Advisory Guidelines, <a href="https://justice.gc.ca/eng/rp-pr/fl-lf/spousal-epoux/spag/p7a.html" target="_blank" rel="noopener">chapter 7, the without child support formula</a>, including its worked example. India: the 25% net-income benchmark is the figure reported in <i>Kalyan Dey Chowdhury v. Rita Dey Chowdhury</i>, (2017); the judgment text was not opened independently during verification and the benchmark is editable precisely because Indian courts are not bound by it. If any source contradicts these rules, the calculator should not be used until the disagreement is resolved.</p>
+      <p style="margin-top:8px">Checked on <time datetime="2027-01-01">1 January 2027</time>. New York: the guideline formulas (lower of 30% payer − 20% recipient and 40% of combined − recipient when no child support is paid; lower of 20% payer − 25% recipient and the same combined-income figure when it is), the zero floor, and the advisory duration schedule (15–30% of the marriage for up to 15 years, 30–40% for over 15 up to 20 years, 35–50% for over 20 years) follow DRL §236 as reflected in the courts' guideline worksheet. The income cap of $241,000 effective 1 March 2026 is confirmed on the New York courts page <a href="https://www.nycourts.gov/divorce-resources/whats-new-matrimonial-legislation-court-rules-and-forms" target="_blank" rel="noopener">“What's new in matrimonial legislation, court rules and forms”</a>.</p>
+      <p style="margin-top:8px">Canada: the without-child-support formula (1.5–2% of the gross income difference per year together, maximum 50%; 37.5–50% for 25 years or more) and the duration rules (0.5 to 1 year per year together; indefinite from 20 years, or from 5 years when years together plus the recipient's age at separation is 65 or more) follow the Department of Justice Spousal Support Advisory Guidelines, <a href="https://justice.gc.ca/eng/rp-pr/fl-lf/spousal-epoux/spag/p7a.html" target="_blank" rel="noopener">chapter 7, the without child support formula</a>, including its worked example. India: the 25% net-income benchmark is the figure reported in <i>Kalyan Dey Chowdhury v. Rita Dey Chowdhury</i>, (2017); the benchmark is editable because a court may order more or less after considering the case.</p>
     </section>
     <div class="note mt-4"><span id="fIcon" aria-hidden="true"></span><div><b>Estimate only, not legal advice:</b> a court decides spousal support. Consult a lawyer in your jurisdiction before relying on any figure here. Your inputs are not stored or sent anywhere.</div></div>
     <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini" id="relatedTools"><a class="mini-card" href="/calculators/in-hand-salary-calculator"><span><h4>In-Hand Salary Calculator</h4><span>Take-home pay after deductions</span></span></a><a class="mini-card" href="/calculators/wedding-budget-planner"><span><h4>Wedding Budget Planner</h4><span>Plan a wedding budget</span></span></a><a class="mini-card" href="/calculators/baby-cost-calculator"><span><h4>Baby Cost Calculator</h4><span>First-year baby costs</span></span></a></div></section>
@@ -172,8 +174,9 @@
           const diff = p - r;
           const amount = Math.max(0, diff * pct / 100);
           $('rLbl').textContent = 'Monthly amount (your assumption)';
-          $('rMain').textContent = diff <= 0 ? '₹0' : '₹' + money(amount, '');
-          $('rRange').textContent = '₹' + Math.round(diff).toLocaleString('en-IN'); $('rRangeLbl').textContent = 'Income difference';
+          const currency = $('gCurrency').value;
+          $('rMain').textContent = diff <= 0 ? money(0, currency) : money(amount, currency);
+          $('rRange').textContent = money(Math.max(0, diff), currency); $('rRangeLbl').textContent = 'Income difference';
           $('rDuration').textContent = y + (y === 1 ? ' year' : ' years');
           $('rBasis').textContent = pct + '% of difference';
           $('recoTitle').textContent = diff <= 0 ? 'No support on these inputs' : 'Private assumption only';

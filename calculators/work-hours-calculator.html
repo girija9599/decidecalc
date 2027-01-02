@@ -57,10 +57,10 @@
         <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Work Hours Calculator: Time Card With Breaks and Pay</h1><div class="sub">Monday–Sunday shifts, unpaid breaks, decimal hours and estimated pay</div></div></div>
         <div class="calc-body">
           <div class="wh-options">
-            <div class="field"><label for="timeFormat">Time input format</label><select class="input" id="timeFormat"><option value="24" selected>24-hour (17:30)</option><option value="12">12-hour (05:30 PM)</option></select></div>
+            <div class="field"><label for="timeFormat">Time input format</label><select class="input" id="timeFormat"><option value="24">24-hour (17:30)</option><option value="12" selected>12-hour (05:30 PM)</option></select></div>
             <div class="field"><label for="rounding">Round each displayed duration to nearest</label><select class="input" id="rounding"><option value="0" selected>Off — exact time</option><option value="5">5 minutes</option><option value="6">6 minutes</option><option value="15">15 minutes</option></select></div>
           </div>
-          <p class="hint" id="formatHint">Enter HH:MM or HH:MM:SS. An end earlier than its start is treated as the next day. Leave an entire shift blank for no work.</p>
+          <p class="hint" id="formatHint">Enter 9 AM, 9am, 05:30 PM or HH:MM:SS AM/PM. An earlier end is treated as the next day. Leave an entire shift blank for no work.</p>
           <div id="days"></div>
           <div class="wh-copy"><div class="field"><label for="copyDay">Copy a day's shifts and breaks to the other six days</label><select class="input" id="copyDay"></select></div><button class="btn btn-ghost btn-sm" type="button" id="copyDayBtn">Copy day to all</button></div>
           <div class="wh-options">
@@ -132,11 +132,11 @@
     const money = function (amount) { return $('currency').value + (amount >= 1000 ? amount.toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:2}) : amount.toFixed(2)); };
     function parseTime(value, mode) {
       const text = value.trim();
-      const match = mode === '12' ? /^(0?[1-9]|1[0-2]):([0-5]\d)(?::([0-5]\d))?\s*(AM|PM)$/i.exec(text) : /^([01]?\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/.exec(text);
+      const match = mode === '12' ? /^(0?[1-9]|1[0-2])(?::([0-5]\d)(?::([0-5]\d))?)?\s*(AM|PM)$/i.exec(text) : /^([01]?\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/.exec(text);
       if (!match) return null;
       let hour = Number(match[1]);
       if (mode === '12') hour = hour % 12 + (match[4].toUpperCase() === 'PM' ? 12 : 0);
-      return hour * 3600 + Number(match[2]) * 60 + Number(match[3] || 0);
+      return hour * 3600 + Number(match[2] || 0) * 60 + Number(match[3] || 0);
     }
     function formatTime(seconds, mode, includeSeconds) {
       let hour = Math.floor(seconds / 3600);
@@ -147,8 +147,8 @@
     function shiftHTML(day, shift) {
       const id = 'd' + day + 's' + shift;
       return '<div class="wh-shift" id="' + id + 'Wrap"' + (shift === 2 ? ' hidden' : '') + '>' +
-        '<div class="field"><label for="' + id + 'start">Shift ' + shift + ' start</label><input class="input wh-time" id="' + id + 'start" type="text" inputmode="text" autocomplete="off" placeholder="09:00" aria-label="' + names[day] + ' shift ' + shift + ' start time"></div>' +
-        '<div class="field"><label for="' + id + 'end">Shift ' + shift + ' end</label><input class="input wh-time" id="' + id + 'end" type="text" inputmode="text" autocomplete="off" placeholder="17:30" aria-label="' + names[day] + ' shift ' + shift + ' end time"></div>' +
+        '<div class="field"><label for="' + id + 'start">Shift ' + shift + ' start</label><input class="input wh-time" id="' + id + 'start" type="text" inputmode="text" autocomplete="off" placeholder="09:00 AM" aria-label="' + names[day] + ' shift ' + shift + ' start time"></div>' +
+        '<div class="field"><label for="' + id + 'end">Shift ' + shift + ' end</label><input class="input wh-time" id="' + id + 'end" type="text" inputmode="text" autocomplete="off" placeholder="05:30 PM" aria-label="' + names[day] + ' shift ' + shift + ' end time"></div>' +
         '<div class="field"><label for="' + id + 'break">Unpaid break (min)</label><input class="input" id="' + id + 'break" type="number" inputmode="numeric" min="0" step="1" value="0" aria-label="' + names[day] + ' shift ' + shift + ' unpaid break minutes"></div></div>';
     }
     $('days').innerHTML = names.map(function (name, day) {
@@ -157,7 +157,7 @@
         '<p class="wh-error" id="d' + day + 'error" role="alert" hidden></p><p class="wh-day-total" id="d' + day + 'total">Exact: 0h 0m · Rounded: 0h 0m</p></section>';
     }).join('');
     $('copyDay').innerHTML = names.map(function (name, day) { return '<option value="' + day + '">' + name + '</option>'; }).join('');
-    $('d0s1start').value = '09:00'; $('d0s1end').value = '17:30'; $('d0s1break').value = '30';
+    $('d0s1start').value = '09:00 AM'; $('d0s1end').value = '05:30 PM'; $('d0s1break').value = '30';
     function readShift(day, shift) {
       const id = 'd' + day + 's' + shift;
       const startText = $(id + 'start').value.trim(), endText = $(id + 'end').value.trim(), breakText = $(id + 'break').value.trim();
@@ -232,7 +232,7 @@
         }
         input.placeholder = newMode === '12' ? (input.id.endsWith('start') ? '09:00 AM' : '05:30 PM') : (input.id.endsWith('start') ? '09:00' : '17:30');
       });
-      $('formatHint').textContent = 'Enter ' + (newMode === '12' ? 'HH:MM AM/PM or HH:MM:SS AM/PM' : 'HH:MM or HH:MM:SS') + '. An end earlier than its start is treated as the next day. Leave an entire shift blank for no work.';
+      $('formatHint').textContent = 'Enter ' + (newMode === '12' ? '9 AM, 9am, 05:30 PM or HH:MM:SS AM/PM' : 'HH:MM or HH:MM:SS') + '. An end earlier than its start is treated as the next day. Leave an entire shift blank for no work.';
       compute();
     });
     $('copyDayBtn').addEventListener('click', function () {

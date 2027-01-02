@@ -45,7 +45,7 @@ test('all three pages have registry entries, canonical URLs, en-US alternates, s
     assert.equal((page.match(/assets\/js\/ads\.js\?v=/g) || []).length, 1);
     assert.doesNotMatch(page, /\b(?:localStorage|sessionStorage|sendBeacon|fetch\(|XMLHttpRequest|shareWhatsApp)\b/);
   }
-  assert.match(read('sw.js'), /decidecalc-v68/);
+  assert.match(read('sw.js'), /decidecalc-v69/);
 });
 
 test('weekly shifts, overnight, exact decimals and pay', () => {
