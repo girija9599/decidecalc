@@ -168,7 +168,7 @@
               '<a href="' + DC.base + 'calculators/ppf-calculator">PPF Calculator</a>' +
               '<a href="' + DC.base + 'calculators/currency-converter">Currency Converter</a>' +
               '<a href="' + DC.base + 'calculators/password-generator">Password Generator</a>' +
-              '<a href="' + DC.base + 'tools">View All 125 Tools →</a>' +
+              '<a href="' + DC.base + 'tools">View All ' + (DC.tools ? DC.tools.length : 135) + ' Tools →</a>' +
             '</div>' +
             '<div><h4>Resources &amp; Company</h4>' +
               '<a href="' + DC.base + 'blog/">Blog</a>' +

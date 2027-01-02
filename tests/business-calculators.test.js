@@ -40,7 +40,7 @@ test('new business pages have canonical URLs, US alternates, registry, sitemap a
     assert.equal((page.match(/\/assets\/js\/ads\.js\?v=/g) || []).length, 1);
     assert.doesNotMatch(page, /UNVERIFIED|\b(?:localStorage|sessionStorage|sendBeacon|fetch\(|XMLHttpRequest)\b/);
   }
-  assert.match(read('sw.js'), /decidecalc-v71/);
+  assert.match(read('sw.js'), /decidecalc-v72/);
 });
 
 test('cost 80 and price 100 gives 20% margin and 25% markup', () => {
