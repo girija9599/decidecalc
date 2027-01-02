@@ -1,0 +1,273 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3027138458482943" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AHT Calculator: Average Handling Time and Task Hours</title>
+  <meta name="description" content="Calculate average handling time for calls or expected freelance task hours. Compare actual time with target AHT and estimate pay from an optional hourly rate.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/aht-calculator">
+  <link rel="alternate" hreflang="en-US" href="https://www.decidecalc.com/calculators/aht-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/aht-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/aht-calculator">
+  <meta property="og:title" content="AHT Calculator: Average Handling Time and Task Hours">
+  <meta property="og:description" content="Plan task hours from target AHT or calculate call center AHT from talk, hold, and after-call work time.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="AHT Calculator: Average Handling Time and Task Hours">
+  <meta name="twitter:description" content="Plan task hours from target AHT or calculate call center AHT from talk, hold, and after-call work time.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <style>
+    .aht-row { border:1px solid var(--border); border-radius:12px; padding:14px; margin-bottom:14px; }
+    .aht-row-head { display:flex; align-items:center; justify-content:space-between; gap:12px; margin-bottom:10px; }
+    .aht-row-head strong { color:var(--text); }
+    .aht-inputs { display:grid; grid-template-columns:minmax(150px,2fr) repeat(3,minmax(75px,1fr)); gap:10px; }
+    .aht-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:10px; }
+    .aht-pair.three { grid-template-columns:repeat(3,minmax(0,1fr)); }
+    .aht-inputs .field, .aht-pair .field { margin-bottom:0; min-width:0; }
+    .aht-inputs label, .aht-pair label { font-size:.83rem; }
+    .aht-error { color:#b42318; font-weight:600; min-height:1.5em; margin-top:12px; }
+    .aht-breakdown { overflow-x:auto; margin-top:18px; }
+    @media (max-width:680px) { .aht-inputs { grid-template-columns:repeat(2,minmax(0,1fr)); } .aht-inputs .field:first-child { grid-column:1 / -1; } .aht-pair.three { grid-template-columns:repeat(2,minmax(0,1fr)); } }
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7X2R2ZXN4Z');</script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/datetime">Date &amp; Time</a><span class="sep">/</span><span>AHT Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>AHT Calculator: Average Handling Time and Task Hours</h1><div class="sub">Plan task hours or measure call handling time</div></div></div>
+        <div class="calc-body">
+          <div class="field"><label for="mode">Choose a calculation</label><select class="input" id="mode"><option value="tasks">Freelance tasks and expected hours</option><option value="calls">Call center AHT</option></select></div>
+          <div id="tasksMode">
+            <p style="margin:0 0 12px;color:var(--text-soft)">Enter each task type, its count, and target AHT per task. Minutes and seconds are separate whole-number fields.</p>
+            <div id="taskRows"></div>
+            <button type="button" class="btn btn-ghost btn-sm" id="addRow">Add task type</button>
+            <div class="field mt-3"><label>Actual time truly worked (optional, total for all tasks)</label>
+              <div class="aht-pair three">
+                <div class="field"><label for="actualH">Hours</label><input class="input" id="actualH" type="number" min="0" step="1" inputmode="numeric" placeholder="Hours"></div>
+                <div class="field"><label for="actualM">Minutes (0–59)</label><input class="input" id="actualM" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="Minutes"></div>
+                <div class="field"><label for="actualS">Seconds (0–59)</label><input class="input" id="actualS" type="number" min="0" max="59" step="1" inputmode="numeric" placeholder="Seconds"></div>
+              </div>
+              <div class="hint">Leave all three empty to see target estimates only. Do not substitute target time for your real time log.</div>
+            </div>
+            <div class="aht-pair mt-3">
+              <div class="field"><label for="rate">Hourly rate (optional)</label><input class="input" id="rate" type="number" min="0" step="any" inputmode="decimal" placeholder="e.g. 25"></div>
+              <div class="field"><label for="currency">Currency</label><select class="input" id="currency"><option value="$">$</option><option value="£">£</option><option value="€">€</option><option value="AED">AED</option><option value="₹">₹</option></select></div>
+            </div>
+          </div>
+          <div id="callsMode" hidden>
+            <p style="margin:0 0 12px;color:var(--text-soft)">Enter totals for the same set of handled calls, not averages for one call. Each duration has minutes and seconds.</p>
+            <div class="field"><label for="calls">Number of handled calls</label><input class="input" id="calls" type="number" min="1" step="1" inputmode="numeric" value="100"></div>
+            <div class="field"><label>Total talk time</label><div class="aht-pair"><div class="field"><label for="talkM">Minutes</label><input class="input" id="talkM" type="number" min="0" step="1" inputmode="numeric" value="300"></div><div class="field"><label for="talkS">Seconds (0–59)</label><input class="input" id="talkS" type="number" min="0" max="59" step="1" inputmode="numeric" value="0"></div></div></div>
+            <div class="field"><label>Total hold time</label><div class="aht-pair"><div class="field"><label for="holdM">Minutes</label><input class="input" id="holdM" type="number" min="0" step="1" inputmode="numeric" value="60"></div><div class="field"><label for="holdS">Seconds (0–59)</label><input class="input" id="holdS" type="number" min="0" max="59" step="1" inputmode="numeric" value="0"></div></div></div>
+            <div class="field"><label>Total after-call work (ACW)</label><div class="aht-pair"><div class="field"><label for="acwM">Minutes</label><input class="input" id="acwM" type="number" min="0" step="1" inputmode="numeric" value="40"></div><div class="field"><label for="acwS">Seconds (0–59)</label><input class="input" id="acwS" type="number" min="0" max="59" step="1" inputmode="numeric" value="0"></div></div></div>
+          </div>
+          <button class="btn btn-primary btn-block mt-3" id="calcBtn" type="button">Calculate AHT and hours</button>
+          <p class="aht-error" id="error" role="alert" aria-live="polite"></p>
+        </div>
+      </div>
+      <div class="result-panel reveal d2" aria-live="polite">
+        <div class="result-hero"><div class="big" id="rMain">—</div><div class="lbl" id="rLabel">Expected task hours</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rDecimal">—</div><div class="k" id="lDecimal">Expected decimal hours</div></div>
+          <div class="result-stat"><div class="v" id="rTarget">—</div><div class="k" id="lTarget">Weighted target AHT</div></div>
+          <div class="result-stat"><div class="v" id="rActual">—</div><div class="k" id="lActual">Actual AHT</div></div>
+          <div class="result-stat"><div class="v" id="rVariance">—</div><div class="k" id="lVariance">Actual vs target AHT</div></div>
+          <div class="result-stat"><div class="v" id="rSpeed">—</div><div class="k" id="lSpeed">Tasks per actual hour</div></div>
+        </div>
+        <div id="payResults" class="mt-3" hidden><h3 style="font-size:1.1rem;margin-bottom:10px">Hourly-rate estimate</h3><div class="result-grid"><div class="result-stat"><div class="v" id="rPayExpected">—</div><div class="k">At expected hours</div></div><div class="result-stat"><div class="v" id="rPayActual">—</div><div class="k">At actual hours, if entered</div></div></div></div>
+        <div class="aht-breakdown" id="breakdownWrap" hidden><table class="breakdown"><thead><tr><th>Task type</th><th class="num">Count</th><th class="num">Expected time</th></tr></thead><tbody id="breakdown"></tbody></table></div>
+        <p id="resultNote" style="margin-top:16px;color:var(--text-soft)">Targets are estimates, not time records.</p>
+      </div>
+    </div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>What does AHT measure?</h2>
+      <p style="margin-top:8px">Average handling time (AHT) is the time spent handling an item divided by the number of items handled. In a contact center, an item is usually a call. Add the total time agents spent talking, placing callers on hold, and doing after-call work, then divide by the number of handled calls. In task-based freelance work, a client may instead specify a <em>target</em> AHT for each task type. Multiplying that target by the task count gives a planning estimate, not an observation of how long you worked.</p>
+      <p style="margin-top:8px">This calculator keeps input durations in whole seconds. It adds the seconds before dividing, and rounds only the displayed AHT, decimal hours, rates, or money. Enter totals that cover the same reporting period and same completed work. If calls or tasks were excluded under your team's reporting policy, use a matching numerator and denominator rather than mixing different populations.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Planning freelance task hours</h2>
+      <p style="margin-top:8px">Create a row for every kind of task with a different target handling time. A task count of 120 with a target of 4 minutes 30 seconds is 120 × 270 seconds = 32,400 seconds, or <b>9 hours 0 minutes (9.00 decimal hours)</b>. For a second task type, its expected seconds are calculated separately and then added. The displayed weighted target AHT is total expected seconds divided by total tasks; it is not a simple average of row targets unless the rows have the same count.</p>
+      <p style="margin-top:8px">If you also enter your actual time worked, the tool divides that real total by the task count to show actual AHT, compares it to the weighted target, and calculates tasks per actual hour. For example, if those 120 tasks really took 10 hours, actual AHT is 5 minutes per task, 30 seconds above target, and throughput is 12 tasks per hour. Use your own start/stop records and your client's rules for breaks, idle time, revisions, and billable activity; never present the target estimate as time you actually worked.</p>
+      <p style="margin-top:8px">The optional hourly rate multiplies the unrounded expected and actual seconds by the rate per hour. At $20 per hour, the nine-hour target suggests $180.00; ten real hours would imply $200.00 <em>if</em> your contract pays for all ten. Some contracts cap billable time, use a fixed fee, or pay only approved hours. The currency menu changes the display symbol only; it does not exchange currencies or determine what a client owes. Leave the rate blank if you only need a time estimate.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Call center AHT: a separate worked example</h2>
+      <p style="margin-top:8px">Imagine a team handles 100 calls. Across those calls, agents record 300 minutes of talk time, 60 minutes of hold time, and 40 minutes of after-call work. The combined 400 minutes equal 24,000 seconds. Divide by 100 handled calls to get <b>240 seconds, or 4 minutes 00 seconds per call</b>. The inputs are period totals, not the average talk, hold, or wrap-up time of a single call. You can enter extra seconds alongside each minute total; for example, 15 minutes 30 seconds is 930 seconds, not 15.30 minutes.</p>
+      <p style="margin-top:8px">AHT can help estimate staffing or find a workflow bottleneck, but a lower value is not automatically better. Rushing a customer, transferring a complex case, or skipping documentation may reduce one metric while increasing repeat contacts. Compare AHT with resolution and quality measures. Definitions of handled calls and after-call work differ across systems, so use the policy that applies to your organization when reporting official numbers.</p>
+    </section>
+    <div class="note mt-4"><span id="fIcon"></span><div><b>Privacy and reporting:</b> Inputs are calculated in this browser page; this calculator does not store or send your entered values and has no share feature. AHT targets are for planning only. Log time truly worked according to your client's rules, and verify any billable pay with your agreement.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini"><a class="mini-card" href="/calculators/work-hours-calculator"><span><h4>Work Hours Calculator</h4><span>Track actual working hours</span></span></a><a class="mini-card" href="/calculators/decimal-hours-converter"><span><h4>Decimal Hours Converter</h4><span>Convert hours for timesheets</span></span></a><a class="mini-card" href="/calculators/time-duration-calculator"><span><h4>Time Duration Calculator</h4><span>Find elapsed time</span></span></a></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>What is the formula for call center AHT?</summary><div class="faq-a"><p>Add total talk time, total hold time, and total after-call work time in seconds. Divide the sum by the number of handled calls. This tool requires at least one call and displays the average rounded to the nearest whole second.</p></div></details>
+      <details class="faq-static"><summary>How do I turn a task AHT target into expected hours?</summary><div class="faq-a"><p>Multiply each task count by its target duration in seconds, add all row totals, and divide by 3,600 to get decimal hours. A target of 4 minutes 30 seconds for 120 tasks produces 9.00 hours.</p></div></details>
+      <details class="faq-static"><summary>Is target AHT the same as time worked?</summary><div class="faq-a"><p>No. A target is a planning benchmark. Actual time comes from your genuine work log, with breaks and billable activities treated according to your client's rules. Do not claim the target estimate as worked time.</p></div></details>
+      <details class="faq-static"><summary>Why is the weighted AHT different from averaging row targets?</summary><div class="faq-a"><p>Each row represents a different number of tasks. The weighted average is total expected seconds divided by total task count, so a high-volume row has a larger influence than a low-volume row.</p></div></details>
+      <details class="faq-static"><summary>Does the pay result include overtime or currency conversion?</summary><div class="faq-a"><p>No. It is simply hours multiplied by the rate you enter, displayed with the selected currency symbol. It does not apply overtime, taxes, contract caps, minimums, or exchange rates.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
+  <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
+  <script src="/assets/js/tools.js?v=20270102-1"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script>
+    DC.page = { slug: 'aht-calculator' };
+    DC.initCalcPage();
+    const $ = id => document.getElementById(id);
+    $('ic').innerHTML = DC.icon('clock');
+    $('fIcon').innerHTML = DC.icon('shield');
+    let nextRow = 0;
+    function numberField(id, label, value, max) {
+      const field = document.createElement('div'); field.className = 'field';
+      const caption = document.createElement('label'); caption.htmlFor = id; caption.textContent = label;
+      const input = document.createElement('input'); input.className = 'input'; input.id = id;
+      input.type = 'number'; input.inputMode = 'numeric'; input.min = '0'; input.step = '1';
+      if (max !== undefined) input.max = String(max);
+      input.value = String(value);
+      field.append(caption, input); return field;
+    }
+    function addTask(name = '', count = 1, minutes = 0, seconds = 0) {
+      const id = ++nextRow, card = document.createElement('div'); card.className = 'aht-row';
+      const top = document.createElement('div'); top.className = 'aht-row-head';
+      const heading = document.createElement('strong'); heading.textContent = 'Task type ' + id;
+      const remove = document.createElement('button'); remove.type = 'button'; remove.className = 'btn btn-ghost btn-sm'; remove.textContent = 'Remove'; remove.setAttribute('aria-label', 'Remove task type ' + id);
+      remove.addEventListener('click', function () { card.remove(); compute(); });
+      top.append(heading, remove);
+      const inputs = document.createElement('div'); inputs.className = 'aht-inputs';
+      const nameField = document.createElement('div'); nameField.className = 'field';
+      const label = document.createElement('label'); label.htmlFor = 'taskName' + id; label.textContent = 'Task type';
+      const nameInput = document.createElement('input'); nameInput.className = 'input'; nameInput.id = 'taskName' + id; nameInput.type = 'text'; nameInput.value = name; nameInput.placeholder = 'e.g. Review';
+      nameField.append(label, nameInput);
+      inputs.append(nameField, numberField('taskCount' + id, 'Task count', count), numberField('taskMin' + id, 'AHT minutes', minutes), numberField('taskSec' + id, 'AHT seconds (0–59)', seconds, 59));
+      card.append(top, inputs); $('taskRows').appendChild(card);
+      card.addEventListener('input', compute);
+      compute();
+    }
+    function whole(value, label, max) {
+      if (!/^\d+$/.test(value.trim())) throw Error('Enter a whole number for ' + label + '.');
+      const n = Number(value);
+      if (!Number.isSafeInteger(n) || (max !== undefined && n > max)) throw Error('Enter a valid ' + label + (max !== undefined ? ' from 0 to ' + max : '') + '.');
+      return n;
+    }
+    function safeSum(a, b) {
+      const sum = a + b;
+      if (!Number.isSafeInteger(sum)) throw Error('Time or task count is too large.');
+      return sum;
+    }
+    function fmtTime(seconds) {
+      const rounded = Math.round(seconds), h = Math.floor(rounded / 3600), m = Math.floor(rounded % 3600 / 60), s = rounded % 60;
+      return h ? h + 'h ' + String(m).padStart(2, '0') + 'm' + (s ? ' ' + String(s).padStart(2, '0') + 's' : '') : m + 'm ' + String(s).padStart(2, '0') + 's';
+    }
+    function fmtHours(seconds) {
+      const h = Math.floor(seconds / 3600), m = Math.floor(seconds % 3600 / 60), s = seconds % 60;
+      return h.toLocaleString('en-US') + 'h ' + m + 'm' + (s ? ' ' + s + 's' : '');
+    }
+    function pay(seconds, rate) {
+      const currency = $('currency').value;
+      const amount = (seconds / 3600 * rate).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 });
+      return currency === 'AED' ? 'AED ' + amount : currency + amount;
+    }
+    const resultIds = ['rMain', 'rDecimal', 'rTarget', 'rActual', 'rVariance', 'rSpeed', 'rPayExpected', 'rPayActual'];
+    function resetResults(message) {
+      resultIds.forEach(id => { $(id).textContent = '—'; });
+      $('breakdown').replaceChildren(); $('breakdownWrap').hidden = true; $('payResults').hidden = true;
+      $('resultNote').textContent = 'Correct the inputs to see a result.'; $('error').textContent = message;
+    }
+    function computeTasks() {
+      const rows = Array.from(document.querySelectorAll('#taskRows .aht-row'));
+      if (!rows.length) throw Error('Add at least one task type.');
+      let count = 0, expected = 0;
+      const details = rows.map(function (row) {
+        const fields = row.querySelectorAll('input');
+        const taskCount = whole(fields[1].value, 'task count');
+        const min = whole(fields[2].value, 'target AHT minutes');
+        const sec = whole(fields[3].value, 'target AHT seconds', 59);
+        const target = safeSum(min * 60, sec);
+        if (!taskCount || !target) throw Error('Each task row needs a task count and target AHT greater than zero.');
+        const duration = taskCount * target;
+        if (!Number.isSafeInteger(duration)) throw Error('Time or task count is too large.');
+        count = safeSum(count, taskCount); expected = safeSum(expected, duration);
+        return { name: fields[0].value.trim() || 'Task type', count: taskCount, duration: duration };
+      });
+      const actualFields = ['actualH', 'actualM', 'actualS'].map(id => $(id).value.trim());
+      let actual = null;
+      if (actualFields.some(Boolean)) {
+        const values = actualFields.map((v, i) => whole(v || '0', ['actual hours', 'actual minutes', 'actual seconds'][i], i ? 59 : undefined));
+        actual = safeSum(safeSum(values[0] * 3600, values[1] * 60), values[2]);
+        if (!actual) throw Error('Actual time must be greater than zero, or leave all actual-time fields blank.');
+      }
+      const rateText = $('rate').value.trim();
+      let rate = null;
+      if (rateText !== '') {
+        rate = Number(rateText);
+        if (!Number.isFinite(rate) || rate < 0 || rate > 1000000000) throw Error('Enter a valid nonnegative hourly rate.');
+      }
+      $('rMain').textContent = fmtHours(expected);
+      $('rDecimal').textContent = (expected / 3600).toFixed(2) + ' h';
+      $('rTarget').textContent = fmtTime(expected / count);
+      $('rActual').textContent = actual === null ? '—' : fmtTime(actual / count);
+      const difference = actual === null ? 0 : (actual - expected) / count;
+      $('rVariance').textContent = actual === null ? '—' : (difference > 0 ? '+' : difference < 0 ? '−' : '') + fmtTime(Math.abs(difference)) + (difference > 0 ? ' above' : difference < 0 ? ' below' : ' on target');
+      $('rSpeed').textContent = actual === null ? '—' : (count * 3600 / actual).toFixed(2);
+      $('payResults').hidden = rate === null;
+      if (rate !== null) { $('rPayExpected').textContent = pay(expected, rate); $('rPayActual').textContent = actual === null ? '—' : pay(actual, rate); }
+      const body = $('breakdown'); body.replaceChildren();
+      details.forEach(function (entry) {
+        const tr = document.createElement('tr');
+        [entry.name, entry.count.toLocaleString('en-US'), fmtHours(entry.duration)].forEach(function (value, i) {
+          const td = document.createElement('td'); td.textContent = value; if (i) td.className = 'num'; tr.appendChild(td);
+        });
+        body.appendChild(tr);
+      });
+      $('breakdownWrap').hidden = false;
+      $('resultNote').textContent = count.toLocaleString('en-US') + ' tasks total. The target is an estimate; actual AHT and pay require genuine worked time and your contract terms. AHT is rounded only for display.';
+    }
+    function computeCalls() {
+      const calls = whole($('calls').value, 'number of calls');
+      if (!calls) throw Error('Number of handled calls must be greater than zero.');
+      let total = 0;
+      ['talk', 'hold', 'acw'].forEach(function (type) {
+        const min = whole($(type + 'M').value, type + ' minutes');
+        const sec = whole($(type + 'S').value, type + ' seconds', 59);
+        total = safeSum(total, safeSum(min * 60, sec));
+      });
+      if (!total) throw Error('Enter some talk, hold, or after-call work time.');
+      $('rMain').textContent = fmtTime(total / calls);
+      $('rDecimal').textContent = fmtHours(total);
+      $('rTarget').textContent = calls.toLocaleString('en-US');
+      $('rActual').textContent = (total / 60).toFixed(2) + ' min';
+      $('rVariance').textContent = '—'; $('rSpeed').textContent = '—';
+      $('resultNote').textContent = 'AHT = (talk + hold + after-call work in whole seconds) ÷ handled calls. The average is rounded to a whole second only for display.';
+    }
+    function compute() {
+      const isCalls = $('mode').value === 'calls';
+      $('tasksMode').hidden = isCalls; $('callsMode').hidden = !isCalls;
+      $('rLabel').textContent = isCalls ? 'Average handling time per call' : 'Expected task hours';
+      [['lDecimal', isCalls ? 'Total handling time' : 'Expected decimal hours'], ['lTarget', isCalls ? 'Handled calls' : 'Weighted target AHT'], ['lActual', isCalls ? 'Total handling minutes' : 'Actual AHT'], ['lVariance', isCalls ? 'Not used in call mode' : 'Actual vs target AHT'], ['lSpeed', isCalls ? 'Not used in call mode' : 'Tasks per actual hour']].forEach(pair => { $(pair[0]).textContent = pair[1]; });
+      $('error').textContent = '';
+      try {
+        if (isCalls) { $('payResults').hidden = true; $('breakdownWrap').hidden = true; computeCalls(); }
+        else computeTasks();
+      } catch (err) { resetResults(err.message); }
+    }
+    $('addRow').addEventListener('click', function () { addTask(); });
+    $('calcBtn').addEventListener('click', compute);
+    $('mode').addEventListener('change', compute);
+    document.querySelectorAll('#tasksMode input, #tasksMode select, #callsMode input').forEach(el => el.addEventListener('input', compute));
+    addTask('General task', 120, 4, 30);
+  </script>
+</body>
+</html>

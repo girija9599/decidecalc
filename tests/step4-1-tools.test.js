@@ -18,7 +18,7 @@ test('both tools have pages, registry entries, canonical URLs and sitemap entrie
     assert.ok(read('sitemap.xml').includes(`<loc>${url}</loc>`));
     assert.ok(read('tools/index.html').includes(`/calculators/${slug}`));
   }
-  assert.match(read('sw.js'), /decidecalc-v67/);
+  assert.match(read('sw.js'), /decidecalc-v68/);
 });
 
 test('Bikram Sambat 1 Baisakh 2080 corresponds to 14 April 2023, both directions', () => {

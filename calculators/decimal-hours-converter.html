@@ -1,0 +1,201 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3027138458482943" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Decimal Hours to Hours and Minutes Converter + Chart</title>
+  <meta name="description" content="Convert decimal hours to hours and minutes, or hours and minutes back to decimals. Paste one value per line, see a conversion table and total, and use the 1–60 minute chart.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/decimal-hours-converter">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/decimal-hours-converter">
+  <meta property="og:title" content="Decimal Hours to Hours and Minutes Converter + Chart">
+  <meta property="og:description" content="Convert decimal hours and hours:minutes in either direction, with a line-by-line table, total and minute chart.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Decimal Hours to Hours and Minutes Converter + Chart">
+  <meta name="twitter:description" content="Convert decimal hours and hours:minutes in either direction, with a line-by-line table, total and minute chart.">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <link rel="alternate" hreflang="en-US" href="https://www.decidecalc.com/calculators/decimal-hours-converter">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/decimal-hours-converter">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X2R2ZXN4Z');
+  </script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/datetime">Date &amp; Time</a><span class="sep">/</span><span>Decimal Hours Converter</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Decimal Hours to Hours and Minutes Converter + Chart</h1><div class="sub">Convert a single entry or paste a whole timesheet</div></div></div>
+        <div class="calc-body">
+          <div class="field"><label for="direction">Conversion direction</label><select class="input" id="direction"><option value="decimal">Decimal hours → hours and minutes</option><option value="time">Hours and minutes → decimal hours</option></select></div>
+          <div class="field"><label for="entries">Values (one per line)</label><textarea class="textarea" id="entries" rows="6" spellcheck="false" aria-describedby="entryHint">1.50
+2.25
+3.75</textarea><div class="hint" id="entryHint">Enter decimal hours such as 1.50, one per line. In reverse mode, use 7:45 or 7h45m. Blank lines are ignored.</div></div>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="button">Convert hours</button>
+        </div>
+      </div>
+      <div class="result-panel reveal d2">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rMain">—</div><div class="lbl" id="rLbl">Combined time</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rDecimal">—</div><div class="k">Total decimal hours</div></div>
+          <div class="result-stat"><div class="v" id="rSeconds">—</div><div class="k">Total whole seconds</div></div>
+        </div>
+        <div class="result-actions"><button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy result</button><button class="btn btn-ghost btn-sm" id="resetBtn" type="button">Reset</button></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">Conversion details</h4><p id="recoText">Enter one value per line to see individual conversions and a combined total.</p></div></div>
+        <div style="overflow-x:auto;margin-top:16px"><table class="breakdown"><thead><tr><th scope="col">Line</th><th scope="col">Input</th><th scope="col">Hours &amp; minutes</th><th scope="col">Decimal hours</th><th scope="col">Whole seconds</th></tr></thead><tbody id="conversionRows"></tbody><tfoot id="conversionFoot"></tfoot></table></div>
+      </div>
+    </div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>How to convert decimal hours to hours and minutes</h2>
+      <p style="margin-top:8px">Decimal hours are ordinary base-10 numbers used in payroll systems, billing records and spreadsheets. The digits after the decimal point represent a fraction of an hour, not a number of minutes. Keep the whole-number part as hours, then multiply the fractional part by 60. For example, 1.50 hours is 1 hour plus 0.50 × 60 = 30 minutes, or <b>1 hour 30 minutes</b>. It is <b>not 1 hour 50 minutes</b>. Similarly, 2.25 is 2 hours 15 minutes, and 3.75 is 3 hours 45 minutes.</p>
+      <p style="margin-top:8px">Choose the first direction and enter a decimal number on each line. The table shows each converted entry and the total. You can paste numbers from a timesheet without adding them first. Choose the reverse direction when your notes use clock-style durations: type <b>7:45</b> or <b>7h45m</b> for 7 hours 45 minutes. That becomes <b>7.75 decimal hours</b>, because 45 ÷ 60 = 0.75. These are durations, not times of day; 27:15 means 27 hours and 15 minutes, not a date or a next-day clock time.</p>
+      <p style="margin-top:8px">For precision, each decimal entry is converted to whole seconds first, then those seconds are added. Hours and minutes displayed in the result are rounded to the nearest minute. Thus <b>1.999 hours displays as 2 h 00 min</b>, never 1 h 60 min: the underlying duration is 7,196 seconds, about four seconds short of two full hours. The seconds column preserves that distinction. For billing, follow your workplace's rounding policy rather than assuming a displayed rounded minute is the exact payable duration.</p>
+      <div class="note mt-2"><span id="fIcon"></span><div><b>Privacy:</b> The values you type are calculated in your browser. The converter does not store or send your inputs. Only the Copy result button copies the visible output when you request it.</div></div>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Worked example: add three job entries</h2>
+      <p style="margin-top:8px">Suppose a contractor records 0.85 hour for a call, 1.40 hours for a review and 2.10 hours for revisions. Paste these as three separate lines. The call is 51 minutes, the review is 1 hour 24 minutes, and the revisions are 2 hours 6 minutes. In whole seconds, those are 3,060 + 5,040 + 7,560 = 15,660 seconds. Dividing by 3,600 gives <b>4.35 decimal hours</b>, while dividing into hours and minutes gives <b>4 hours 21 minutes</b>. The decimal .35 is 21 minutes, not 35 minutes. Converting the entries individually and checking the combined total helps catch a misplaced decimal before an invoice is sent.</p>
+      <p style="margin-top:8px">If your source already lists hours and minutes, switch direction rather than typing a colon into the decimal mode. The minute portion must be from 00 through 59; use 8:00 instead of 7:60. The converter flags invalid lines and withholds the total until every nonblank line is fixed, so an incorrect row cannot quietly disappear from the sum. Leading zeros are fine, but negative durations and decimal minute values are not supported.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Minute-to-decimal-hours chart (1–60 minutes)</h2>
+      <p style="margin-top:8px">Find a minute value below, then read its share of one hour. The decimal column is rounded to four places for quick reference; using a chart's rounded figures for many entries may change a final total slightly. For the most accurate sum, enter the original durations above so the converter totals whole seconds before displaying the result. Sixty minutes is exactly 1.0000 hour, and 30 minutes is exactly 0.5000 hour.</p>
+      <div style="overflow-x:auto;max-height:440px;margin-top:10px"><table class="breakdown"><thead><tr><th scope="col">Minutes</th><th scope="col">Decimal hours</th><th scope="col">Minutes</th><th scope="col">Decimal hours</th></tr></thead><tbody id="minuteChart"></tbody></table></div>
+    </section>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini">
+      <a class="mini-card" href="/calculators/work-hours-calculator"><span><h4>Work Hours Calculator</h4><span>Date &amp; Time</span></span></a>
+      <a class="mini-card" href="/calculators/aht-calculator"><span><h4>Average Handle Time Calculator</h4><span>Date &amp; Time</span></span></a>
+      <a class="mini-card" href="/calculators/time-duration-calculator"><span><h4>Time Duration Calculator</h4><span>Date &amp; Time</span></span></a>
+    </div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>Is 1.50 hours the same as 1 hour 50 minutes?</summary><div class="faq-a"><p>No. The .50 means half of an hour, which is 30 minutes. So 1.50 decimal hours equals 1 hour 30 minutes. One hour 50 minutes would be about 1.8333 decimal hours.</p></div></details>
+      <details class="faq-static"><summary>How do I convert 7 hours 45 minutes into a decimal?</summary><div class="faq-a"><p>Divide 45 by 60 to get 0.75, then add 7. The result is 7.75 decimal hours. You can also select the reverse direction and enter 7:45 or 7h45m.</p></div></details>
+      <details class="faq-static"><summary>Why does 1.999 hours show 2 h 00 min?</summary><div class="faq-a"><p>The value becomes 7,196 whole seconds, or roughly 1 hour 59 minutes 56 seconds. Rounding that duration to the nearest minute gives 2 hours 00 minutes; minute 60 is never displayed. The seconds column shows the more precise total.</p></div></details>
+      <details class="faq-static"><summary>Can I enter 7:60 or 7h60m?</summary><div class="faq-a"><p>No. Minutes must be less than 60. Enter 8:00 instead. An invalid row remains marked in the table, and the total stays blank until it is corrected.</p></div></details>
+      <details class="faq-static"><summary>Can I paste multiple timesheet entries?</summary><div class="faq-a"><p>Yes. Put one value on each line; empty lines are skipped. The converter shows a row for every entry and totals their whole seconds before calculating the displayed hours, minutes and decimal hours.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
+  <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
+  <script src="/assets/js/tools.js?v=20270102-1"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script>
+    DC.page = { slug: 'decimal-hours-converter' };
+    DC.initCalcPage();
+    const $ = function (id) { return document.getElementById(id); };
+    $('ic').innerHTML = DC.icon('clock');
+    $('recoIc').innerHTML = DC.icon('check');
+    $('fIcon').innerHTML = DC.icon('shield');
+    const formatTime = function (seconds) {
+      const minutes = Math.round(seconds / 60);
+      return Math.floor(minutes / 60).toLocaleString('en-US') + ' h ' + String(minutes % 60).padStart(2, '0') + ' min';
+    };
+    const formatDecimal = function (seconds) {
+      return (seconds / 3600).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 });
+    };
+    function parseEntry(value, direction) {
+      if (direction === 'decimal') {
+        if (!/^(?:\d+(?:\.\d*)?|\.\d+)$/.test(value)) return null;
+        const hours = Number(value);
+        if (!Number.isFinite(hours) || hours > 1000000) return null;
+        return Math.round(hours * 3600);
+      }
+      const match = value.match(/^(\d+)\s*(?::\s*(\d{1,2})|h\s*(\d{1,2})\s*m?)$/i);
+      if (!match) return null;
+      const hours = Number(match[1]);
+      const minutes = Number(match[2] === undefined ? match[3] : match[2]);
+      if (hours > 1000000 || minutes >= 60) return null;
+      return hours * 3600 + minutes * 60;
+    }
+    function appendCell(row, value) {
+      const cell = document.createElement('td');
+      cell.textContent = value;
+      row.appendChild(cell);
+    }
+    function compute() {
+      const direction = $('direction').value;
+      const lines = $('entries').value.split(/\r?\n/);
+      const tbody = $('conversionRows');
+      tbody.replaceChildren();
+      $('conversionFoot').replaceChildren();
+      let total = 0, count = 0, invalid = 0;
+      lines.forEach(function (line, index) {
+        const value = line.trim();
+        if (!value) return;
+        count++;
+        const seconds = parseEntry(value, direction);
+        const row = document.createElement('tr');
+        appendCell(row, String(index + 1));
+        appendCell(row, value);
+        if (seconds === null) {
+          invalid++;
+          appendCell(row, 'Invalid entry');
+          appendCell(row, '—');
+          appendCell(row, '—');
+        } else {
+          total += seconds;
+          appendCell(row, formatTime(seconds));
+          appendCell(row, formatDecimal(seconds));
+          appendCell(row, seconds.toLocaleString('en-US'));
+        }
+        tbody.appendChild(row);
+      });
+      const valid = count > 0 && invalid === 0 && Number.isSafeInteger(total);
+      $('rMain').textContent = valid ? formatTime(total) : '—';
+      $('rDecimal').textContent = valid ? formatDecimal(total) + ' hr' : '—';
+      $('rSeconds').textContent = valid ? total.toLocaleString('en-US') + ' s' : '—';
+      $('rLbl').textContent = 'Combined time';
+      $('recoTitle').textContent = invalid ? 'Correct ' + invalid + ' invalid ' + (invalid === 1 ? 'line' : 'lines') : valid ? count + (count === 1 ? ' entry' : ' entries') + ' converted' : 'Conversion details';
+      $('recoText').textContent = invalid ? (direction === 'time' ? 'Use hours:minutes or hours h minutes m, with minutes from 00 through 59. No total is shown until every line is valid.' : 'Use nonnegative decimal hours (up to 1,000,000) with no units. No total is shown until every line is valid.') : valid ? 'The total adds whole seconds before rounding the displayed hours and minutes. Decimal hours are shown to at most six places.' : 'Enter one value per line to see individual conversions and a combined total.';
+      if (valid) {
+        const footRow = document.createElement('tr');
+        appendCell(footRow, 'Total');
+        appendCell(footRow, count + (count === 1 ? ' entry' : ' entries'));
+        appendCell(footRow, formatTime(total));
+        appendCell(footRow, formatDecimal(total));
+        appendCell(footRow, total.toLocaleString('en-US'));
+        $('conversionFoot').appendChild(footRow);
+      }
+    }
+    const chart = $('minuteChart');
+    for (let minute = 1; minute <= 30; minute++) {
+      const row = document.createElement('tr');
+      [minute, (minute / 60).toFixed(4), minute + 30, ((minute + 30) / 60).toFixed(4)].forEach(function (value) { appendCell(row, String(value)); });
+      chart.appendChild(row);
+    }
+    $('calcBtn').addEventListener('click', compute);
+    $('entries').addEventListener('input', compute);
+    $('direction').addEventListener('change', function () {
+      $('entryHint').textContent = this.value === 'decimal' ? 'Enter decimal hours such as 1.50, one per line. Blank lines are ignored.' : 'Enter one duration per line, such as 7:45 or 7h45m. Minutes must be below 60.';
+      compute();
+    });
+    $('resetBtn').addEventListener('click', function () {
+      $('direction').value = 'decimal';
+      $('entries').value = '1.50\n2.25\n3.75';
+      $('entryHint').textContent = 'Enter decimal hours such as 1.50, one per line. In reverse mode, use 7:45 or 7h45m. Blank lines are ignored.';
+      compute();
+    });
+    $('copyBtn').addEventListener('click', function () {
+      if ($('rMain').textContent === '—') { DC.toast('Correct the entries before copying.', 'error'); return; }
+      DC.copyResult('Total: ' + $('rMain').textContent + ' = ' + $('rDecimal').textContent + ' (' + $('rSeconds').textContent + ')');
+    });
+    compute();
+  </script>
+</body>
+</html>
