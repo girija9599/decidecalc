@@ -97,7 +97,7 @@
   </main>
   <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
-  <script src="/assets/js/tools.js?v=20270102-2"></script>
+  <script src="/assets/js/tools.js?v=20270102-3"></script>
   <script src="/assets/js/calc-page.js?v=20260911-1"></script>
   <script>
     DC.page = { slug: 'profit-margin-calculator' };
@@ -107,7 +107,7 @@
     $('recoIc').innerHTML = DC.icon('chart');
     $('fIcon').innerHTML = DC.icon('shield');
     const resultIds = ['rPrice', 'rProfit', 'rMargin', 'rMarkup'];
-    const money = function (n) { return $('currency').value + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    const money = function (n) { const symbol = $('currency').value; return (n < 0 ? '-' : '') + symbol + (symbol === 'AED' ? ' ' : '') + Math.abs(n).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
     const percent = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'; };
     function showError(message) {
       resultIds.forEach(function (id) { $(id).textContent = '—'; });

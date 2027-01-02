@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en-US">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3027138458482943" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Salary to Hourly Calculator: Convert Annual Pay to Hourly</title>
+  <meta name="description" content="Convert a US annual salary to an hourly wage or an hourly rate to yearly pay. Adjust weekly hours and paid weeks; see daily, weekly, biweekly, semimonthly and monthly gross pay.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/salary-to-hourly-calculator">
+  <link rel="alternate" hreflang="en-US" href="https://www.decidecalc.com/calculators/salary-to-hourly-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/salary-to-hourly-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/salary-to-hourly-calculator">
+  <meta property="og:title" content="Salary to Hourly Calculator: Convert Annual Pay to Hourly">
+  <meta property="og:description" content="Convert annual salary to hourly pay and hourly pay to annual salary using your own schedule. See gross pay by pay period.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Salary to Hourly Calculator: Convert Annual Pay to Hourly">
+  <meta name="twitter:description" content="Convert annual salary and hourly pay in either direction, with adjustable hours and paid weeks.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X2R2ZXN4Z');
+  </script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/finance">Finance &amp; Tax</a><span class="sep">/</span><span>Salary to Hourly Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Salary to Hourly Calculator: Convert Annual Pay to Hourly</h1><div class="sub">Convert US gross pay in either direction using your actual work schedule</div></div></div>
+        <div class="calc-body">
+          <div class="field"><label for="direction">Convert from</label><select class="input" id="direction"><option value="salary" selected>Annual salary → hourly rate</option><option value="hourly">Hourly rate → annual salary</option></select></div>
+          <div class="field" id="salaryField"><label for="salary">Annual salary (before tax)</label><div class="input-wrap"><span class="prefix">$</span><input class="input with-prefix" id="salary" type="number" inputmode="decimal" min="0.01" max="1000000000" step="any" value="60000"></div></div>
+          <div class="field" id="hourlyField" hidden><label for="hourly">Hourly rate (before tax)</label><div class="input-wrap"><span class="prefix">$</span><input class="input with-prefix" id="hourly" type="number" inputmode="decimal" min="0.01" max="1000000000" step="any" value="25"></div></div>
+          <div class="field"><label for="hours">Hours worked per week</label><input class="input" id="hours" type="number" inputmode="decimal" min="0.01" max="168" step="any" value="40"></div>
+          <div class="field"><label for="weeks">Paid weeks per year</label><input class="input" id="weeks" type="number" inputmode="decimal" min="0.01" max="52" step="any" value="52" aria-describedby="weeksHint"><div class="hint" id="weeksHint">Use 52 if time off is paid; reduce this for unpaid weeks.</div></div>
+          <div class="field"><label for="dailyHours">Hours per workday (optional)</label><input class="input" id="dailyHours" type="number" inputmode="decimal" min="0.01" max="24" step="any" placeholder="Weekly hours ÷ 5" aria-describedby="dailyHint"><div class="hint" id="dailyHint">Leave blank for weekly hours ÷ 5; enter a different day length if needed. This changes the daily figure only.</div></div>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="button">Convert pay</button>
+          <p id="formError" role="alert" style="color:#b42318;font-size:.9rem;margin-top:10px" hidden></p>
+        </div>
+      </div>
+      <div class="result-panel reveal d2">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rMain">—</div><div class="lbl" id="rLabel">Hourly rate before tax</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rDaily">—</div><div class="k">Per workday</div></div>
+          <div class="result-stat"><div class="v" id="rWeekly">—</div><div class="k">Per paid week</div></div>
+          <div class="result-stat"><div class="v" id="rBiweekly">—</div><div class="k">Per two paid weeks (biweekly)</div></div>
+          <div class="result-stat"><div class="v" id="rSemi">—</div><div class="k">Semimonthly (24 payments/year)</div></div>
+          <div class="result-stat"><div class="v" id="rMonthly">—</div><div class="k">Monthly (12 payments/year)</div></div>
+          <div class="result-stat"><div class="v" id="rAnnual">—</div><div class="k">Annual gross pay</div></div>
+        </div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4>How this estimate is calculated</h4><p id="recoText">Enter your pay and schedule to see your before-tax equivalent.</p></div></div>
+        <p class="hint" style="margin-top:12px">These are gross equivalents, not take-home pay. Daily pay assumes five workdays per week unless you enter a different day length.</p>
+      </div>
+    </div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>How to convert salary to hourly pay</h2>
+      <p style="margin-top:8px">Start with the yearly salary you earn before income taxes, payroll taxes, insurance deductions, or retirement contributions. Divide that amount by the number of hours in your paid work year: <strong>annual salary ÷ (weekly hours × paid weeks) = hourly equivalent</strong>. The default schedule is 40 hours a week for 52 paid weeks, or 2,080 hours in a year. You can change either number. For example, a four-day, 32-hour week produces a higher hourly equivalent for the same annual salary because you work fewer hours to earn it.</p>
+      <p style="margin-top:8px">If you have an hourly wage instead, switch the direction and use <strong>hourly rate × weekly hours × paid weeks = annual gross pay</strong>. Paid weeks matter most when you take unpaid time off or work seasonally. A salaried employee whose vacation is already paid would generally leave the setting at 52, rather than subtracting vacation again. Enter the contractual annual amount and avoid adding bonuses, commissions, overtime, or employer-paid benefits unless you deliberately want to compare a broader compensation figure.</p>
+      <p style="margin-top:8px">The calculator uses the full precision of the entered values for all calculations, then rounds only the displayed amounts. An hourly result shown to cents is therefore a comparison rate, not necessarily the exact rate your employer uses for payroll. Changing the direction uses the amount entered in that direction's field; it does not turn a previously rounded answer back into an input.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Worked example: $60,000 salary and $25 an hour</h2>
+      <p style="margin-top:8px">Suppose you earn <strong>$60,000 a year</strong> and work <strong>40 hours per week for 52 paid weeks</strong>. Your yearly paid hours are 40 × 52 = 2,080. Dividing $60,000 by 2,080 gives $28.846153… per hour, displayed as <strong>$28.85 per hour</strong>. Your gross pay averages $1,153.85 per paid week, $2,307.69 per two paid weeks, $2,500.00 twice a month, and $5,000.00 per month. On a five-day week, an eight-hour day is worth about $230.77 at the unrounded hourly equivalent.</p>
+      <p style="margin-top:8px">Now reverse the calculation with <strong>$25 per hour</strong> on the same schedule. Multiplying $25 × 40 × 52 gives <strong>$52,000 annual gross pay</strong>. That is $1,000.00 per paid week, $2,000.00 per two paid weeks, about $2,166.67 semimonthly, $4,333.33 monthly, and $200.00 for an eight-hour workday. Semimonthly and biweekly are not interchangeable: twice a month means 24 payments in a full year, whereas every two weeks means 26 when all 52 weeks are paid.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Gross pay periods and schedule choices</h2>
+      <p style="margin-top:8px">The weekly amount represents pay earned during one <em>paid</em> week. Biweekly represents two such weeks. The annual figure is divided by 24 for a semimonthly average and by 12 for a monthly average, even if you enter fewer than 52 paid weeks; an employer's actual checks may be uneven when unpaid time is taken in a particular period. The daily amount uses hourly pay multiplied by weekly hours divided by five, unless you explicitly enter another number of hours per workday. A custom daily length changes only the illustrative daily result, not the weekly or annual salary. If your workdays vary, use the length of the day you want to compare.</p>
+      <p style="margin-top:8px">All figures are <strong>before tax</strong>. They do not predict withholding, overtime premiums, breaks, holiday pay, or the value of benefits. To estimate what arrives in a real paycheck, try the <a href="/calculators/paycheck-calculator">paycheck calculator</a> or the <a href="/calculators/take-home-pay-calculator">take-home pay calculator</a>. Track actual shifts in the <a href="/calculators/work-hours-calculator">work hours calculator</a>, and use the <a href="/calculators/overtime-calculator">overtime calculator</a> when extra hours need a separate rate.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Hourly-to-salary comparison table</h2>
+      <p style="margin-top:8px">The table uses the hours per week and paid weeks entered above. It lists hourly rates from <strong>$15 to $50 in $5 increments</strong>, including both endpoints. Weekly amounts are for one paid week, and annual amounts use the full number of paid weeks you selected. It is a quick way to compare offers under the same schedule, not a net-pay or overtime projection.</p>
+      <div style="overflow-x:auto;margin-top:10px"><table class="breakdown"><thead><tr><th scope="col">Hourly rate</th><th scope="col" class="num">Gross per paid week</th><th scope="col" class="num">Annual gross pay</th></tr></thead><tbody id="rateRows"></tbody></table></div>
+    </section>
+    <div class="note mt-4"><span id="fIcon"></span><div><b>Privacy and scope:</b> calculations run in your browser. This calculator does not store or send your entered pay or hours. Results are gross estimates before tax and deductions.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini" id="relatedTools"></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>What is $60,000 a year per hour?</summary><div class="faq-a"><p>At 40 hours per week and 52 paid weeks, $60,000 ÷ 2,080 is about $28.85 an hour before taxes. Fewer paid hours would increase the hourly equivalent of the same salary.</p></div></details>
+      <details class="faq-static"><summary>How much is $25 an hour per year?</summary><div class="faq-a"><p>At 40 hours per week for all 52 paid weeks, $25 × 40 × 52 is $52,000 before taxes. If you have unpaid weeks, change the paid-weeks input to reflect them.</p></div></details>
+      <details class="faq-static"><summary>Should I count paid vacation as weeks worked?</summary><div class="faq-a"><p>Yes, if your annual salary or hourly arrangement pays for that vacation. Leave paid weeks at 52 when all weeks are paid, even if you are not physically at work every week. Reduce weeks for time that is truly unpaid.</p></div></details>
+      <details class="faq-static"><summary>Why are biweekly and semimonthly amounts different?</summary><div class="faq-a"><p>Biweekly here means the earnings from two paid weeks. Semimonthly is annual gross pay divided into 24 equal amounts. With 52 paid weeks, two-week periods occur 26 times, not 24.</p></div></details>
+      <details class="faq-static"><summary>Does the daily amount assume an eight-hour day?</summary><div class="faq-a"><p>Only when the weekly schedule is 40 hours and you leave daily hours blank. The default daily length is weekly hours divided by five; you can enter a different daily length without changing the annual conversion.</p></div></details>
+      <details class="faq-static"><summary>Does the estimate include taxes or overtime?</summary><div class="faq-a"><p>No. It compares straight-time gross amounts before taxes, deductions, overtime premiums, and benefits. For after-tax pay or extra-hour premiums, use the paycheck or overtime calculators linked above.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
+  <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
+  <script src="/assets/js/tools.js?v=20270102-3"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script>
+    DC.page = { slug: 'salary-to-hourly-calculator' };
+    DC.initCalcPage();
+    const appSchema = Array.from(document.querySelectorAll('script[type="application/ld+json"]')).find(function (script) { return JSON.parse(script.textContent)['@type'] === 'WebApplication'; });
+    if (appSchema) { const data = JSON.parse(appSchema.textContent); data.name = document.querySelector('h1').textContent; data.offers.priceCurrency = 'USD'; data.inLanguage = 'en-US'; appSchema.textContent = JSON.stringify(data); }
+    const byId = function (id) { return document.getElementById(id); };
+    byId('ic').innerHTML = DC.icon('trending');
+    byId('recoIc').innerHTML = DC.icon('check');
+    byId('fIcon').innerHTML = DC.icon('shield');
+    const money = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 2, maximumFractionDigits: 2 });
+    const wholeMoney = new Intl.NumberFormat('en-US', { style: 'currency', currency: 'USD', minimumFractionDigits: 0, maximumFractionDigits: 0 });
+    const annualMoney = function (value) { return Math.round(value * 100) % 100 === 0 ? wholeMoney.format(value) : money.format(value); };
+    const number = new Intl.NumberFormat('en-US', { maximumFractionDigits: 2 });
+    const outputs = ['rMain', 'rDaily', 'rWeekly', 'rBiweekly', 'rSemi', 'rMonthly', 'rAnnual'];
+
+    function readPositive(id, max, label) {
+      const input = byId(id);
+      const value = Number(input.value);
+      const valid = input.value.trim() !== '' && !input.validity.badInput && Number.isFinite(value) && value > 0 && value <= max;
+      input.setAttribute('aria-invalid', String(!valid));
+      if (!valid) throw new Error(label + ' must be greater than zero and no more than ' + number.format(max) + '.');
+      return value;
+    }
+    function compute() {
+      const isSalary = byId('direction').value === 'salary';
+      byId('salaryField').hidden = !isSalary;
+      byId('hourlyField').hidden = isSalary;
+      byId('rLabel').textContent = isSalary ? 'Hourly rate before tax' : 'Annual salary before tax';
+      try {
+        const hours = readPositive('hours', 168, 'Hours per week');
+        const weeks = readPositive('weeks', 52, 'Paid weeks per year');
+        const dailyInput = byId('dailyHours');
+        const day = dailyInput.value.trim() === '' ? hours / 5 : readPositive('dailyHours', 24, 'Hours per workday');
+        if (dailyInput.value.trim() === '') dailyInput.setAttribute('aria-invalid', 'false');
+        const source = isSalary ? readPositive('salary', 1000000000, 'Annual salary') : readPositive('hourly', 1000000000, 'Hourly rate');
+        byId(isSalary ? 'hourly' : 'salary').setAttribute('aria-invalid', 'false');
+        const annual = isSalary ? source : source * hours * weeks;
+        const rate = annual / (hours * weeks);
+        if (!Number.isFinite(annual) || !Number.isFinite(rate)) throw new Error('These values are too large to calculate.');
+        const values = {
+          rMain: isSalary ? money.format(rate) : annualMoney(annual),
+          rDaily: money.format(rate * day),
+          rWeekly: money.format(annual / weeks),
+          rBiweekly: money.format(2 * annual / weeks),
+          rSemi: money.format(annual / 24),
+          rMonthly: money.format(annual / 12),
+          rAnnual: annualMoney(annual)
+        };
+        outputs.forEach(function (id) { byId(id).textContent = values[id]; });
+        byId('recoText').textContent = (isSalary ? 'Annual salary ÷ (' + number.format(hours) + ' hours × ' + number.format(weeks) + ' paid weeks) = ' + money.format(rate) + ' per hour.' : money.format(source) + ' per hour × ' + number.format(hours) + ' hours × ' + number.format(weeks) + ' paid weeks = ' + annualMoney(annual) + ' per year.') + ' Daily amount uses ' + number.format(day) + ' hours.';
+        byId('rateRows').innerHTML = Array.from({ length: 8 }, function (_, index) {
+          const hourly = 15 + index * 5;
+          return '<tr><td>' + money.format(hourly) + '</td><td class="num">' + money.format(hourly * hours) + '</td><td class="num">' + annualMoney(hourly * hours * weeks) + '</td></tr>';
+        }).join('');
+        byId('formError').hidden = true;
+        byId('formError').textContent = '';
+      } catch (error) {
+        outputs.forEach(function (id) { byId(id).textContent = '—'; });
+        byId('rateRows').replaceChildren();
+        byId('recoText').textContent = 'Correct the input below to see your gross pay equivalents.';
+        byId('formError').textContent = error.message;
+        byId('formError').hidden = false;
+      }
+    }
+    ['direction', 'salary', 'hourly', 'hours', 'weeks', 'dailyHours'].forEach(function (id) {
+      byId(id).addEventListener(id === 'direction' ? 'change' : 'input', compute);
+    });
+    byId('calcBtn').addEventListener('click', compute);
+    compute();
+  </script>
+</body>
+</html>
