@@ -37,7 +37,10 @@
     try {
       const v = localStorage.getItem(KEY);
       const f = DC_CURR.find(x => x.c === v);
-      return f || DC_CURR[0];
+      if (f) return f;
+      /* No saved choice: a page may set DC.currencyDefault before this script loads. */
+      const d = DC_CURR.find(x => x.c === DC.currencyDefault);
+      return d || DC_CURR[0];
     } catch (e) { return DC_CURR[0]; }
   }
   function set(code) {

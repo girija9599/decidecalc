@@ -25,7 +25,7 @@ test('life registry, listing, sitemap, canonical URL, cache bump and five FAQs',
   }
   assert.match(page, /<link rel="canonical" href="https:\/\/www\.decidecalc\.com\/calculators\/alimony-calculator">/);
   assert.match(page, /<h1>Alimony Calculator \(Spousal Support Estimate\)<\/h1>/);
-  assert.match(read('sw.js'), /const CACHE = 'decidecalc-v71'/);
+  assert.match(read('sw.js'), /const CACHE = 'decidecalc-v73'/);
   assert.equal((page.match(/<details class="faq-static">/g) || []).length, 5);
 });
 
