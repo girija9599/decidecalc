@@ -113,9 +113,11 @@
     { slug: 'alimony-calculator',           name: 'Alimony Calculator',              cat: 'life',    icon: 'shield',   aliases: 'spousal support maintenance separation divorce india new york canada ssag', blurb: 'Estimate spousal support with separate methods for India, New York and Canada.' },
     { slug: 'baby-cost-calculator',         name: 'Baby Cost Calculator',            cat: 'life',    icon: 'baby',     aliases: 'child expense first year',                        blurb: 'Estimate first-year costs of having a baby in India.' },
 
-    /* ===== Business Tools (2) ===== */
+    /* ===== Business Tools (4) ===== */
     { slug: 'gst-calculator',               name: 'GST Calculator',                  cat: 'business', icon: 'percent', aliases: 'cgst sgst tax invoice',                          blurb: 'Calculate GST-inclusive or GST-exclusive amounts.', popular: true, popularOrder: 5 },
     { slug: 'fuel-cost-calculator',         name: 'Fuel Cost Calculator',            cat: 'business', icon: 'bolt2',   aliases: 'petrol diesel mileage trip',                      blurb: 'Estimate a trip fuel cost from distance and mileage.' },
+    { slug: 'profit-margin-calculator',     name: 'Profit Margin and Markup Calculator', cat: 'business', icon: 'percent', aliases: 'selling price gross profit margin markup target', blurb: 'Compare margin and markup or find a target selling price.' },
+    { slug: 'break-even-calculator',        name: 'Break-Even Point Calculator',       cat: 'business', icon: 'percent', aliases: 'fixed cost contribution target profit units revenue', blurb: 'Find whole units and sales needed to cover costs or reach a profit goal.' },
 
     /* ===== Decision Tools (1) ===== */
     { slug: 'life-decision-scorer',         name: 'Life Decision Scorer',            cat: 'unique',  icon: 'sparkle', aliases: 'decision score yes no maybe',                      blurb: 'Score a big decision out of 100 with practical prompts.' },

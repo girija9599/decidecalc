@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3027138458482943" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Profit Margin and Markup Calculator: Price and Profit</title>
+  <meta name="description" content="Calculate selling price, profit, margin and markup from cost and price or a target percentage. Compare margin with markup and plan a practical price.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/profit-margin-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/profit-margin-calculator">
+  <meta property="og:title" content="Profit Margin and Markup Calculator: Price and Profit">
+  <meta property="og:description" content="Find your selling price and profit from cost, price, target margin or target markup.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Profit Margin and Markup Calculator: Price and Profit">
+  <meta name="twitter:description" content="Find your selling price and profit from cost, price, target margin or target markup.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <link rel="alternate" hreflang="en-US" href="https://www.decidecalc.com/calculators/profit-margin-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/profit-margin-calculator">
+  <!-- Google tag (gtag.js) -->
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    function gtag(){dataLayer.push(arguments);}
+    gtag('js', new Date());
+    gtag('config', 'G-7X2R2ZXN4Z');
+  </script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/business">Business Tools</a><span class="sep">/</span><span>Profit Margin and Markup Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Profit Margin and Markup Calculator: Price and Profit</h1><div class="sub">Find a selling price or compare profit percentages</div></div></div>
+        <div class="calc-body">
+          <div class="field"><label for="mode">Calculation mode</label><select class="input" id="mode"><option value="price" selected>Cost + selling price</option><option value="margin">Cost + target margin</option><option value="markup">Cost + target markup</option></select></div>
+          <div class="field"><label for="currency">Currency symbol</label><select class="input" id="currency"><option value="₹">₹</option><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option><option value="C$">C$</option><option value="A$">A$</option><option value="AED">AED</option></select><div class="hint">Changes the displayed symbol only; no exchange conversion.</div></div>
+          <div class="field"><label for="cost">Cost per item</label><div class="input-wrap"><span class="prefix currency-prefix">$</span><input class="input with-prefix" id="cost" type="number" inputmode="decimal" min="0" step="any" value="80" aria-describedby="costHint"></div><div class="hint" id="costHint">Include all per-item costs you want reflected in this estimate.</div></div>
+          <div class="field" id="priceField"><label for="price">Selling price per item</label><div class="input-wrap"><span class="prefix currency-prefix">$</span><input class="input with-prefix" id="price" type="number" inputmode="decimal" min="0" step="any" value="100"></div></div>
+          <div class="field" id="marginField" hidden><label for="margin">Target profit margin (%)</label><div class="input-wrap"><input class="input" id="margin" type="number" inputmode="decimal" min="0" max="99.999999" step="any" value="30" aria-describedby="marginHint"></div><div class="hint" id="marginHint">Margin is profit divided by the selling price; it must be less than 100%.</div></div>
+          <div class="field" id="markupField" hidden><label for="markup">Target markup (%)</label><div class="input-wrap"><input class="input" id="markup" type="number" inputmode="decimal" min="0" step="any" value="25" aria-describedby="markupHint"></div><div class="hint" id="markupHint">Markup is profit divided by cost.</div></div>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="button">Calculate price and profit</button>
+        </div>
+      </div>
+      <div class="result-panel reveal d2">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rPrice">—</div><div class="lbl">Selling price per item</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rProfit">—</div><div class="k">Profit per item</div></div>
+          <div class="result-stat"><div class="v" id="rMargin">—</div><div class="k">Profit margin</div></div>
+          <div class="result-stat"><div class="v" id="rMarkup">—</div><div class="k">Markup on cost</div></div>
+        </div>
+        <div class="result-actions"><button class="btn btn-accent btn-sm" id="copyBtn" type="button">Copy result</button></div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">Price and profit snapshot</h4><p id="recoText">Enter a cost and a price or target percentage.</p></div></div>
+        <p id="calcError" role="alert" aria-live="assertive" style="margin-top:12px;color:#b42318" hidden></p>
+      </div>
+    </div>
+
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>What margin and markup measure</h2>
+      <p style="margin-top:8px">Gross profit per item is the selling price minus the per-item cost you enter. Profit margin compares that profit with the selling price: margin = (price − cost) ÷ price × 100. Markup compares the same profit with the cost: markup = (price − cost) ÷ cost × 100. They describe the same transaction but use different denominators. Because selling price is usually higher than cost, a profitable item normally has a higher markup percentage than margin percentage.</p>
+      <p style="margin-top:8px">Choose <b>Cost + selling price</b> to inspect an existing offer. Choose <b>Cost + target margin</b> to solve for price = cost ÷ (1 − margin ÷ 100). Choose <b>Cost + target markup</b> to solve for price = cost × (1 + markup ÷ 100). These are algebraic definitions, not market rates, tax rules or forecasts. This tool does not fetch prices or exchange rates; the currency selector only changes the symbol shown beside amounts.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Worked example: pricing handmade notebooks</h2>
+      <p style="margin-top:8px">A small stationery seller spends $18.40 per notebook on paper, binding, packaging and directly attributable production labor. They want a 35% margin on each $ amount collected before any other expenses. In target-margin mode, the price is $18.40 ÷ (1 − 0.35) = $28.3077, displayed as $28.31. At the unrounded price, profit is about $9.91, margin is 35%, and markup is about 53.85%. This demonstrates why adding 35% to cost would not achieve a 35% margin: $18.40 × 1.35 = $24.84 and the resulting margin is only about 25.93%.</p>
+      <p style="margin-top:8px">If the seller actually charges the rounded $28.31, use cost-and-price mode with that posted price to see the exact displayed-price percentages. For another quick check, an $80 cost and $100 price yield $20 profit, 20% margin and 25% markup. Conversely, a $70 cost with a 30% target margin requires a $100 selling price. Those examples are pure arithmetic; they are not suggested prices for any particular product.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Using the estimate for a real pricing decision</h2>
+      <p style="margin-top:8px">Decide which costs belong in your cost input before you compare offers. For a retailer, the purchase price, inbound freight, packaging and payment processing might matter. A maker may also include direct materials and labor. If you leave out a cost, the calculator will overstate profit. Consider overhead such as rent and subscriptions separately unless you have a sensible per-unit allocation. Taxes collected for a government are not necessarily revenue you keep; use the same before-tax or after-tax basis for both price and cost when comparing alternatives.</p>
+      <p style="margin-top:8px">A positive per-item gross profit does not guarantee that the whole business makes money. Returns, discounts, spoilage, marketplace fees, advertising and unsold inventory can reduce the final result. For a promotion, recalculate with the discounted selling price instead of assuming that a percentage discount reduces margin by the same number of points. If you are pricing several products, run each one separately and compare the resulting profit amounts as well as the percentages; a high margin on a low-volume item may contribute less cash than a lower-margin bestseller.</p>
+      <p style="margin-top:8px">Entering a zero selling price would make margin undefined, while zero cost would make markup undefined, so the calculator asks for positive values where those percentages need a denominator. A target margin of 100% or more cannot be achieved with a positive cost at a finite positive price. A target markup can be zero, giving a break-even selling price equal to cost. A price below cost is permitted and produces a negative profit, margin and markup, which can be useful when examining a clearance sale.</p>
+    </section>
+    <section class="mt-4 card reveal" style="max-width:none">
+      <h2>Method and references</h2>
+      <p style="margin-top:8px">The formulas above follow the usual gross-profit definitions: gross profit is sales less cost of goods sold, gross margin divides gross profit by sales, and markup divides it by cost. For background on gross profit and cost of goods sold, see <a href="https://www.investopedia.com/terms/g/grossprofit.asp" target="_blank" rel="noopener">Investopedia’s gross profit explanation</a>. The equations themselves are timeless arithmetic; no official rate, date-specific rate table or exchange-rate source is needed. Results are displayed to two decimal places for amounts and percentages, while the calculation uses the unrounded input values. Actual invoice rounding and which expenses you include may change your realized margin.</p>
+    </section>
+    <div class="note mt-4"><span id="fIcon"></span><div><b>Estimate only:</b> This is a pricing aid, not financial advice. Verify real costs, taxes and fees before setting a price. Calculation inputs are processed in your browser; this calculator does not store or send them.</div></div>
+    <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini"><a class="mini-card" href="/calculators/gst-calculator"><span><h4>GST Calculator</h4><span>Business Tools</span></span></a><a class="mini-card" href="/calculators/discount-calculator"><span><h4>Discount Calculator</h4><span>Calculate a sale price</span></span></a><a class="mini-card" href="/calculators/percentage-calculator"><span><h4>Percentage Calculator</h4><span>Compare percentages</span></span></a></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>What is the difference between profit margin and markup?</summary><div class="faq-a"><p>Margin is profit divided by selling price; markup is profit divided by cost. A $20 profit on an $80 cost and $100 price is 20% margin but 25% markup.</p></div></details>
+      <details class="faq-static"><summary>How do I set a price for a target margin?</summary><div class="faq-a"><p>Divide the cost by one minus the margin expressed as a decimal. For a $70 cost and a 30% margin, $70 ÷ 0.70 = $100.</p></div></details>
+      <details class="faq-static"><summary>Can margin be 100% if my cost is positive?</summary><div class="faq-a"><p>No. With positive cost, a 100% margin would require dividing cost by zero; a higher target would produce an invalid negative price. Choose a target below 100%.</p></div></details>
+      <details class="faq-static"><summary>What happens when I sell below cost?</summary><div class="faq-a"><p>Profit and both percentages become negative. That can describe a deliberate clearance price, but it means the entered cost exceeds the selling price.</p></div></details>
+      <details class="faq-static"><summary>Does changing currency convert my amounts?</summary><div class="faq-a"><p>No. The selector changes only the displayed symbol. Enter cost and price in the same currency; no exchange rate is used.</p></div></details>
+      <details class="faq-static"><summary>Are my calculation inputs saved or sent?</summary><div class="faq-a"><p>No. The calculator processes your entries locally in the browser and does not store or send the entered cost, price or target percentage. Copy result writes text to your clipboard only when you click it.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
+  <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
+  <script src="/assets/js/tools.js?v=20270102-2"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script>
+    DC.page = { slug: 'profit-margin-calculator' };
+    DC.initCalcPage();
+    const $ = function (id) { return document.getElementById(id); };
+    $('ic').innerHTML = DC.icon('percent');
+    $('recoIc').innerHTML = DC.icon('chart');
+    $('fIcon').innerHTML = DC.icon('shield');
+    const resultIds = ['rPrice', 'rProfit', 'rMargin', 'rMarkup'];
+    const money = function (n) { return $('currency').value + n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }); };
+    const percent = function (n) { return n.toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 2 }) + '%'; };
+    function showError(message) {
+      resultIds.forEach(function (id) { $(id).textContent = '—'; });
+      $('calcError').textContent = message;
+      $('calcError').hidden = false;
+      $('recoTitle').textContent = 'Check your entries';
+      $('recoText').textContent = message;
+      $('copyBtn').disabled = true;
+    }
+    function compute() {
+      const mode = $('mode').value;
+      $('priceField').hidden = mode !== 'price';
+      $('marginField').hidden = mode !== 'margin';
+      $('markupField').hidden = mode !== 'markup';
+      document.querySelectorAll('.currency-prefix').forEach(function (el) { el.textContent = $('currency').value; });
+      const cost = Number($('cost').value);
+      if ($('cost').value.trim() === '' || !Number.isFinite(cost) || cost <= 0) {
+        showError('Enter a cost greater than zero to calculate markup.');
+        return;
+      }
+      let price;
+      if (mode === 'price') {
+        price = Number($('price').value);
+        if ($('price').value.trim() === '' || !Number.isFinite(price) || price <= 0) {
+          showError('Enter a selling price greater than zero to calculate margin.');
+          return;
+        }
+      } else if (mode === 'margin') {
+        const margin = Number($('margin').value);
+        if ($('margin').value.trim() === '' || !Number.isFinite(margin) || margin < 0 || margin >= 100) {
+          showError('Enter a target margin from 0% up to (but not including) 100%.');
+          return;
+        }
+        price = cost / (1 - margin / 100);
+      } else {
+        const markup = Number($('markup').value);
+        if ($('markup').value.trim() === '' || !Number.isFinite(markup) || markup < 0) {
+          showError('Enter a target markup of 0% or more.');
+          return;
+        }
+        price = cost * (1 + markup / 100);
+      }
+      const profit = price - cost;
+      const marginRate = profit / price * 100;
+      const markupRate = profit / cost * 100;
+      if (![price, profit, marginRate, markupRate].every(Number.isFinite) || price <= 0) {
+        showError('These values produce an amount outside the supported range. Enter smaller numbers or a lower target.');
+        return;
+      }
+      $('calcError').hidden = true;
+      $('calcError').textContent = '';
+      $('copyBtn').disabled = false;
+      $('rPrice').textContent = money(price);
+      $('rProfit').textContent = money(profit);
+      $('rMargin').textContent = percent(marginRate);
+      $('rMarkup').textContent = percent(markupRate);
+      $('recoTitle').textContent = profit < 0 ? 'Selling below entered cost' : profit === 0 ? 'Break-even on entered cost' : 'Margin and markup use different bases';
+      $('recoText').textContent = 'For every item, the selling price is ' + money(price) + ' against ' + money(cost) + ' in entered cost. Add any omitted fees and overhead before using this as a final business price.';
+    }
+    $('calcBtn').addEventListener('click', compute);
+    document.querySelectorAll('.calc-body input, .calc-body select').forEach(function (el) {
+      el.addEventListener('input', compute);
+      el.addEventListener('change', compute);
+    });
+    $('copyBtn').addEventListener('click', function () {
+      if ($('copyBtn').disabled) return;
+      DC.copyResult('Profit Margin and Markup Calculator\nSelling price: ' + $('rPrice').textContent + '\nProfit: ' + $('rProfit').textContent + '\nMargin: ' + $('rMargin').textContent + '\nMarkup: ' + $('rMarkup').textContent);
+    });
+    compute();
+    DC.initReveal();
+  </script>
+</body>
+</html>
