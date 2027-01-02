@@ -120,12 +120,15 @@
     /* ===== Decision Tools (1) ===== */
     { slug: 'life-decision-scorer',         name: 'Life Decision Scorer',            cat: 'unique',  icon: 'sparkle', aliases: 'decision score yes no maybe',                      blurb: 'Score a big decision out of 100 with practical prompts.' },
 
-    /* ===== Date & Time (5) ===== */
+    /* ===== Date & Time (13) ===== */
     { slug: 'age-calculator',               name: 'Age Calculator',                  cat: 'datetime', icon: 'clock',    aliases: 'dob birthday years months days',                blurb: 'Exact age in years, months & days from your date of birth.' },
     { slug: 'date-difference-calculator',   name: 'Date Difference',                 cat: 'datetime', icon: 'clock',    aliases: 'days between two dates duration',                blurb: 'Days, weeks, hours & seconds between two dates.' },
     { slug: 'business-days-calculator',     name: 'Business Days Calculator',        cat: 'datetime', icon: 'briefcase',aliases: 'working days weekdays sla weekdays only',         blurb: 'Count working weekdays between two dates (excl. Sat–Sun).' },
     { slug: 'leap-year-checker',            name: 'Leap Year Checker',               cat: 'datetime', icon: 'calendar', aliases: 'february 29 leap common gregorian',              blurb: 'Check any year with the exact Gregorian rules & reasons.' },
     { slug: 'time-duration-calculator',     name: 'Time Duration Calculator',        cat: 'datetime', icon: 'clock',    aliases: 'hours minutes shift timesheet night',            blurb: 'Hours & mins between two times — night shifts handled.' },
+    { slug: 'work-hours-calculator',        name: 'Work Hours Calculator',           cat: 'datetime', icon: 'clock',    aliases: 'time card timesheet weekly shifts breaks overtime pay', blurb: 'Add weekly shifts and unpaid breaks to estimate hours and pay.' },
+    { slug: 'decimal-hours-converter',      name: 'Decimal Hours Converter',         cat: 'datetime', icon: 'clock',    aliases: 'decimal hours to hours minutes chart batch timesheet', blurb: 'Convert decimal hours and hours:minutes, including pasted batches.' },
+    { slug: 'aht-calculator',               name: 'AHT Calculator',                   cat: 'datetime', icon: 'clock',    aliases: 'average handling time tasks calls target actual task hours', blurb: 'Calculate task hours or average call handling time.' },
     { slug: 'countdown-timer',              name: 'Event Countdown',                 cat: 'datetime', icon: 'clock',    aliases: 'days until event wedding exam vacation seconds',   blurb: 'Live countdown to any date — days, hours, minutes, seconds ticking.' },
     { slug: 'financial-year-calculator',    name: 'Financial Year Finder',           cat: 'datetime', icon: 'calendar', aliases: 'indian fy ay tax year assessment year fiscal quarter',      blurb: 'Any date → its FY (Apr-Mar), AY or Tax Year, fiscal quarter, calendar year.' },
     { slug: 'nepali-date-difference-calculator', name: 'Nepali Date Difference Calculator', cat: 'datetime', icon: 'clock', aliases: 'nepali bs bikram sambat date difference loan tenure bs ad conversion', blurb: 'Calculate the difference between two Nepali BS dates in years, months and days, with loan tenure, BS↔AD conversion and cruise gratuity estimator.' },

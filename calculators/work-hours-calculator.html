@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="google-adsense-account" content="ca-pub-3027138458482943">
+  <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-3027138458482943" crossorigin="anonymous"></script>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Work Hours Calculator: Time Card With Breaks and Pay</title>
+  <meta name="description" content="Calculate Monday–Sunday work hours with unpaid breaks, split and overnight shifts, optional rounding, decimal hours, weekly overtime and estimated pay. Private, printable timecard.">
+  <link rel="canonical" href="https://www.decidecalc.com/calculators/work-hours-calculator">
+  <link rel="alternate" hreflang="en-US" href="https://www.decidecalc.com/calculators/work-hours-calculator">
+  <link rel="alternate" hreflang="x-default" href="https://www.decidecalc.com/calculators/work-hours-calculator">
+  <meta name="theme-color" content="#0F1533">
+  <link rel="icon" href="/favicon.ico" sizes="any">
+  <link rel="icon" type="image/png" sizes="16x16" href="/assets/img/favicon-16x16.png">
+  <link rel="icon" type="image/png" sizes="32x32" href="/assets/img/favicon-32x32.png">
+  <link rel="icon" type="image/png" sizes="48x48" href="/assets/img/favicon-48x48.png">
+  <link rel="apple-touch-icon" sizes="180x180" href="/assets/img/apple-touch-icon.png">
+  <link rel="manifest" href="/site.webmanifest">
+  <meta property="og:type" content="website"><meta property="og:site_name" content="DecideCalc">
+  <meta property="og:url" content="https://www.decidecalc.com/calculators/work-hours-calculator">
+  <meta property="og:title" content="Work Hours Calculator: Time Card With Breaks and Pay">
+  <meta property="og:description" content="A Monday–Sunday time card for exact hours, breaks, overnight shifts, weekly rounding and optional pay.">
+  <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="Work Hours Calculator: Time Card With Breaks and Pay">
+  <meta name="twitter:description" content="Calculate exact and rounded weekly work hours, decimal time and estimated pay.">
+  <link rel="stylesheet" href="/assets/css/main.css?v=20270101-3">
+  <style>
+    .wh-options{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px;margin-bottom:18px}
+    .wh-day{border:1px solid var(--border);border-radius:12px;padding:14px;margin-bottom:12px}
+    .wh-day h3{font-size:1.05rem;margin:0 0 10px}
+    .wh-shift{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;margin:8px 0}
+    .wh-shift[hidden]{display:none}
+    .wh-shift .field{margin:0;min-width:0}
+    .wh-shift label{font-size:.83rem}
+    .wh-shift input{min-width:0;width:100%}
+    .wh-second{margin:10px 0 0}
+    .wh-day-total{font-size:.9rem;margin-top:10px;color:var(--text-soft)}
+    .wh-error{color:#b42318;font-weight:600;font-size:.85rem;margin-top:7px}
+    .wh-copy{display:flex;gap:9px;align-items:end;margin-bottom:16px}
+    .wh-copy .field{flex:1;margin:0}
+    .wh-guide p,.wh-guide li{line-height:1.7;margin-top:8px}
+    .wh-guide ul{padding-left:20px;margin-top:8px}
+    .wh-dec{font-size:.85rem;color:var(--muted)}
+    @media(max-width:620px){.wh-options{grid-template-columns:1fr}.wh-shift{grid-template-columns:repeat(2,minmax(0,1fr))}.wh-shift .field:last-child{grid-column:1 / -1}.wh-copy{flex-wrap:wrap}}
+    @media print{header,footer,.breadcrumb,.dc-author,.wh-guide,.result-actions,.wh-copy,#calcBtn,#relatedTools,.faq-static,.ad-slot{display:none!important}.calc-layout{display:block!important}.calc-shell,.result-panel,.wh-day{break-inside:avoid;box-shadow:none!important}.result-panel{margin-top:18px}input,select{border:0!important;padding:0!important;color:#111!important}body{color:#111!important}}
+  </style>
+  <script async src="https://www.googletagmanager.com/gtag/js?id=G-7X2R2ZXN4Z"></script>
+  <script>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}gtag('js',new Date());gtag('config','G-7X2R2ZXN4Z');</script>
+</head>
+<body>
+  <main class="container" style="padding-top:30px;padding-bottom:60px">
+    <nav class="breadcrumb"><a href="/">Home</a><span class="sep">/</span><a href="/categories/datetime">Date &amp; Time</a><span class="sep">/</span><span>Work Hours Calculator</span></nav>
+    <p class="dc-author" style="margin:0 0 16px;font-size:.86rem;color:var(--muted)">Published by DecideCalc, founded by <a href="/about#founder" style="font-weight:600;text-decoration:underline">Girijashankar Ray</a> (Founder &amp; Financial Data Analyst)</p>
+    <div class="calc-layout">
+      <div class="calc-shell reveal">
+        <div class="calc-header"><span class="ic" id="ic"></span><div><h1>Work Hours Calculator: Time Card With Breaks and Pay</h1><div class="sub">Monday–Sunday shifts, unpaid breaks, decimal hours and estimated pay</div></div></div>
+        <div class="calc-body">
+          <div class="wh-options">
+            <div class="field"><label for="timeFormat">Time input format</label><select class="input" id="timeFormat"><option value="24" selected>24-hour (17:30)</option><option value="12">12-hour (05:30 PM)</option></select></div>
+            <div class="field"><label for="rounding">Round each displayed duration to nearest</label><select class="input" id="rounding"><option value="0" selected>Off — exact time</option><option value="5">5 minutes</option><option value="6">6 minutes</option><option value="15">15 minutes</option></select></div>
+          </div>
+          <p class="hint" id="formatHint">Enter HH:MM or HH:MM:SS. An end earlier than its start is treated as the next day. Leave an entire shift blank for no work.</p>
+          <div id="days"></div>
+          <div class="wh-copy"><div class="field"><label for="copyDay">Copy a day's shifts and breaks to the other six days</label><select class="input" id="copyDay"></select></div><button class="btn btn-ghost btn-sm" type="button" id="copyDayBtn">Copy day to all</button></div>
+          <div class="wh-options">
+            <div class="field"><label for="rate">Hourly rate (optional)</label><input class="input" id="rate" type="number" inputmode="decimal" min="0" step="any" placeholder="e.g. 18"></div>
+            <div class="field"><label for="currency">Pay symbol</label><select class="input" id="currency"><option value="$" selected>$</option><option value="£">£</option><option value="€">€</option><option value="AED">AED</option><option value="₹">₹</option></select></div>
+          </div>
+          <label class="check"><input type="checkbox" id="overtime"> Include weekly overtime after 40 hours at 1.5×</label>
+          <div class="hint">Optional federal-style weekly overtime estimate; off by default. Daily overtime rules, including California's, are not covered.</div>
+          <button class="btn btn-primary btn-block" id="calcBtn" type="button" style="margin-top:15px">Calculate work hours</button>
+        </div>
+      </div>
+      <div class="result-panel reveal d2">
+        <div class="result-hero" aria-live="polite"><div class="big" id="rMain">—</div><div class="lbl">Exact weekly hours</div></div>
+        <div class="result-grid">
+          <div class="result-stat"><div class="v" id="rExactDecimal">—</div><div class="k">Exact decimal hours (shown to 6 places)</div></div>
+          <div class="result-stat"><div class="v" id="rRounded">—</div><div class="k">Rounded weekly hours</div></div>
+          <div class="result-stat"><div class="v" id="rRoundedDecimal">—</div><div class="k">Rounded weekly decimal hours</div></div>
+          <div class="result-stat"><div class="v" id="rPay">—</div><div class="k">Estimated weekly pay</div></div>
+        </div>
+        <div class="reco"><span class="ric" id="recoIc"></span><div><h4 id="recoTitle">Weekly timecard</h4><p id="recoText">Enter a shift to calculate exact hours. Rounding is off by default.</p></div></div>
+        <div class="result-actions"><button class="btn btn-ghost btn-sm" id="copyBtn" type="button">Copy result</button><button class="btn btn-ghost btn-sm" id="printBtn" type="button">Print timecard</button></div>
+        <p class="wh-error" id="formError" role="alert" hidden></p>
+        <div style="overflow-x:auto;margin-top:16px"><table class="breakdown"><thead><tr><th scope="col">Day</th><th scope="col" class="num">Exact</th><th scope="col" class="num">Exact decimal</th><th scope="col" class="num">Rounded</th><th scope="col" class="num">Rounded decimal</th></tr></thead><tbody id="dayResults"></tbody></table></div>
+        <p class="hint" style="margin-top:10px">Daily rounded values are for reference. The weekly rounded value is calculated once from the sum of exact seconds, not by adding rounded days.</p>
+      </div>
+    </div>
+    <section class="mt-4 card reveal wh-guide" style="max-width:none">
+      <h2>How to fill in your weekly time card</h2>
+      <p>Start with Monday and enter a start and end time for each day you worked. Use a 24-hour time such as 17:30 or switch to 12-hour time such as 05:30 PM. You can include seconds, for example 09:00:30, when your punch clock records them. The second shift checkbox lets you enter a split day without combining separate work periods into one long shift. Each shift has its own unpaid break in whole minutes; leave it at zero when no unpaid break applies. For a day off, leave both time fields empty. If your schedule repeats, choose a completed day and copy its shifts and breaks to all other days, then change any exceptions.</p>
+      <p>For each shift, this calculator subtracts the start from the end, moves an earlier end into the next day automatically, and then subtracts unpaid break minutes. An end equal to the start means zero time, not a 24-hour shift. A break greater than its shift produces an error rather than negative hours. The day total is the sum of its two net shifts. The week total adds all seven exact day totals in whole seconds, so optional seconds are never dropped during the calculation. Hours and minutes are shown alongside decimal hours; any remaining seconds appear in the duration. Decimal values are displayed to six places, so a repeating fraction is only an approximation on screen.</p>
+    </section>
+    <section class="mt-4 card reveal wh-guide" style="max-width:none">
+      <h2>Worked examples: breaks, nights and hourly pay</h2>
+      <p>A shift from <strong>9:00 AM to 5:30 PM</strong> spans eight hours and thirty minutes. Subtract a <strong>30-minute unpaid break</strong> and the net result is <strong>8 hours</strong>, or 8.00 decimal hours. An overnight shift from <strong>10:00 PM to 6:00 AM</strong> spans eight hours because the end is on the next day. With a <strong>30-minute unpaid break</strong>, it produces <strong>7 hours 30 minutes</strong>, or 7.5 decimal hours. At <strong>$18 per hour</strong>, 7.5 paid hours gives <strong>$135</strong> before taxes or other adjustments.</p>
+      <p>Rounding is optional and starts off. Select 5, 6 or 15 minutes if your timekeeping policy calls for it. The calculator displays both exact and rounded values for each day and the week. Rounding uses the nearest interval, with a halfway value rounded up. It first adds the exact seconds across the week and then rounds that <em>single weekly total</em>. Consequently, the displayed rounded daily values may not add up to the displayed rounded weekly total. This distinction matters when several short daily differences would otherwise accumulate into an extra interval. If you enter an hourly rate, estimated pay uses the rounded <em>weekly</em> total when rounding is on; otherwise it uses the exact weekly total.</p>
+    </section>
+    <section class="mt-4 card reveal wh-guide" style="max-width:none">
+      <h2>What the weekly overtime estimate includes</h2>
+      <p>With an hourly rate, pay uses the ordinary rate unless you turn on optional weekly overtime. When it is on, the first 40 paid hours in the week are estimated at the ordinary rate and hours over 40 at one and a half times that rate. The result is gross pay, not take-home pay: it does not account for tax, tips, premiums, holidays, deductions, or local wage law. When rounding is selected, the 40-hour comparison and pay calculation both use the rounded weekly duration. Without rounding they use exact seconds. A 42-hour week at $18 per hour, for example, gives 40 × $18 plus 2 × $27, or $774 before deductions.</p>
+      <p>This is a simple weekly illustration, not a legal determination of overtime eligibility. The <a href="https://www.dol.gov/agencies/whd/overtime" target="_blank" rel="noopener noreferrer">U.S. Department of Labor's FLSA overtime guidance</a> (checked 2 January 2027) explains that covered, nonexempt employees generally receive at least 1.5 times their regular rate for hours beyond 40 in a workweek. Exceptions and state laws can change what applies to you. Some jobs and locations use daily overtime, different workweek boundaries, special rates, or exemptions. California daily overtime rules are not calculated here. Confirm your employer's written policy and applicable law before using a timecard to challenge a payslip. Use the print button to keep a paper copy or copy the summary for your own records. Your entered times and pay rate are calculated in this browser by this tool; it does not store or send your timecard entries and offers no share function.</p>
+    </section>
+    <section class="mt-4 reveal wh-guide"><h3 style="margin-bottom:16px">Related calculators</h3><div class="related-mini"><a class="mini-card" href="/calculators/decimal-hours-converter"><span><h4>Decimal Hours Converter</h4><span>Convert hours and minutes for payroll</span></span></a><a class="mini-card" href="/calculators/time-duration-calculator"><span><h4>Time Duration Calculator</h4><span>Measure one time interval</span></span></a><a class="mini-card" href="/calculators/paycheck-calculator"><span><h4>Paycheck Calculator</h4><span>Explore a pay estimate</span></span></a></div></section>
+    <section class="mt-4 reveal wh-guide"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
+      <details class="faq-static"><summary>How do I calculate hours for a shift past midnight?</summary><div class="faq-a"><p>Enter the actual start and end times. If the end is earlier than the start, the calculator treats that end as occurring on the next day. For example, 10:00 PM to 6:00 AM is eight hours before breaks.</p></div></details>
+      <details class="faq-static"><summary>Are unpaid breaks deducted from each shift?</summary><div class="faq-a"><p>Yes. Enter each shift's unpaid break in whole minutes. A 30-minute break from an 8-hour-30-minute span leaves eight paid hours. A break longer than its shift is flagged as an error.</p></div></details>
+      <details class="faq-static"><summary>Why might rounded daily hours not sum to the rounded weekly figure?</summary><div class="faq-a"><p>Each daily rounded figure is displayed separately for reference. The weekly figure is rounded once after adding every day's exact seconds, not obtained by adding the individually rounded days.</p></div></details>
+      <details class="faq-static"><summary>Which hours does estimated pay use?</summary><div class="faq-a"><p>With rounding off, pay uses the exact weekly total. When rounding is on, it uses the rounded weekly total. Weekly overtime is a separate option: if turned on, only hours above 40 are estimated at 1.5 times the entered rate; otherwise all hours use the regular rate.</p></div></details>
+      <details class="faq-static"><summary>Does this cover California daily overtime or save my entries?</summary><div class="faq-a"><p>No. The overtime illustration only applies a weekly threshold over 40 hours and omits daily rules such as California's. Entries are processed in the browser and are not stored or sent by this calculator; copy or print a timecard if you need a record.</p></div></details>
+    </section>
+  </main>
+  <script src="/assets/js/core.js?v=20270101-1"></script>
+  <script src="/assets/js/layout.js?v=20270101-1"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
+  <script src="/assets/js/tools.js?v=20270102-1"></script>
+  <script src="/assets/js/calc-page.js?v=20260911-1"></script>
+  <script>
+    DC.page = { slug: 'work-hours-calculator' };
+    DC.initCalcPage();
+    const $ = function (id) { return document.getElementById(id); };
+    $('ic').innerHTML = DC.icon('clock');
+    $('recoIc').innerHTML = DC.icon('check');
+    const names = ['Monday','Tuesday','Wednesday','Thursday','Friday','Saturday','Sunday'];
+    const state = { valid: false, rows: [], exact: 0, rounded: 0, pay: null };
+    const fmt = function (seconds) {
+      const hours = Math.floor(seconds / 3600), minutes = Math.floor(seconds % 3600 / 60), remainder = seconds % 60;
+      return hours + 'h ' + minutes + 'm' + (remainder ? ' ' + remainder + 's' : '');
+    };
+    const decimal = function (seconds) { return (seconds / 3600).toLocaleString('en-US', { minimumFractionDigits: 2, maximumFractionDigits: 6 }); };
+    const roundSeconds = function (seconds, minutes) { const unit = minutes * 60; return unit ? Math.floor((seconds + unit / 2) / unit) * unit : seconds; };
+    const money = function (amount) { return $('currency').value + (amount >= 1000 ? amount.toLocaleString('en-US', {minimumFractionDigits:2,maximumFractionDigits:2}) : amount.toFixed(2)); };
+    function parseTime(value, mode) {
+      const text = value.trim();
+      const match = mode === '12' ? /^(0?[1-9]|1[0-2]):([0-5]\d)(?::([0-5]\d))?\s*(AM|PM)$/i.exec(text) : /^([01]?\d|2[0-3]):([0-5]\d)(?::([0-5]\d))?$/.exec(text);
+      if (!match) return null;
+      let hour = Number(match[1]);
+      if (mode === '12') hour = hour % 12 + (match[4].toUpperCase() === 'PM' ? 12 : 0);
+      return hour * 3600 + Number(match[2]) * 60 + Number(match[3] || 0);
+    }
+    function formatTime(seconds, mode, includeSeconds) {
+      let hour = Math.floor(seconds / 3600);
+      const two = function (n) { return String(n).padStart(2, '0'); };
+      const time = two(mode === '12' ? (hour % 12 || 12) : hour) + ':' + two(Math.floor(seconds % 3600 / 60)) + (includeSeconds ? ':' + two(seconds % 60) : '');
+      return mode === '12' ? time + (hour < 12 ? ' AM' : ' PM') : time;
+    }
+    function shiftHTML(day, shift) {
+      const id = 'd' + day + 's' + shift;
+      return '<div class="wh-shift" id="' + id + 'Wrap"' + (shift === 2 ? ' hidden' : '') + '>' +
+        '<div class="field"><label for="' + id + 'start">Shift ' + shift + ' start</label><input class="input wh-time" id="' + id + 'start" type="text" inputmode="text" autocomplete="off" placeholder="09:00" aria-label="' + names[day] + ' shift ' + shift + ' start time"></div>' +
+        '<div class="field"><label for="' + id + 'end">Shift ' + shift + ' end</label><input class="input wh-time" id="' + id + 'end" type="text" inputmode="text" autocomplete="off" placeholder="17:30" aria-label="' + names[day] + ' shift ' + shift + ' end time"></div>' +
+        '<div class="field"><label for="' + id + 'break">Unpaid break (min)</label><input class="input" id="' + id + 'break" type="number" inputmode="numeric" min="0" step="1" value="0" aria-label="' + names[day] + ' shift ' + shift + ' unpaid break minutes"></div></div>';
+    }
+    $('days').innerHTML = names.map(function (name, day) {
+      return '<section class="wh-day" aria-labelledby="dayTitle' + day + '"><h3 id="dayTitle' + day + '">' + name + '</h3>' + shiftHTML(day, 1) +
+        '<label class="check wh-second"><input type="checkbox" id="d' + day + 'second"> Add second shift</label>' + shiftHTML(day, 2) +
+        '<p class="wh-error" id="d' + day + 'error" role="alert" hidden></p><p class="wh-day-total" id="d' + day + 'total">Exact: 0h 0m · Rounded: 0h 0m</p></section>';
+    }).join('');
+    $('copyDay').innerHTML = names.map(function (name, day) { return '<option value="' + day + '">' + name + '</option>'; }).join('');
+    $('d0s1start').value = '09:00'; $('d0s1end').value = '17:30'; $('d0s1break').value = '30';
+    function readShift(day, shift) {
+      const id = 'd' + day + 's' + shift;
+      const startText = $(id + 'start').value.trim(), endText = $(id + 'end').value.trim(), breakText = $(id + 'break').value.trim();
+      if (!startText && !endText) {
+        if (breakText && !/^(?:0+)(?:\.0+)?$/.test(breakText)) throw Error('Shift ' + shift + ': enter times for a nonzero break.');
+        return 0;
+      }
+      if (!startText || !endText) throw Error('Shift ' + shift + ': enter both start and end times.');
+      const start = parseTime(startText, $('timeFormat').value), end = parseTime(endText, $('timeFormat').value);
+      if (start === null || end === null) throw Error('Shift ' + shift + ': use a valid ' + ($('timeFormat').value === '12' ? '12-hour time such as 09:00 AM' : '24-hour time such as 09:00') + '.');
+      const minutes = Number(breakText || 0);
+      if (!Number.isSafeInteger(minutes) || minutes < 0) throw Error('Shift ' + shift + ': enter a nonnegative whole number of break minutes.');
+      const gross = (end - start + 86400) % 86400;
+      if (minutes * 60 > gross) throw Error('Shift ' + shift + ': the unpaid break is longer than the shift.');
+      return gross - minutes * 60;
+    }
+    function compute() {
+      const interval = Number($('rounding').value);
+      const rows = []; let error = '';
+      names.forEach(function (name, day) {
+        const second = $('d' + day + 'second').checked;
+        $('d' + day + 's2Wrap').hidden = !second;
+        $('d' + day + 'error').hidden = true;
+        try {
+          const exact = readShift(day, 1) + (second ? readShift(day, 2) : 0);
+          rows.push({name:name, exact:exact, rounded:roundSeconds(exact, interval)});
+          $('d' + day + 'total').textContent = 'Exact: ' + fmt(exact) + ' (' + decimal(exact) + ' hr) · Rounded: ' + fmt(roundSeconds(exact, interval)) + ' (' + decimal(roundSeconds(exact, interval)) + ' hr)';
+        } catch (problem) {
+          const message = name + ': ' + problem.message;
+          $('d' + day + 'error').textContent = problem.message;
+          $('d' + day + 'error').hidden = false;
+          $('d' + day + 'total').textContent = 'Correct this day to calculate the week.';
+          if (!error) error = message;
+          rows.push({name:name, exact:null, rounded:null});
+        }
+      });
+      const rateText = $('rate').value.trim(), rate = Number(rateText);
+      if (!error && rateText && (!Number.isFinite(rate) || rate < 0)) error = 'Enter a nonnegative hourly rate, or leave it blank.';
+      $('formError').hidden = !error;
+      $('formError').textContent = error;
+      state.valid = !error;
+      if (error) {
+        ['rMain','rExactDecimal','rRounded','rRoundedDecimal','rPay'].forEach(function (id) { $(id).textContent = '—'; });
+        $('recoTitle').textContent = 'Check your timecard'; $('recoText').textContent = error;
+        $('dayResults').replaceChildren();
+        return;
+      }
+      const exact = rows.reduce(function (total, row) { return total + row.exact; }, 0);
+      const rounded = roundSeconds(exact, interval);
+      const paidSeconds = interval ? rounded : exact;
+      const regular = Math.min(paidSeconds, 40 * 3600), overtime = Math.max(0, paidSeconds - 40 * 3600);
+      const pay = rateText ? rate * (regular + overtime * ($('overtime').checked ? 1.5 : 1)) / 3600 : null;
+      Object.assign(state, { rows:rows, exact:exact, rounded:rounded, pay:pay, regular:regular, overtime:overtime });
+      $('rMain').textContent = fmt(exact);
+      $('rExactDecimal').textContent = decimal(exact) + ' hr';
+      $('rRounded').textContent = fmt(rounded);
+      $('rRoundedDecimal').textContent = decimal(rounded) + ' hr';
+      $('rPay').textContent = pay === null ? 'Add an hourly rate' : money(pay);
+      $('recoTitle').textContent = interval ? 'Weekly total rounded once to ' + interval + ' minutes' : 'Exact time, no rounding';
+      $('recoText').textContent = pay === null ? 'Enter an hourly rate to estimate gross pay. Turn on weekly overtime separately if it applies.' : 'Pay uses ' + fmt(paidSeconds) + ': ' + fmt(regular) + ' regular and ' + fmt(overtime) + ($('overtime').checked ? ' weekly overtime at 1.5×.' : ' additional hours at the regular rate (weekly overtime off).') + ' Daily overtime rules are not included.';
+      $('dayResults').innerHTML = rows.map(function (row) { return '<tr><td>' + row.name + '</td><td class="num">' + fmt(row.exact) + '</td><td class="num">' + decimal(row.exact) + '</td><td class="num">' + fmt(row.rounded) + '</td><td class="num">' + decimal(row.rounded) + '</td></tr>'; }).join('');
+    }
+    $('days').addEventListener('input', compute);
+    $('days').addEventListener('change', compute);
+    ['rounding','rate','currency','overtime'].forEach(function (id) { $(id).addEventListener('input', compute); });
+    $('timeFormat').addEventListener('change', function (event) {
+      const newMode = event.target.value, oldMode = newMode === '12' ? '24' : '12';
+      document.querySelectorAll('.wh-time').forEach(function (input) {
+        if (input.value.trim()) {
+          const parsed = parseTime(input.value, oldMode);
+          if (parsed !== null) input.value = formatTime(parsed, newMode, /^\d{1,2}:\d{2}:\d{2}/.test(input.value.trim()));
+        }
+        input.placeholder = newMode === '12' ? (input.id.endsWith('start') ? '09:00 AM' : '05:30 PM') : (input.id.endsWith('start') ? '09:00' : '17:30');
+      });
+      $('formatHint').textContent = 'Enter ' + (newMode === '12' ? 'HH:MM AM/PM or HH:MM:SS AM/PM' : 'HH:MM or HH:MM:SS') + '. An end earlier than its start is treated as the next day. Leave an entire shift blank for no work.';
+      compute();
+    });
+    $('copyDayBtn').addEventListener('click', function () {
+      const source = Number($('copyDay').value), second = $('d' + source + 'second').checked;
+      names.forEach(function (name, day) {
+        if (day === source) return;
+        $('d' + day + 'second').checked = second;
+        [1,2].forEach(function (shift) {
+          ['start','end','break'].forEach(function (part) { $('d' + day + 's' + shift + part).value = $('d' + source + 's' + shift + part).value; });
+        });
+      });
+      compute();
+    });
+    $('calcBtn').addEventListener('click', compute);
+    $('copyBtn').addEventListener('click', function () {
+      if (!state.valid) { DC.toast('Correct the timecard first', 'error'); return; }
+      const lines = ['Work hours, Monday–Sunday'];
+      state.rows.forEach(function (row) { lines.push(row.name + ': exact ' + fmt(row.exact) + ' (' + decimal(row.exact) + ' hr); rounded ' + fmt(row.rounded) + ' (' + decimal(row.rounded) + ' hr)'); });
+      lines.push('Weekly exact: ' + fmt(state.exact) + ' (' + decimal(state.exact) + ' hr)');
+      lines.push('Weekly rounded once: ' + fmt(state.rounded) + ' (' + decimal(state.rounded) + ' hr)');
+      if (state.pay !== null) lines.push('Estimated weekly pay: ' + money(state.pay) + ' (regular ' + fmt(state.regular) + ', additional ' + fmt(state.overtime) + ($('overtime').checked ? ' at 1.5× weekly overtime' : ' at the regular rate') + ')');
+      DC.copyResult(lines.join('\n'));
+    });
+    $('printBtn').addEventListener('click', function () { window.print(); });
+    compute();
+  </script>
+</body>
+</html>
