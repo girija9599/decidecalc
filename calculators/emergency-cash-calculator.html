@@ -92,6 +92,7 @@
     </section>
     <div class="note mt-4"><span id="fIcon"></span><div><b>Estimate and privacy:</b> Your entries are calculated in this browser and are not saved by this calculator. This is general preparedness information, not personal financial, insurance or legal advice. Confirm current coverage and eligible account ownership with your insurer or bank.</div></div>
     <section class="mt-4 reveal"><h3 style="margin-bottom:16px">Related tools</h3><div class="related-mini"><a class="mini-card" href="/calculators/emergency-fund-calculator"><span><h4>Emergency Fund Calculator</h4><span>Plan months of savings</span></span></a><a class="mini-card" href="/calculators/budget-50-30-20-calculator"><span><h4>50/30/20 Budget Calculator</h4><span>Make room in your budget</span></span></a><a class="mini-card" href="/calculators/savings-goal-calculator"><span><h4>Savings Goal Calculator</h4><span>Work toward a target</span></span></a></div></section>
+    <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Further reading</h2><div class="related-mini"><a class="mini-card" href="/blog/how-much-cash-to-keep-at-home"><span><h4>How Much Cash Should You Keep at Home?</h4><span>Practical US-first emergency cash guide</span></span></a></div></section>
     <section class="mt-4 reveal"><h2 style="margin-bottom:8px">Frequently asked questions</h2>
       <details class="faq-static"><summary>How much emergency cash should I keep at home in the US?</summary><div class="faq-a"><p>There is no US federal dollar amount in Ready.gov's emergency kit list. Estimate the cash you would spend on necessities for your chosen number of days, then include transportation and medicine. The $370 illustration above is a household scenario, not an official recommendation.</p></div></details>
       <details class="faq-static"><summary>Should I count money in my bank account as cash at home?</summary><div class="faq-a"><p>No. The cash-at-home entry means physical cash you can access even if cards, ATMs or online banking are temporarily unavailable. Keep most longer-term emergency savings in appropriate financial accounts rather than at home.</p></div></details>
@@ -102,16 +103,16 @@
   </main>
   <script src="/assets/js/core.js?v=20270101-1"></script>
   <script src="/assets/js/layout.js?v=20270101-3"></script><script src="/assets/js/ads.js?v=20270101-2"></script>
-  <script src="/assets/js/tools.js?v=20270102-4"></script>
+  <script src="/assets/js/tools.js?v=20270102-5"></script>
   <script>
     'use strict';
     DC.page = { slug: 'emergency-cash-calculator' };
     // Source-backed rules are intentionally separate from editable household assumptions.
     const OFFICIAL_RULES = Object.freeze({
-      US: { limit: 250000, currency: 'USD', effectiveFrom: '2010-07-21', sourceUrl: 'https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance', checkedOn: '2027-01-02', note: 'Per depositor, per insured bank, per ownership category.' },
-      UK: { limit: 120000, currency: 'GBP', effectiveFrom: '2025-12-01', sourceUrl: 'https://www.fscs.org.uk/what-we-cover/banks-building-societies-credit-unions/deposit-limit', checkedOn: '2027-01-02', note: 'Per eligible person, per authorized firm; temporary high balances may have extra protection.' },
-      EU: { limit: 100000, currency: 'EUR', effectiveFrom: '2014-04-16', sourceUrl: 'https://finance.ec.europa.eu/banking/banking-regulation/deposit-guarantee-schemes_en', checkedOn: '2027-01-02', note: 'Per eligible depositor, per bank; national rules and exceptions apply.' },
-      IN: { limit: 500000, currency: 'INR', effectiveFrom: '2020-02-04', sourceUrl: 'https://www.dicgc.org.in/guide-to-deposit-insurance', checkedOn: '2027-01-02', note: 'Principal and interest combined, per depositor and bank in the same right and capacity.' },
+      US: { label: 'FDIC', limit: 250000, currency: 'USD', effectiveFrom: '2010-07-21', sourceUrl: 'https://www.fdic.gov/resources/deposit-insurance/understanding-deposit-insurance', checkedOn: '2027-01-02', note: 'Per depositor, per insured bank, per ownership category.' },
+      UK: { label: 'FSCS', limit: 120000, currency: 'GBP', effectiveFrom: '2025-12-01', sourceUrl: 'https://www.fscs.org.uk/what-we-cover/banks-building-societies-credit-unions/deposit-limit', checkedOn: '2027-01-02', note: 'Per eligible person, per authorized firm; temporary high balances may have extra protection.' },
+      EU: { label: 'EU deposit guarantee schemes', limit: 100000, currency: 'EUR', effectiveFrom: '2014-04-16', sourceUrl: 'https://finance.ec.europa.eu/banking/banking-regulation/deposit-guarantee-schemes_en', checkedOn: '2027-01-02', note: 'Per eligible depositor, per bank; national rules and exceptions apply.' },
+      IN: { label: 'DICGC', limit: 500000, currency: 'INR', effectiveFrom: '2020-02-04', sourceUrl: 'https://www.dicgc.org.in/guide-to-deposit-insurance', checkedOn: '2027-01-02', note: 'Principal and interest combined, per depositor and bank in the same right and capacity.' },
       DNB: { adult72h: 70, child72h: 30, currency: 'EUR', effectiveFrom: 'Guidance date not stated', sourceUrl: 'https://www.dnb.nl/en/payments/cash-in-your-emergency-kit/', checkedOn: '2027-01-02' },
       RIKSBANK: { perAdult: 1000, currency: 'SEK', effectiveFrom: 'Guidance date not stated', sourceUrl: 'https://www.riksbank.se/en-gb/payments--cash/payment-preparedness/recommendations-to-the-general-public', checkedOn: '2027-01-02' },
       READY: { dollarGuideline: null, effectiveFrom: 'Guidance date not stated', sourceUrl: 'https://www.ready.gov/kit', checkedOn: '2027-01-02' },
@@ -126,6 +127,13 @@
     $('fIcon').innerHTML = DC.icon('shield');
     DC.renderLayout();
     DC.initReveal();
+    const faqSchema = { '@context': 'https://schema.org', '@type': 'FAQPage', mainEntity: Array.from(document.querySelectorAll('.faq-static'), function (item) {
+      return { '@type': 'Question', name: item.querySelector('summary').textContent.trim(), acceptedAnswer: { '@type': 'Answer', text: item.querySelector('.faq-a').textContent.trim() } };
+    }) };
+    const faqScript = document.createElement('script');
+    faqScript.type = 'application/ld+json';
+    faqScript.textContent = JSON.stringify(faqSchema);
+    document.head.appendChild(faqScript);
 
     function readAmount(id, label, max, integer) {
       const input = $(id);
@@ -179,7 +187,14 @@
         } else {
           $('bankLimit').textContent = money(rule.limit, rule.currency);
           $('bankExcess').textContent = money(Math.max(0, balance - rule.limit), rule.currency);
-          $('bankExplanation').textContent = rule.note + ' The amount above this basic limit is a comparison, not a determination of uninsured funds. Source: ' + rule.sourceUrl + ' (checked ' + rule.checkedOn + ').';
+          $('bankExplanation').textContent = rule.note + ' The amount above this basic limit is a comparison, not a determination of uninsured funds. Source: ';
+          const source = document.createElement('a');
+          source.href = rule.sourceUrl;
+          source.textContent = rule.label;
+          source.target = '_blank';
+          source.rel = 'noopener noreferrer';
+          $('bankExplanation').appendChild(source);
+          $('bankExplanation').appendChild(document.createTextNode(' (checked ' + rule.checkedOn + ').'));
         }
         displayError('bankError', null);
       } catch (error) {

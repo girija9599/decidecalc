@@ -4,7 +4,7 @@
 // force-downloaded at install — keeps first-visit mobile data burn low.
 // Navigations stay network-first so freshly deployed HTML reaches users
 // and crawlers immediately; offline falls back to the precached shell.
-const CACHE = 'decidecalc-v73';
+const CACHE = 'decidecalc-v74';
 const ASSETS = [
   // App-shell pages (homepage + always-on navigation/legal)
   '/',

@@ -47,5 +47,5 @@ test('overtime wording describes deduction and employment-valid SSN', () => {
 
 test('footer uses live registry count with 138-tool fallback', () => {
   assert.match(read('assets/js/layout.js'), /View All ' \+ \(DC\.tools \? DC\.tools\.length : 138\) \+ ' Tools/);
-  assert.match(read('sw.js'), /decidecalc-v73/);
+  assert.match(read('sw.js'), /decidecalc-v74/);
 });
